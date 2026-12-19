@@ -1,0 +1,68 @@
+1. Target Hardware & Pinout (bmw_e90_kombi)
+Cluster ID: BMW E90/E91 (KOMBI), Johnson Controls [HW_ID_REDACTED], ZB-NR. [HW_ID_REDACTED], HW 25, SW 89.45.80, dated [DATE_REDACTED] (2010 RHD manual petrol 320i)
+
+Connector (X11175, 18-pin rear):
+
+Pin 9: +12 V DC (Terminal 30, constant power)
+
+Pin 18: GND (tied to ESP32-C3 / TJA1050 ground)
+
+Pin 6: K-CAN H → TJA1050 CANH
+
+Pin 7: K-CAN L → TJA1050 CANL
+
+Optional: ~6 kΩ resistor across outside air temperature pins (displays ~18 °C to clear low-temp warning)
+
+2. Verified Bench Electrical Baseline
+Unpowered Resistance (no internal 120 Ω):
+
+CAN H ↔ CAN L: ~300 kΩ
+
+CAN L ↔ GND: ~170 kΩ
+
+CAN H ↔ GND: ~322 kΩ+
+
+Powered DC Voltages (to Pin 18 GND):
+
+Awake / self-test: ~1.468 V (CAN H), ~3.7 V (CAN L)
+
+Sleep mode: ~10.6 V pull-up on CAN L (fault-tolerant K-CAN behavior)
+
+Optional Bench Termination: None strictly required to test, or 100 Ω–330 Ω across CANH/CANL (100 Ω–150 Ω ideal, 200 Ω–220 Ω good substitute; never below 60 Ω)
+
+3. Hardware & Firmware Profile to Add
+Bus Profile: Unencrypted 11-bit standard IDs (extd = 0), 100 kbps (TWAI_TIMING_CONFIG_100KBITS()), normal TX mode
+
+Hardware Setup: Arduino UNO with can bus shield mcp2515 transceiver SeeedStudio, a link is in another txt file
+
+Oscilloscope Check (Siglent SDS1202X-E): 10.0 µs bit width (100 kbps) on CANH/CANL
+
+4. Protocol, Decoding & Database Additions
+Keepalive / Wake-Up Task: Transmit CAN ID 0x130 (DLC 5 or 6, payload 45 42 69 8F E2 FE) every 100 ms (with optional rolling counter on byte 4)
+
+Byte-Fuzzing & Sweep Tool: Interactive/CLI sweep of IDs and bytes (starting with 0x1B4 for speed/handbrake) to map firmware-specific responses for SW 89.45.80
+
+New Database (bmw_e90_kombi.db): Mirror the xc90_master.db logging pattern to store verified gauges, lights, and check-control warnings:
+
+Speedometer, tachometer (RPM), fuel level, coolant/oil temp
+
+Turn signals, high beam, fog lights, handbrake
+
+Check-control / LCD warning messages
+
+Reference Imports:
+
+loopybunny.co.uk/CarPC/k_can.html
+
+E90 K-CAN 100 kbps DBC (nberlette GitHub Gist)
+
+Existing entries in automotive_universal.db
+
+6. Safety Guardrails to Enforce
+Regulated 12 V DC bench supply fused at 2–3 A
+
+Power off before wiring pins or measuring resistance in Ω mode
+
+Common ground across 12 V supply, cluster Pin 18, and Arduino uno can bus shield
+
+Termination resistor floor ≥ 60 Ω (if installed)

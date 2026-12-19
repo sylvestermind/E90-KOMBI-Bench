@@ -1,0 +1,18 @@
+# Core GUI & 3D OpenGL Cluster Renderer
+PySide6>=6.6.0
+PyOpenGL>=3.1.7
+numpy>=1.24.0
+
+# Serial / Arduino & CAN Bus Tooling
+pyserial>=3.5
+python-can>=4.3.0
+cantools>=39.0.0
+
+# Image Processing, Plotting & PDF Reports
+Pillow>=10.0.0
+opencv-python>=4.8.0
+matplotlib>=3.8.0
+reportlab>=4.0.0
+
+# Standalone EXE Packaging (Optional, for rebuilding Launcher/Studio)
+pyinstaller>=6.0.0

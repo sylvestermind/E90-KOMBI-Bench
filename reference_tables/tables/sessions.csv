@@ -1,0 +1,11 @@
+session_id,started_at,ended_at,source_mode,port,bitrate_kbps,total_frames,unique_ids,notes
+e90_m3_extra1_named_20261218_021306,2026-12-18T02:13:06.291,2026-12-18T02:13:06.293,DUMP_PARSE,-,100,161,24,Synced from logs/e90_m3_extra1_named_20261218_021306_frames.csv
+tier1_verified_final_bench_20261218_021301,2026-12-18T02:13:01.927,2026-12-18T02:13:05.930,LIVE_SERIAL_COMx,COMx,100,89,23,Synced from logs/tier1_verified_final_bench_20261218_021301_frames.csv
+tier2_1k_button_capture_20261218_025140,2026-12-18T02:51:40.914,2026-12-18T02:53:32.532,LIVE_SERIAL_COMx,COMx,100,2127,20,Synced from logs/tier2_1k_button_capture_20261218_025140_frames.csv
+tier2_pin16_1k_button_capture_20261218_025809,2026-12-18T02:58:10.260,2026-12-18T02:59:03.801,LIVE_SERIAL_COMx,COMx,100,991,20,Synced from logs/tier2_pin16_1k_button_capture_20261218_025809_frames.csv
+tier2_pin16_1k_retest2_20261218_030941,2026-12-18T03:09:42.446,2026-12-18T03:10:31.208,LIVE_SERIAL_COMx,COMx,100,899,18,Synced from logs/tier2_pin16_1k_retest2_20261218_030941_frames.csv
+tier2_pin16_1k_retest_20261218_030806,2026-12-18T03:08:07.428,2026-12-18T03:09:05.914,LIVE_SERIAL_COMx,COMx,100,1065,18,Synced from logs/tier2_pin16_1k_retest_20261218_030806_frames.csv
+tier2_pin16_check_ccid_hold_20261218_033202,2026-12-18T03:32:02.728,2026-12-18T03:33:06.622,LIVE_SERIAL_COMx,COMx,100,1209,18,Synced from logs/tier2_pin16_check_ccid_hold_20261218_033202_frames.csv
+tier2_pin16_menus_20261218_032424,2026-12-18T03:24:24.902,2026-12-18T03:26:10.817,LIVE_SERIAL_COMx,COMx,100,1967,18,Synced from logs/tier2_pin16_menus_20261218_032424_frames.csv
+tier2_pin16_menus_redo_20261218_032756,2026-12-18T03:27:57.066,2026-12-18T03:30:10.521,LIVE_SERIAL_COMx,COMx,100,2453,18,Synced from logs/tier2_pin16_menus_redo_20261218_032756_frames.csv
+tier2_pins45_b50k_temp_sweep_20261218_034239,2026-12-18T03:42:39.616,2026-12-18T03:45:08.091,LIVE_SERIAL_COMx,COMx,100,2811,20,Synced from logs/tier2_pins45_b50k_temp_sweep_20261218_034239_frames.csv

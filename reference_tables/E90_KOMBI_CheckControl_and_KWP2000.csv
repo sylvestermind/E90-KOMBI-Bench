@@ -1,0 +1,62 @@
+cc_id,cli_alias,description,severity,verified_status
+19,boot,Boot / Tailgate Open,AMBER,FIRMWARE_NAMED
+21,-,Fix Car / Workshop,AMBER,FIRMWARE_SUPPRESSED
+24,-,Yellow General Warning,AMBER,SOURCE_REF
+26,-,Cruise Control Fault,AMBER,SUPPRESSED_BY_0X193
+28,oillow,Engine Oil Level Low,AMBER,FIRMWARE_NAMED
+31,emissions,Check Engine (Emissions),AMBER,FIRMWARE_NAMED
+34,checkeng,Check Engine (Half-Power/MIL),AMBER,FIRMWARE_NAMED
+35,-,DTC Triangle Double Excl,AMBER,SOURCE_REF
+36,-,DSC Triangle Double,AMBER,SOURCE_REF
+37,triangle_y,Yellow Warning Triangle,AMBER,FIRMWARE_NAMED
+39,overheat_r,Engine Overheat Red,RED,FIRMWARE_NAMED
+40,-,Press Foot Brake to Start,AMBER,SOURCE_REF
+41,triangle_r,Red Warning Triangle,RED,FIRMWARE_NAMED
+42,abs,ABS + DSC + Brake Triad,AMBER,VERIFIED_ON_BENCH
+43,-,Suspension Warning,AMBER,SOURCE_REF
+49,-,Diesel Particulate Filter,AMBER,SOURCE_REF
+50,tire_y,Tire Pressure Low Yellow,AMBER,VERIFIED_ON_BENCH
+62,-,Speed Limit Red,RED,SOURCE_REF
+63,tire_r,Flat Tire Red,RED,FIRMWARE_NAMED
+69,cruise,Cruise Control Warning,AMBER,FIRMWARE_NAMED
+73,steering,Steering / EPS Fault,AMBER,VERIFIED_ON_BENCH
+78,-,Speed Limit Yellow,AMBER,SOURCE_REF
+79,cold,Cold Weather / Ice Warning,AMBER,VERIFIED_ON_BENCH
+97,mrs_airbag,Multiple Restraint System (MRS/Airbag),RED,VERIFIED_ON_BENCH
+104,-,Gearbox Temp Yellow,AMBER,SOURCE_REF
+105,-,Gearbox Temp Red,RED,SOURCE_REF
+139,-,Tire FL Deflated,RED,SOURCE_REF
+140,-,Tire RR Deflated,RED,SOURCE_REF
+141,-,Tire RL Deflated,RED,SOURCE_REF
+143,-,Tire FR Deflated,RED,SOURCE_REF
+147,tire_all,All Tires Pressure Warning,RED,FIRMWARE_NAMED
+161,battery_y,Battery / Charging Yellow,AMBER,FIRMWARE_NAMED
+162,-,Alarm Exclamation,AMBER,SOURCE_REF
+166,coolant,Coolant Level Low,AMBER,FIRMWARE_NAMED
+169,-,Exclamation Mark Yellow,AMBER,SOURCE_REF
+184,-,DTC Double Blinking,AMBER,SOURCE_REF
+207,ctrl_elec,Central Electronics Failure (Car on Lift),RED,VERIFIED_ON_BENCH
+212,oilred,Oil Pressure Low Red,RED,FIRMWARE_NAMED
+213,battery_r,Battery / Alternator Red,RED,FIRMWARE_NAMED
+215,dsc,DSC Dynamic Stability,AMBER,VERIFIED_ON_BENCH
+244,-,Foot on Brake Symbol,AMBER,SOURCE_REF
+257,overheat_y,Engine Overheat Yellow,AMBER,FIRMWARE_NAMED
+275,fuel,Low Fuel Reserve,AMBER,FIRMWARE_NAMED
+281,service,Service Car on Lift,RED/AMBER,VERIFIED_ON_BENCH
+282,-,ACC Car Ahead Yellow,AMBER,SOURCE_REF
+283,-,ACC Car Ahead Red,RED,SOURCE_REF
+286,-,KOMBI Init Alert (Bench Active),AMBER,VERIFIED_ON_BENCH
+288,gearbox,Gearbox Fault Yellow,AMBER,FIRMWARE_NAMED
+299,sos,SOS Telematics Fault,AMBER,FIRMWARE_SUPPRESSED
+302,-,Car Can Roll (No P),RED,SOURCE_REF
+308,brakered,Brake Fluid / System Red,RED,FIRMWARE_NAMED
+349,-,Auto Gearbox Yellow,AMBER,SOURCE_REF
+353,brakehot,Brakes Overheated,AMBER,FIRMWARE_NAMED
+357,-,DTC Symbol Only,AMBER,VERIFIED_ON_BENCH
+446,flag,Checkered Flag Icon,AMBER,FIRMWARE_NAMED
+508,alarm,Alarm / Beacon Symbol,RED,FIRMWARE_NAMED
+640,-,AdBlue Refill Red,RED,SOURCE_REF
+643,-,AdBlue Refill Yellow,AMBER,SOURCE_REF
+673,dscoff,DSC Disabled Symbol,AMBER,FIRMWARE_NAMED
+715,door_l,Left Door Open,RED,FIRMWARE_NAMED
+716,door_r,Right Door Open,RED,FIRMWARE_NAMED

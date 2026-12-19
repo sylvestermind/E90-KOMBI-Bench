@@ -1,0 +1,34 @@
+# Compiled Builds & Binaries (never commit binaries or build outputs)
+*.exe
+*.dll
+*.pyd
+*.so
+app/
+build/
+backup/
+
+# Logs (local captures & runtime logs)
+logs/
+
+# Python cache & virtualenvs
+__pycache__/
+*.pyc
+*.pyo
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Arduino build artifacts
+firmware/**/build/
+*.elf
+*.hex
+*.bin
+*.eep
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+~$*

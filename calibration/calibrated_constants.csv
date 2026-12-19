@@ -1,0 +1,15 @@
+parameter,value,unit_or_meaning
+rpm_scale_permille,1000,1000 = 1.000x RPM
+speed_scale_permille,1000,1000 = 1.000x Speed
+speed_pulse_cal,44,SPEED_CALIBRATION offset in 0x1A6
+mpg_scale_permille,1000,1000 = 1.000x Fuel Flow
+fuel_kwp_0pct,0,KWP 0x30 0x22 stepper steps at 0%
+fuel_can_0pct,950,CAN 0x349 dual-sender raw at 0%
+fuel_kwp_25pct,510,KWP 0x30 0x22 stepper steps at 25%
+fuel_can_25pct,1800,CAN 0x349 dual-sender raw at 25%
+fuel_kwp_50pct,1019,KWP 0x30 0x22 stepper steps at 50%
+fuel_can_50pct,2840,CAN 0x349 dual-sender raw at 50%
+fuel_kwp_75pct,1529,KWP 0x30 0x22 stepper steps at 75%
+fuel_can_75pct,4040,CAN 0x349 dual-sender raw at 75%
+fuel_kwp_100pct,2038,KWP 0x30 0x22 stepper steps at 100%
+fuel_can_100pct,5750,CAN 0x349 dual-sender raw at 100%

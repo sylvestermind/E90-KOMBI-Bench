@@ -1,0 +1,99 @@
+BMW E90 CHECK-CONTROL IDs (CAN ID 0x592 / 0x336 / 0x338) & KWP2000 COMMANDS (0x6F1 -> 0x660)
+============================================================================================
+CC-ID  ALIAS        SEVERITY   STATUS                 DESCRIPTION
+--------------------------------------------------------------------------------------------
+   19  boot         AMBER      FIRMWARE_NAMED         Boot / Tailgate Open
+   21  -            AMBER      FIRMWARE_SUPPRESSED    Fix Car / Workshop
+   24  -            AMBER      SOURCE_REF             Yellow General Warning
+   26  -            AMBER      SUPPRESSED_BY_0X193    Cruise Control Fault
+   28  oillow       AMBER      FIRMWARE_NAMED         Engine Oil Level Low
+   31  emissions    AMBER      FIRMWARE_NAMED         Check Engine (Emissions)
+   34  checkeng     AMBER      FIRMWARE_NAMED         Check Engine (Half-Power/MIL)
+   35  -            AMBER      SOURCE_REF             DTC Triangle Double Excl
+   36  -            AMBER      SOURCE_REF             DSC Triangle Double
+   37  triangle_y   AMBER      FIRMWARE_NAMED         Yellow Warning Triangle
+   39  overheat_r   RED        FIRMWARE_NAMED         Engine Overheat Red
+   40  -            AMBER      SOURCE_REF             Press Foot Brake to Start
+   41  triangle_r   RED        FIRMWARE_NAMED         Red Warning Triangle
+   42  abs          AMBER      VERIFIED_ON_BENCH      ABS + DSC + Brake Triad
+   43  -            AMBER      SOURCE_REF             Suspension Warning
+   49  -            AMBER      SOURCE_REF             Diesel Particulate Filter
+   50  tire_y       AMBER      VERIFIED_ON_BENCH      Tire Pressure Low Yellow
+   62  -            RED        SOURCE_REF             Speed Limit Red
+   63  tire_r       RED        FIRMWARE_NAMED         Flat Tire Red
+   69  cruise       AMBER      FIRMWARE_NAMED         Cruise Control Warning
+   73  steering     AMBER      VERIFIED_ON_BENCH      Steering / EPS Fault
+   78  -            AMBER      SOURCE_REF             Speed Limit Yellow
+   79  cold         AMBER      VERIFIED_ON_BENCH      Cold Weather / Ice Warning
+   97  mrs_airbag   RED        VERIFIED_ON_BENCH      Multiple Restraint System (MRS/Airbag)
+  104  -            AMBER      SOURCE_REF             Gearbox Temp Yellow
+  105  -            RED        SOURCE_REF             Gearbox Temp Red
+  139  -            RED        SOURCE_REF             Tire FL Deflated
+  140  -            RED        SOURCE_REF             Tire RR Deflated
+  141  -            RED        SOURCE_REF             Tire RL Deflated
+  143  -            RED        SOURCE_REF             Tire FR Deflated
+  147  tire_all     RED        FIRMWARE_NAMED         All Tires Pressure Warning
+  161  battery_y    AMBER      FIRMWARE_NAMED         Battery / Charging Yellow
+  162  -            AMBER      SOURCE_REF             Alarm Exclamation
+  166  coolant      AMBER      FIRMWARE_NAMED         Coolant Level Low
+  169  -            AMBER      SOURCE_REF             Exclamation Mark Yellow
+  184  -            AMBER      SOURCE_REF             DTC Double Blinking
+  207  ctrl_elec    RED        VERIFIED_ON_BENCH      Central Electronics Failure (Car on Lift)
+  212  oilred       RED        FIRMWARE_NAMED         Oil Pressure Low Red
+  213  battery_r    RED        FIRMWARE_NAMED         Battery / Alternator Red
+  215  dsc          AMBER      VERIFIED_ON_BENCH      DSC Dynamic Stability
+  244  -            AMBER      SOURCE_REF             Foot on Brake Symbol
+  257  overheat_y   AMBER      FIRMWARE_NAMED         Engine Overheat Yellow
+  275  fuel         AMBER      FIRMWARE_NAMED         Low Fuel Reserve
+  281  service      RED/AMBER  VERIFIED_ON_BENCH      Service Car on Lift
+  282  -            AMBER      SOURCE_REF             ACC Car Ahead Yellow
+  283  -            RED        SOURCE_REF             ACC Car Ahead Red
+  286  -            AMBER      VERIFIED_ON_BENCH      KOMBI Init Alert (Bench Active)
+  288  gearbox      AMBER      FIRMWARE_NAMED         Gearbox Fault Yellow
+  299  sos          AMBER      FIRMWARE_SUPPRESSED    SOS Telematics Fault
+  302  -            RED        SOURCE_REF             Car Can Roll (No P)
+  308  brakered     RED        FIRMWARE_NAMED         Brake Fluid / System Red
+  349  -            AMBER      SOURCE_REF             Auto Gearbox Yellow
+  353  brakehot     AMBER      FIRMWARE_NAMED         Brakes Overheated
+  357  -            AMBER      VERIFIED_ON_BENCH      DTC Symbol Only
+  446  flag         AMBER      FIRMWARE_NAMED         Checkered Flag Icon
+  508  alarm        RED        FIRMWARE_NAMED         Alarm / Beacon Symbol
+  640  -            RED        SOURCE_REF             AdBlue Refill Red
+  643  -            AMBER      SOURCE_REF             AdBlue Refill Yellow
+  673  dscoff       AMBER      FIRMWARE_NAMED         DSC Disabled Symbol
+  715  door_l       RED        FIRMWARE_NAMED         Left Door Open
+  716  door_r       RED        FIRMWARE_NAMED         Right Door Open
+
+KWP2000 DIAGNOSTICS (0x6F1 -> 0x660)
+--------------------------------------------------------------------------------------------
+0x6F1->0x660 SID=0x1A TGT=0x80     READ_ECU_IDENT_FULL      | 60 02 1A 80 00 00 00 00 | cli=tx 6F1 60 02 1A 80 | VERIFIED: Returns ZB [HW_ID_REDACTED], HW25, COD08, DIAG 08D0, date [DATE_REDACTED]
+0x6F1->0x660 SID=0x1A TGT=0x86     READ_USER_INFO_AIF       | 60 02 1A 86 00 00 00 00 | cli=tx 6F1 60 02 1A 86 | VERIFIED: Returns short VIN [VIN_REDACTED] + prog date [DATE_REDACTED]
+0x6F1->0x660 SID=0x1A TGT=0x90     READ_VIN_SHORT           | 60 02 1A 90 00 00 00 00 | cli=tx 6F1 60 02 1A 90 | VERIFIED: Returns ASCII VIN tail '[VIN_REDACTED]'
+0x6F1->0x660 SID=0x1A TGT=0x9A     READ_HW_VERSION          | 60 02 1A 9A 00 00 00 00 | cli=tx 6F1 60 02 1A 9A | VERIFIED: Returns 5A 9A 25 (HW 25)
+0x6F1->0x660 SID=0x21 TGT=0x01     READ_LOCAL_ID_01         | 60 02 21 01 00 00 00 00 | cli=tx 6F1 60 02 21 01 | VERIFIED: Returns 61 01 00
+0x6F1->0x660 SID=0x21 TGT=0x05     READ_LOCAL_ID_05         | 60 02 21 05 00 00 00 00 | cli=tx 6F1 60 02 21 05 | VERIFIED: Returns 61 05 00 C1 (live vehicle speed)
+0x6F1->0x660 SID=0x21 TGT=0x07     READ_LOCAL_ID_07_BTNS    | 60 02 21 07 00 00 00 00 | cli=tx 6F1 60 02 21 07 | TIER 2 VERIFIED: Pin 16 bitmask (0x00=Idle, 0x80=1k BC, 0x10=2k Up, 0x20=3k Down)
+0x6F1->0x660 SID=0x21 TGT=0x22     READ_LOCAL_ID_22_TEMP    | 60 02 21 22 00 00 00 00 | cli=tx 6F1 60 02 21 22 | TIER 2 VERIFIED: [raw, filtered] OutsideTemp (0.5C - 40C); falls instant, warms damped
+0x6F1->0x660 SID=0x22 TGT=0x10..30 READ_COMMON_DID_22       | 60 03 22 <HI> <LO> 00 00 00 | cli=tx 6F1 60 03 22 10 00 | TIER 2 VERIFIED: 20 readable DIDs across 0x10xx(CBS), 0x25xx(AIF), 0x30xx(Coding/Tables)
+0x6F1->0x660 SID=0x23 TGT=-        READ_MEMORY_PROBE        | 60 01 23 ... | cli=- | TIER 2 DISCOVERED: Supported service (returns NRC 0x12 invalidFormat on 1B test)
+0x6F1->0x660 SID=0x3E TGT=0x01     TESTER_PRESENT           | 60 02 3E 01 00 00 00 00 | cli=tx 6F1 60 02 3E 01 | VERIFIED: Returns 7E
+0x6F1->0x660 SID=0x18 TGT=0x00     READ_DTC_ACTIVE_ONLY     | 60 04 18 00 FF FF 00 00 | cli=tx 6F1 60 04 18 00 FF FF | VERIFIED: Returns 10 active KOMBI DTCs (A550,A54B,A3BD,A554,A562,A3B6,A3AF,A3BB,E107,E104)
+0x6F1->0x660 SID=0x18 TGT=0x01     READ_DTC_ALL_SUPPORTED   | 60 04 18 01 FF FF 00 00 | cli=tx 6F1 60 04 18 01 FF FF | VERIFIED: Returns all 54 supported KOMBI DTCs + status flags
+0x6F1->0x660 SID=0x30 TGT=0x20     IO_CTRL_SPEEDO_NEEDLE    | 60 05 30 20 06 <HI> <LO> 00 | cli=kwpsweep | Direct stepper override to max/min; release with sub=0x00
+0x6F1->0x660 SID=0x30 TGT=0x21     IO_CTRL_TACHO_NEEDLE     | 60 05 30 21 06 <HI> <LO> 00 | cli=kwpsweep | Direct tachometer stepper sweep
+0x6F1->0x660 SID=0x30 TGT=0x22     IO_CTRL_FUEL_NEEDLE      | 60 05 30 22 06 <HI> <LO> 00 | cli=kwpsweep | Direct fuel gauge stepper sweep
+0x6F1->0x660 SID=0x30 TGT=0x23     IO_CTRL_MPG_OIL_NEEDLE   | 60 05 30 23 06 <HI> <LO> 00 | cli=kwpsweep | Direct MPG (320i) / Oil temp stepper sweep
+0x6F1->0x660 SID=0x30 TGT=0x24     IO_CTRL_CRUISE_RING      | 60 05 30 24 06 <HI> <LO> 00 | cli=- | Cruise ring stepper (high-cluster variants)
+0x6F1->0x660 SID=0x30 TGT=0x26     IO_CTRL_TARGET_26        | 60 03 30 26 00 ... | cli=- | VERIFIED supported IO-Ctrl target (0x70 0x26 on release)
+0x6F1->0x660 SID=0x30 TGT=0x27     IO_CTRL_TARGET_27        | 60 03 30 27 00 ... | cli=- | VERIFIED supported IO-Ctrl target (0x70 0x27 on release)
+0x6F1->0x660 SID=0x30 TGT=0x29     IO_CTRL_TARGET_29        | 60 03 30 29 00 ... | cli=- | VERIFIED supported IO-Ctrl target (0x70 0x29 on release)
+0x6F1->0x660 SID=0x30 TGT=0x2A     IO_CTRL_TARGET_2A        | 60 05 30 2A 06 01 00 00 | cli=- | VERIFIED accepted sub=0x06 (70 2A)
+0x6F1->0x660 SID=0x30 TGT=0x2B     IO_CTRL_TELLTALES        | 60 05 30 2B 06 <MASK> | cli=- | VERIFIED indicator lamp bitmask test target
+0x6F1->0x660 SID=0x30 TGT=0x2C     IO_CTRL_TARGET_2C        | 60 03 30 2C 00 ... | cli=- | VERIFIED supported IO-Ctrl target (0x70 0x2C on release)
+0x6F1->0x660 SID=0x30 TGT=0x30     IO_CTRL_TARGET_30_DIM    | 60 03 30 30 01/06 ... | cli=- | VERIFIED accepted sub=0x01 (70 30 01 D0) & sub=0x06 (70 30)!
+0x6F1->0x660 SID=0x30 TGT=0x31     IO_CTRL_TARGET_31        | 60 03 30 31 00 ... | cli=- | VERIFIED supported IO-Ctrl target (0x70 0x31 on release)
+0x6F1->0x660 SID=0x30 TGT=0x32     IO_CTRL_TARGET_32_READ   | 60 03 30 32 01 ... | cli=- | VERIFIED accepted sub=0x01 (70 32 20)!
+0x6F1->0x660 SID=0x14 TGT=ALL      CLEAR_DIAG_DTC_MEM       | <MOD> 03 14 FF FF 00 00 00 | cli=dtcclear | Sweeps modules 0x00..0x8B clearing primary DTCs
+0x6F1->0x660 SID=0x31 TGT=0x06     CLEAR_SHADOW_DTC_MEM     | <MOD> 03 31 06 00 00 00 00 | cli=dtcclear | Sweeps modules 0x00..0x8B clearing shadow memory
+
+TIER 2 HARDWARE INPUTS (X11175): Pin 16 Analog Ladder (1k=BC/0x80, 2k=Up/0x10, 3k=Down/0x20 on 0x21 0x07) | Pins 4-5 NTC (-20C..+50C, <=+3C CC-ID 79 + 0x205 chime + 0x338 ASCII text)

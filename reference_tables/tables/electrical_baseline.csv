@@ -1,0 +1,8 @@
+metric_id,condition,measurement_point,expected_value,verified_notes
+unpowered_r_canh_canl_open,"Power OFF, KOMBI disconnected",X11175 Pin 6 <-> Pin 7,~300 kOhm,Confirms no internal 120 Ohm resistor inside KOMBI
+unpowered_r_canl_gnd,"Power OFF, KOMBI disconnected",X11175 Pin 7 <-> Pin 18,~170 kOhm,Fault-tolerant transceiver quiescent impedance
+unpowered_r_canh_gnd,"Power OFF, KOMBI disconnected",X11175 Pin 6 <-> Pin 18,~322 kOhm+,Quiescent impedance to ground
+unpowered_r_with_ks0411,"Power OFF, KS0411 connected",CAN-H <-> CAN-L,~120 Ohm,From onboard '121' SMD resistor on KS0411
+powered_sleep_canl,"12V ON, bus asleep",CAN-L to Pin 18 GND,~10.6 V,Fault-tolerant K-CAN sleep pull-up
+powered_awake_dc_avg,"12V ON, 0x130 active",CAN-H / CAN-L to GND,"CAN-H ~1.468 V, CAN-L ~3.7 V",Active 100 kbps bus levels
+scope_bit_width_100k,100 kbps verified bit time,CAN-H / CAN-L (SDS1202X-E),10.0 us/bit,20.0 us = wrong MCP_16MHZ on 8MHz; 5.0 us = wrong MCP_8MHZ on 16MHz

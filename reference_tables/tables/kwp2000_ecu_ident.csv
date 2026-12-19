@@ -1,0 +1,15 @@
+did_hex,byte_len,raw_hex,ascii_preview,decoded_meaning
+0x80,31,[REDACTED_READ_LIVE],[LIVE_CLUSTER_ONLY],ECU Ident block (redacted in public DB; query live via 0x1A)
+0x86,20,5A 86 01 58 58 58 58 58 58 58 20 00 00 00 00 00 00 00 00 00,Z..XXXXXXX ..........,User Info Field / AIF (redacted; query live via 0x1A 0x86)
+0x87,20,[REDACTED_READ_LIVE],[LIVE_CLUSTER_ONLY],ECU Ident block (redacted in public DB; query live via 0x1A)
+0x89,11,5A 89 58 58 58 58 58 58 58 58 58,Z.XXXXXXXXX,Supplier Assembly/Serial ASCII (redacted; query live via 0x1A 0x89)
+0x8A,6,5A 8A 00 10 00 10,Z.....,BMW KOMB87 ECU ID block
+0x90,9,5A 90 58 58 58 58 58 58 58,X.XXXXXXX,Short VIN (Live 0x1A 0x90 - reads YOUR connected cluster VIN)
+0x91,20,[REDACTED_READ_LIVE],[LIVE_CLUSTER_ONLY],ECU Ident block (redacted in public DB; query live via 0x1A)
+0x97,4,5A 97 52 50,Z.RP,Supplier Variant Code (RP)
+0x9A,3,5A 9A 25,Z.%,Hardware Index (HW 25)
+0x9B,3,5A 9B 08,Z..,Coding Index (COD 08)
+0x9C,4,5A 9C 08 D0,Z...,Diagnostic Index (08D0)
+0x9D,6,[REDACTED_READ_LIVE],[LIVE_CLUSTER_ONLY],ECU Ident block (redacted in public DB; query live via 0x1A)
+0x9E,3,5A 9E 63,Z.c,BMW KOMB87 ECU ID block
+0x9F,14,5A 9F 00 17 6B B3 41 81 03 03 00 00 00 00,Z...k.A.......,BMW KOMB87 ECU ID block

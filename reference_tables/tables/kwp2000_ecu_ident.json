@@ -1,0 +1,100 @@
+[
+  {
+    "did_hex": "0x80",
+    "byte_len": 31,
+    "raw_hex": "[REDACTED_READ_LIVE]",
+    "ascii_preview": "[LIVE_CLUSTER_ONLY]",
+    "decoded_meaning": "ECU Ident block (redacted in public DB; query live via 0x1A)"
+  },
+  {
+    "did_hex": "0x86",
+    "byte_len": 20,
+    "raw_hex": "5A 86 01 58 58 58 58 58 58 58 20 00 00 00 00 00 00 00 00 00",
+    "ascii_preview": "Z..XXXXXXX ..........",
+    "decoded_meaning": "User Info Field / AIF (redacted; query live via 0x1A 0x86)"
+  },
+  {
+    "did_hex": "0x87",
+    "byte_len": 20,
+    "raw_hex": "[REDACTED_READ_LIVE]",
+    "ascii_preview": "[LIVE_CLUSTER_ONLY]",
+    "decoded_meaning": "ECU Ident block (redacted in public DB; query live via 0x1A)"
+  },
+  {
+    "did_hex": "0x89",
+    "byte_len": 11,
+    "raw_hex": "5A 89 58 58 58 58 58 58 58 58 58",
+    "ascii_preview": "Z.XXXXXXXXX",
+    "decoded_meaning": "Supplier Assembly/Serial ASCII (redacted; query live via 0x1A 0x89)"
+  },
+  {
+    "did_hex": "0x8A",
+    "byte_len": 6,
+    "raw_hex": "5A 8A 00 10 00 10",
+    "ascii_preview": "Z.....",
+    "decoded_meaning": "BMW KOMB87 ECU ID block"
+  },
+  {
+    "did_hex": "0x90",
+    "byte_len": 9,
+    "raw_hex": "5A 90 58 58 58 58 58 58 58",
+    "ascii_preview": "X.XXXXXXX",
+    "decoded_meaning": "Short VIN (Live 0x1A 0x90 - reads YOUR connected cluster VIN)"
+  },
+  {
+    "did_hex": "0x91",
+    "byte_len": 20,
+    "raw_hex": "[REDACTED_READ_LIVE]",
+    "ascii_preview": "[LIVE_CLUSTER_ONLY]",
+    "decoded_meaning": "ECU Ident block (redacted in public DB; query live via 0x1A)"
+  },
+  {
+    "did_hex": "0x97",
+    "byte_len": 4,
+    "raw_hex": "5A 97 52 50",
+    "ascii_preview": "Z.RP",
+    "decoded_meaning": "Supplier Variant Code (RP)"
+  },
+  {
+    "did_hex": "0x9A",
+    "byte_len": 3,
+    "raw_hex": "5A 9A 25",
+    "ascii_preview": "Z.%",
+    "decoded_meaning": "Hardware Index (HW 25)"
+  },
+  {
+    "did_hex": "0x9B",
+    "byte_len": 3,
+    "raw_hex": "5A 9B 08",
+    "ascii_preview": "Z..",
+    "decoded_meaning": "Coding Index (COD 08)"
+  },
+  {
+    "did_hex": "0x9C",
+    "byte_len": 4,
+    "raw_hex": "5A 9C 08 D0",
+    "ascii_preview": "Z...",
+    "decoded_meaning": "Diagnostic Index (08D0)"
+  },
+  {
+    "did_hex": "0x9D",
+    "byte_len": 6,
+    "raw_hex": "[REDACTED_READ_LIVE]",
+    "ascii_preview": "[LIVE_CLUSTER_ONLY]",
+    "decoded_meaning": "ECU Ident block (redacted in public DB; query live via 0x1A)"
+  },
+  {
+    "did_hex": "0x9E",
+    "byte_len": 3,
+    "raw_hex": "5A 9E 63",
+    "ascii_preview": "Z.c",
+    "decoded_meaning": "BMW KOMB87 ECU ID block"
+  },
+  {
+    "did_hex": "0x9F",
+    "byte_len": 14,
+    "raw_hex": "5A 9F 00 17 6B B3 41 81 03 03 00 00 00 00",
+    "ascii_preview": "Z...k.A.......",
+    "decoded_meaning": "BMW KOMB87 ECU ID block"
+  }
+]

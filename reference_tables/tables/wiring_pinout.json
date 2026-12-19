@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "source_device": "12V Bench PSU",
+    "source_pin": "+12 V (2-3A fused)",
+    "target_device": "KOMBI X11175",
+    "target_pin": "Pin 9",
+    "signal_name": "Terminal 30 Constant +12 V",
+    "notes": "Regulated 12.0 V DC only"
+  },
+  {
+    "id": 2,
+    "source_device": "12V Bench PSU",
+    "source_pin": "GND (-)",
+    "target_device": "KOMBI X11175",
+    "target_pin": "Pin 18",
+    "signal_name": "Power Ground",
+    "notes": "Tied to common star ground"
+  },
+  {
+    "id": 3,
+    "source_device": "12V PSU / Pin 18",
+    "source_pin": "GND",
+    "target_device": "KS0411 4-pin",
+    "target_pin": "GND",
+    "signal_name": "CAN Reference Ground",
+    "notes": "Mandatory common GND across PSU, KOMBI, Uno"
+  },
+  {
+    "id": 4,
+    "source_device": "KS0411 4-pin",
+    "source_pin": "CAN-H",
+    "target_device": "KOMBI X11175",
+    "target_pin": "Pin 6",
+    "signal_name": "K-CAN High",
+    "notes": "Twisted pair with CAN-L"
+  },
+  {
+    "id": 5,
+    "source_device": "KS0411 4-pin",
+    "source_pin": "CAN-L",
+    "target_device": "KOMBI X11175",
+    "target_pin": "Pin 7",
+    "signal_name": "K-CAN Low",
+    "notes": "Twisted pair with CAN-L"
+  },
+  {
+    "id": 6,
+    "source_device": "KOMBI X11175",
+    "source_pin": "Pin 4",
+    "target_device": "KOMBI X11175",
+    "target_pin": "Pin 5",
+    "signal_name": "Outside Air Temp NTC",
+    "notes": "Tier 2 B50K verified -20.0C..+50.0C (+3.0C freeze chime); 10k=+10.0C"
+  },
+  {
+    "id": 7,
+    "source_device": "KOMBI X11175",
+    "source_pin": "Pin 16",
+    "target_device": "KOMBI X11175",
+    "target_pin": "Pin 18 (GND)",
+    "signal_name": "BC / Stalk Analog Ladder",
+    "notes": "Tier 2 verified: 1k=BC/Enter (0x21 07=0x80), 2k=Up (0x10), 3k=Down (0x20)"
+  },
+  {
+    "id": 8,
+    "source_device": "Arduino Uno",
+    "source_pin": "D10",
+    "target_device": "KS0411",
+    "target_pin": "D10",
+    "signal_name": "MCP2515 SPI CS",
+    "notes": "Hardware SPI chip select"
+  },
+  {
+    "id": 9,
+    "source_device": "Arduino Uno",
+    "source_pin": "D9",
+    "target_device": "KS0411",
+    "target_pin": "D9",
+    "signal_name": "MicroSD SPI CS",
+    "notes": "Forced OUTPUT HIGH in setup()"
+  },
+  {
+    "id": 10,
+    "source_device": "Arduino Uno",
+    "source_pin": "D8",
+    "target_device": "KS0411",
+    "target_pin": "D8",
+    "signal_name": "MCP2515 INT",
+    "notes": "Polled via CAN.checkReceive() (not D2)"
+  },
+  {
+    "id": 11,
+    "source_device": "Arduino Uno",
+    "source_pin": "D11/D12/D13",
+    "target_device": "KS0411",
+    "target_pin": "D11/D12/D13",
+    "signal_name": "SPI MOSI/MISO/SCK",
+    "notes": "Hardware SPI bus"
+  }
+]

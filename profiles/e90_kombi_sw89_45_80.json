@@ -1,0 +1,182 @@
+{
+  "profile_id": "e90_rhd_lci_sw89_45_80",
+  "display_name": "BMW 320i E90/E91 LCI KOMBI (2010 RHD Manual Petrol)",
+  "hardware": {
+    "manufacturer": "Johnson Controls",
+    "part_number": "E90-KOMBI-RHD-LCI",
+    "zb_sticker": "GENERIC-E90-LCI",
+    "zb_kwp": "AUTO-READ-0x1A",
+    "hw_version": "25",
+    "sw_version": "89.45.80",
+    "bus": "K-CAN 100 kbps",
+    "kwp_req_id": "0x6F1",
+    "kwp_target_addr": "0x60",
+    "kwp_resp_id": "0x660"
+  },
+  "gauges": {
+    "rpm_max": 8000,
+    "rpm_redline": 6800,
+    "speed_max_kmh": 280,
+    "coolant_min_c": -40,
+    "coolant_max_c": 150,
+    "oil_min_c": -40,
+    "oil_max_c": 160,
+    "fuel_max_pct": 100,
+    "fuel_rate_max_uls": 20000
+  },
+  "kwp_io_targets": [
+    {
+      "target": "0x20",
+      "name": "Speedometer Needle",
+      "payload_on": [
+        48,
+        32,
+        6,
+        40,
+        0
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x21",
+      "name": "Tachometer Needle",
+      "payload_on": [
+        48,
+        33,
+        6,
+        40,
+        0
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x22",
+      "name": "Fuel Level Needle",
+      "payload_on": [
+        48,
+        34,
+        6,
+        30,
+        0
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x23",
+      "name": "Instant MPG / Oil Needle",
+      "payload_on": [
+        48,
+        35,
+        6,
+        30,
+        0
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x24",
+      "name": "Cruise Ring (High Cluster)",
+      "payload_on": [
+        48,
+        36,
+        6,
+        30,
+        0
+      ],
+      "verified": false,
+      "safe": true
+    },
+    {
+      "target": "0x2A",
+      "name": "IO Target 0x2A (01 00)",
+      "payload_on": [
+        48,
+        42,
+        6,
+        1,
+        0
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x2B",
+      "name": "Telltales Mask 0x0001",
+      "payload_on": [
+        48,
+        43,
+        6,
+        0,
+        1
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x2B",
+      "name": "Telltales Mask 0x0002",
+      "payload_on": [
+        48,
+        43,
+        6,
+        0,
+        2
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x2B",
+      "name": "Telltales Mask 0x0004",
+      "payload_on": [
+        48,
+        43,
+        6,
+        0,
+        4
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x30",
+      "name": "LCD / Backlight Dim Test (sub=01)",
+      "payload_on": [
+        48,
+        48,
+        1
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x32",
+      "name": "IO Target 0x32 (sub=01 -> 70 32 20)",
+      "payload_on": [
+        48,
+        50,
+        1
+      ],
+      "verified": true,
+      "safe": true
+    },
+    {
+      "target": "0x31",
+      "name": "KOMBI Reset Trigger (06 01 00)",
+      "payload_on": [
+        48,
+        49,
+        6,
+        1,
+        0
+      ],
+      "verified": true,
+      "safe": false
+    }
+  ],
+  "notes": "Drop additional JSON cluster profiles into profiles/ to support E60, E87, E90 M3, or future BMW clusters."
+}

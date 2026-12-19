@@ -1,0 +1,12 @@
+id,source_device,source_pin,target_device,target_pin,signal_name,notes
+1,12V Bench PSU,+12 V (2-3A fused),KOMBI X11175,Pin 9,Terminal 30 Constant +12 V,Regulated 12.0 V DC only
+2,12V Bench PSU,GND (-),KOMBI X11175,Pin 18,Power Ground,Tied to common star ground
+3,12V PSU / Pin 18,GND,KS0411 4-pin,GND,CAN Reference Ground,"Mandatory common GND across PSU, KOMBI, Uno"
+4,KS0411 4-pin,CAN-H,KOMBI X11175,Pin 6,K-CAN High,Twisted pair with CAN-L
+5,KS0411 4-pin,CAN-L,KOMBI X11175,Pin 7,K-CAN Low,Twisted pair with CAN-L
+6,KOMBI X11175,Pin 4,KOMBI X11175,Pin 5,Outside Air Temp NTC,Tier 2 B50K verified -20.0C..+50.0C (+3.0C freeze chime); 10k=+10.0C
+7,KOMBI X11175,Pin 16,KOMBI X11175,Pin 18 (GND),BC / Stalk Analog Ladder,"Tier 2 verified: 1k=BC/Enter (0x21 07=0x80), 2k=Up (0x10), 3k=Down (0x20)"
+8,Arduino Uno,D10,KS0411,D10,MCP2515 SPI CS,Hardware SPI chip select
+9,Arduino Uno,D9,KS0411,D9,MicroSD SPI CS,Forced OUTPUT HIGH in setup()
+10,Arduino Uno,D8,KS0411,D8,MCP2515 INT,Polled via CAN.checkReceive() (not D2)
+11,Arduino Uno,D11/D12/D13,KS0411,D11/D12/D13,SPI MOSI/MISO/SCK,Hardware SPI bus

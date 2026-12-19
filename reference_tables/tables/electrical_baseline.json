@@ -1,0 +1,51 @@
+[
+  {
+    "metric_id": "unpowered_r_canh_canl_open",
+    "condition": "Power OFF, KOMBI disconnected",
+    "measurement_point": "X11175 Pin 6 <-> Pin 7",
+    "expected_value": "~300 kOhm",
+    "verified_notes": "Confirms no internal 120 Ohm resistor inside KOMBI"
+  },
+  {
+    "metric_id": "unpowered_r_canl_gnd",
+    "condition": "Power OFF, KOMBI disconnected",
+    "measurement_point": "X11175 Pin 7 <-> Pin 18",
+    "expected_value": "~170 kOhm",
+    "verified_notes": "Fault-tolerant transceiver quiescent impedance"
+  },
+  {
+    "metric_id": "unpowered_r_canh_gnd",
+    "condition": "Power OFF, KOMBI disconnected",
+    "measurement_point": "X11175 Pin 6 <-> Pin 18",
+    "expected_value": "~322 kOhm+",
+    "verified_notes": "Quiescent impedance to ground"
+  },
+  {
+    "metric_id": "unpowered_r_with_ks0411",
+    "condition": "Power OFF, KS0411 connected",
+    "measurement_point": "CAN-H <-> CAN-L",
+    "expected_value": "~120 Ohm",
+    "verified_notes": "From onboard '121' SMD resistor on KS0411"
+  },
+  {
+    "metric_id": "powered_sleep_canl",
+    "condition": "12V ON, bus asleep",
+    "measurement_point": "CAN-L to Pin 18 GND",
+    "expected_value": "~10.6 V",
+    "verified_notes": "Fault-tolerant K-CAN sleep pull-up"
+  },
+  {
+    "metric_id": "powered_awake_dc_avg",
+    "condition": "12V ON, 0x130 active",
+    "measurement_point": "CAN-H / CAN-L to GND",
+    "expected_value": "CAN-H ~1.468 V, CAN-L ~3.7 V",
+    "verified_notes": "Active 100 kbps bus levels"
+  },
+  {
+    "metric_id": "scope_bit_width_100k",
+    "condition": "100 kbps verified bit time",
+    "measurement_point": "CAN-H / CAN-L (SDS1202X-E)",
+    "expected_value": "10.0 us/bit",
+    "verified_notes": "20.0 us = wrong MCP_16MHZ on 8MHz; 5.0 us = wrong MCP_8MHZ on 16MHz"
+  }
+]

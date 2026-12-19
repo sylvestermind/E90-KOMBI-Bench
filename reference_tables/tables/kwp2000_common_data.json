@@ -1,0 +1,142 @@
+[
+  {
+    "did_hex": "0x1000",
+    "byte_len": 6,
+    "raw_hex": "62 10 00 14 FF 14",
+    "ascii_preview": "b.....",
+    "decoded_meaning": "CBS General Status Summary (14 FF 14)"
+  },
+  {
+    "did_hex": "0x1001",
+    "byte_len": 39,
+    "raw_hex": "62 10 01 11 80 00 F1 E3 FF 3C F0 C0 30 00 FF 20 80 00 F1 E1 FF FF F0 C0 FF 00 FF 03 80 00 F1 E5 FF FF F0 C0 18 00 FF",
+    "ascii_preview": "b........<..0.. .......................",
+    "decoded_meaning": "CBS Service Items Structs (0x11 BrakeFluid, 0x20 Microfilter, 0x03 Inspection)"
+  },
+  {
+    "did_hex": "0x100A",
+    "byte_len": 4,
+    "raw_hex": "62 10 0A 00",
+    "ascii_preview": "b...",
+    "decoded_meaning": "CBS Service Reset Counter / Flag"
+  },
+  {
+    "did_hex": "0x2500",
+    "byte_len": 57,
+    "raw_hex": "[REDACTED_READ_LIVE]",
+    "ascii_preview": "[LIVE_CLUSTER_ONLY]",
+    "decoded_meaning": "AIF/Calibration ID (redacted; query live via 0x22)"
+  },
+  {
+    "did_hex": "0x2501",
+    "byte_len": 6,
+    "raw_hex": "[REDACTED_READ_LIVE]",
+    "ascii_preview": "[LIVE_CLUSTER_ONLY]",
+    "decoded_meaning": "AIF/Calibration ID (redacted; query live via 0x22)"
+  },
+  {
+    "did_hex": "0x2502",
+    "byte_len": 24,
+    "raw_hex": "[REDACTED_READ_LIVE]",
+    "ascii_preview": "[LIVE_CLUSTER_ONLY]",
+    "decoded_meaning": "AIF/Calibration ID (redacted; query live via 0x22)"
+  },
+  {
+    "did_hex": "0x3000",
+    "byte_len": 21,
+    "raw_hex": "62 30 00 C3 EF 0A 04 1E 05 00 1E 0A 1E 0A 1E EB 2A 02 14 FF 0F",
+    "ascii_preview": "b0..............*....",
+    "decoded_meaning": "NETCODED Config Block 0 (BC / Units / Chime Config)"
+  },
+  {
+    "did_hex": "0x3001",
+    "byte_len": 67,
+    "raw_hex": "62 30 01 21 FF FF FF FF FF FF FF F7 FF FF FF FF FF FF FF FF FF FF FF FF FF FF BF FF FF FF FF EF FF FF FF FF FF FF FF FF FF EF FF FF FF FF FB FF FF FF FF FF FF FF FF FF FF EF FF FF FF FF FF FF 7E 03 00",
+    "ascii_preview": "b0.!............................................................~..",
+    "decoded_meaning": "Check-Control & Bus Feature Enable Bitmask (63B)"
+  },
+  {
+    "did_hex": "0x3002",
+    "byte_len": 12,
+    "raw_hex": "62 30 02 00 B2 5E 4D A1 AA 5F 55 A0",
+    "ascii_preview": "b0...^M.._U.",
+    "decoded_meaning": "EEPROM Calibration Block 2"
+  },
+  {
+    "did_hex": "0x2503",
+    "byte_len": 39,
+    "raw_hex": "[REDACTED_READ_LIVE]",
+    "ascii_preview": "[LIVE_CLUSTER_ONLY]",
+    "decoded_meaning": "AIF/Calibration ID (redacted; query live via 0x22)"
+  },
+  {
+    "did_hex": "0x2504",
+    "byte_len": 4,
+    "raw_hex": "62 25 04 00",
+    "ascii_preview": "b%..",
+    "decoded_meaning": "Calibration Check Status (00)"
+  },
+  {
+    "did_hex": "0x2506",
+    "byte_len": 5,
+    "raw_hex": "62 25 06 00 C1",
+    "ascii_preview": "b%...",
+    "decoded_meaning": "Firmware Variant Word (00 C1)"
+  },
+  {
+    "did_hex": "0x3003",
+    "byte_len": 5,
+    "raw_hex": "62 30 03 1C 1C",
+    "ascii_preview": "b0...",
+    "decoded_meaning": "Display / Scale Parameter Pair (1C 1C)"
+  },
+  {
+    "did_hex": "0x3004",
+    "byte_len": 15,
+    "raw_hex": "62 30 04 82 0B 45 62 E0 73 3D 00 00 00 00 00",
+    "ascii_preview": "b0...Eb.s=.....",
+    "decoded_meaning": "KOMBI Feature Config Block 4"
+  },
+  {
+    "did_hex": "0x3005",
+    "byte_len": 22,
+    "raw_hex": "62 30 05 BD 20 40 0A 05 82 03 03 77 00 2C 3A 40 46 00 18 29 31 37",
+    "ascii_preview": "b0.. @.....w.,:@F..)17",
+    "decoded_meaning": "Indicator / Dimmer / Illumination Map"
+  },
+  {
+    "did_hex": "0x3006",
+    "byte_len": 33,
+    "raw_hex": "62 30 06 1E FF FF FF FF 7D 0A 32 02 5F 00 BA 01 72 02 04 03 D4 03 3C 00 13 01 F9 01 E1 02 D4 03 FF",
+    "ascii_preview": "b0......}.2._...r.....<..........",
+    "decoded_meaning": "NTC / Gauge Sensor Lookup Table (16-bit LE monotonic curve)"
+  },
+  {
+    "did_hex": "0x3007",
+    "byte_len": 9,
+    "raw_hex": "62 30 07 F6 03 03 FF FF F6",
+    "ascii_preview": "b0.......",
+    "decoded_meaning": "Cluster Configuration Block 7"
+  },
+  {
+    "did_hex": "0x3008",
+    "byte_len": 23,
+    "raw_hex": "62 30 08 19 28 40 DC 05 2C 01 3C 00 10 0E 50 46 FF FF F0 1E 10 18 57",
+    "ascii_preview": "b0..(@..,.<...PF......W",
+    "decoded_meaning": "Gauge Scaling & Warning Thresholds (0x05DC=1500, 0x012C=300, 0x003C=60)"
+  },
+  {
+    "did_hex": "0x3009",
+    "byte_len": 35,
+    "raw_hex": "62 30 09 1E 50 0A 41 4B 91 30 91 18 C2 18 92 01 92 30 3C C3 C2 92 91 C1 C1 D1 C3 93 32 FF FF FF FF FF FF",
+    "ascii_preview": "b0..P.AK.0.......0<.........2......",
+    "decoded_meaning": "CBS Coding Matrix (mirrors 0x21 0xB0)"
+  },
+  {
+    "did_hex": "0x3050",
+    "byte_len": 14,
+    "raw_hex": "62 30 50 FA CA 3F 0A 0A 00 F3 3B 01 00 C6",
+    "ascii_preview": "b0P..?....;...",
+    "decoded_meaning": "Extended Coding Checksum / Option Block"
+  }
+]

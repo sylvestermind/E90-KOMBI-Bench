@@ -1,0 +1,72 @@
+[
+  {
+    "dtc_hex": "0xA550",
+    "status_byte": "0x20",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: CAN ID timeout (DME / engine / speed)"
+  },
+  {
+    "dtc_hex": "0xA54B",
+    "status_byte": "0x60",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: CAN ID timeout (DSC / brake)"
+  },
+  {
+    "dtc_hex": "0xA3BD",
+    "status_byte": "0x20",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: CAN ID timeout (FRM / JBE lights)"
+  },
+  {
+    "dtc_hex": "0xA554",
+    "status_byte": "0x20",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: CAN ID timeout (drivetrain/body)"
+  },
+  {
+    "dtc_hex": "0xA562",
+    "status_byte": "0x60",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: CAN ID timeout (EGS/CAS/body)"
+  },
+  {
+    "dtc_hex": "0xA3B6",
+    "status_byte": "0x60",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: CAN ID timeout (CAS / reverse / terminal)"
+  },
+  {
+    "dtc_hex": "0xA3AF",
+    "status_byte": "0x60",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: CAN ID timeout (missing vehicle bus node)"
+  },
+  {
+    "dtc_hex": "0xA3BB",
+    "status_byte": "0x60",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: CAN ID timeout (missing vehicle bus node)"
+  },
+  {
+    "dtc_hex": "0xE107",
+    "status_byte": "0x24",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: K-CAN communication / missing vehicle nodes"
+  },
+  {
+    "dtc_hex": "0xE104",
+    "status_byte": "0x20",
+    "is_active": 1,
+    "source_service": "0x18 00 FF FF",
+    "description": "KOMBI: K-CAN bus fault / bench isolation"
+  }
+]

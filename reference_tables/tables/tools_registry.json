@@ -1,0 +1,42 @@
+[
+  {
+    "tool_id": "e90_kombi_firmware",
+    "category": "FIRMWARE",
+    "name": "E90_Cluster_KS0411_MCP2515.ino",
+    "path": "E90_Cluster_KS0411_MCP2515\\E90_Cluster_KS0411_MCP2515.ino",
+    "usage_command": "arduino-cli compile -b arduino:avr:uno && arduino-cli upload -p COMx -b arduino:avr:uno",
+    "updated_at": "2026-12-18T04:00:01"
+  },
+  {
+    "tool_id": "e90_can_logger",
+    "category": "PYTHON_LOGGER",
+    "name": "e90_can_logger.py",
+    "path": "tools\\e90_can_logger.py",
+    "usage_command": "python \"tools/e90_can_logger.py\" --live --port COMx --duration 10",
+    "updated_at": "2026-12-18T04:00:01"
+  },
+  {
+    "tool_id": "e90_kwp2000_scanner",
+    "category": "KWP2000_SCANNER",
+    "name": "e90_kwp2000_scanner.py",
+    "path": "tools\\e90_kwp2000_scanner.py",
+    "usage_command": "python \"tools/e90_kwp2000_scanner.py\" --port COMx",
+    "updated_at": "2026-12-18T04:00:01"
+  },
+  {
+    "tool_id": "e90_db_builder",
+    "category": "DATABASE_TOOL",
+    "name": "build_e90_database_and_exports.py",
+    "path": "tools\\build_e90_database_and_exports.py",
+    "usage_command": "python \"tools/build_e90_database_and_exports.py\"",
+    "updated_at": "2026-12-18T04:00:01"
+  },
+  {
+    "tool_id": "e90_report_gen",
+    "category": "REPORT_GENERATOR",
+    "name": "generate_e90_report_and_logs.py",
+    "path": "tools\\generate_e90_report_and_logs.py",
+    "usage_command": "python \"tools/generate_e90_report_and_logs.py\"",
+    "updated_at": "2026-12-18T04:00:01"
+  }
+]

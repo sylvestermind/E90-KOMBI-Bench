@@ -1,0 +1,1674 @@
+[
+  {
+    "cc_id": 1,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 01 00 49 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),1(-),73(STEERING_EPS_FAULT)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 2,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 49 00 02 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),73(STEERING_EPS_FAULT),2(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 3,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 03 00 49 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),3(-),73(STEERING_EPS_FAULT)])",
+    "rx_338": "03 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 4,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 04 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),4(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 5,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 05 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),5(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 6,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 06 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),6(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 7,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 07 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),7(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 8,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 08 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),8(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 9,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 09 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),9(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 14,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 0E 00 A6 00 FE FF (ActiveCC[p=0x00]=[14(-),166(COOLANT_LOW)])",
+    "rx_338": "0E 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 15,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 0F 00 A6 00 FE FF (ActiveCC[p=0x00]=[15(-),166(COOLANT_LOW)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 16,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 10 00 A6 00 FE FF (ActiveCC[p=0x00]=[16(-),166(COOLANT_LOW)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 17,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 11 00 A6 00 FE FF (ActiveCC[p=0x00]=[17(-),166(COOLANT_LOW)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 18,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 12 00 A6 00 FE FF (ActiveCC[p=0x00]=[18(-),166(COOLANT_LOW)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 19,
+    "lamp_name": "BOOT_OPEN",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 13 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),19(BOOT_OPEN)])",
+    "rx_338": "13 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 21,
+    "lamp_name": "FIX_CAR",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 15 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),21(FIX_CAR)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 22,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 16 00 A6 00 FE FF (ActiveCC[p=0x00]=[22(-),166(COOLANT_LOW)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 24,
+    "lamp_name": "YELLOW_WARNING",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 18 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),24(YELLOW_WARNING)])",
+    "rx_338": "18 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 25,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 19 00 A6 00 FE FF (ActiveCC[p=0x00]=[25(-),166(COOLANT_LOW)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 26,
+    "lamp_name": "CRUISE_CONTROL_FAULT",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 1A 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),26(CRUISE_CONTROL_FAULT)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 27,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 1B 00 FE FF (ActiveCC[p=0x00]=[166(COOLANT_LOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 28,
+    "lamp_name": "OIL_LEVEL_LOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 1C 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),28(OIL_LEVEL_LOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 29,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 1D 00 A6 00 49 00 (ActiveCC[p=0x10]=[29(-),166(COOLANT_LOW),73(STEERING_EPS_FAULT)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 30,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 1E 00 A6 00 49 00 (ActiveCC[p=0x10]=[30(-),166(COOLANT_LOW),73(STEERING_EPS_FAULT)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 31,
+    "lamp_name": "CHECK_ENGINE_EMISSIONS",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 1F 00 49 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),31(CHECK_ENGINE_EMISSIONS),73(STEERING_EPS_FAULT)])",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 32,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 20 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),32(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 33,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "00 21 00 A6 00 1B 00 (ActiveCC[p=0x00]=[33(-),166(COOLANT_LOW),27(-)])",
+    "rx_338": "21 00 02 F0 00 FE FE FE",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 34,
+    "lamp_name": "CHECK_ENGINE",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 35,
+    "lamp_name": "DTC_DOUBLE_EXCL",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 23 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),35(DTC_DOUBLE_EXCL),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 36,
+    "lamp_name": "DSC_TRIANGLE_DOUBLE",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 24 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),36(DSC_TRIANGLE_DOUBLE),27(-)])",
+    "rx_338": "24 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 37,
+    "lamp_name": "YELLOW_TRIANGLE",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 25 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),37(YELLOW_TRIANGLE),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 38,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 26 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),38(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 39,
+    "lamp_name": "OVERHEAT_RED",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "00 27 00 A6 00 1B 00 (ActiveCC[p=0x00]=[39(OVERHEAT_RED),166(COOLANT_LOW),27(-)])",
+    "rx_338": "27 00 02 F0 00 FE FE FE",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 40,
+    "lamp_name": "START_FOOT_BRAKE",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 28 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),40(START_FOOT_BRAKE),27(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 41,
+    "lamp_name": "RED_TRIANGLE",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 29 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),41(RED_TRIANGLE),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 43,
+    "lamp_name": "SUSPENSION_WARNING",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 2B 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),43(SUSPENSION_WARNING),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 45,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 2D 00 A6 00 1B 00 (ActiveCC[p=0x00]=[45(-),166(COOLANT_LOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 46,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 2E 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),46(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 49,
+    "lamp_name": "PARTICLE_FILTER",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 31 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),49(PARTICLE_FILTER),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 55,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 37 00 A6 00 1B 00 (ActiveCC[p=0x00]=[55(-),166(COOLANT_LOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 60,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 3C 00 A6 00 1B 00 (ActiveCC[p=0x00]=[60(-),166(COOLANT_LOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 62,
+    "lamp_name": "LIMIT_RED",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 3E 00 A6 00 1B 00 (ActiveCC[p=0x00]=[62(LIMIT_RED),166(COOLANT_LOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 63,
+    "lamp_name": "TIRE_PRESSURE_RED",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 3F 00 A6 00 1B 00 (ActiveCC[p=0x00]=[63(TIRE_PRESSURE_RED),166(COOLANT_LOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 65,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 41 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),65(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 66,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 42 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),66(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 67,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 43 00 49 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),67(-),73(STEERING_EPS_FAULT)])",
+    "rx_338": "43 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 68,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 44 00 49 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),68(-),73(STEERING_EPS_FAULT)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 69,
+    "lamp_name": "CRUISE_WARNING",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 45 00 49 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),69(CRUISE_WARNING),73(STEERING_EPS_FAULT)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 70,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 46 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),70(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 71,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 47 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),71(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 74,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 4A 00 A6 00 1B 00 (ActiveCC[p=0x00]=[74(-),166(COOLANT_LOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 75,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "00 A6 00 4B 00 1B 00 (ActiveCC[p=0x00]=[166(COOLANT_LOW),75(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 78,
+    "lamp_name": "LIMIT_YELLOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 4E 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),78(LIMIT_YELLOW)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 85,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 55 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),85(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 87,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 57 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),87(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 88,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 58 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),88(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 89,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 59 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),89(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 90,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 5A 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),90(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 91,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 5B 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),91(-)])",
+    "rx_338": "5B 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 92,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 5C 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),92(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 93,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 5D 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),93(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 94,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 5E 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),94(-)])",
+    "rx_338": "5E 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 95,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 5F 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),95(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 103,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 67 00 A6 00 4B 00 (ActiveCC[p=0x10]=[103(-),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 104,
+    "lamp_name": "GEARBOX_TEMP_YELLOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 68 00 4B 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),104(GEARBOX_TEMP_YELLOW),75(-)])",
+    "rx_338": "68 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 105,
+    "lamp_name": "GEARBOX_TEMP_RED",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 69 00 A6 00 4B 00 (ActiveCC[p=0x10]=[105(GEARBOX_TEMP_RED),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 106,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 6A 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),106(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 107,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 6B 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),107(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 108,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 6C 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),108(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 109,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 6D 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),109(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 111,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 6F 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),111(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 113,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 71 00 A6 00 4B 00 (ActiveCC[p=0x10]=[113(-),166(COOLANT_LOW),75(-)])",
+    "rx_338": "71 00 02 F0 00 FE FE FE",
+    "rx_205": "0xF3"
+  },
+  {
+    "cc_id": 114,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 72 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),114(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 115,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 73 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),115(-)])",
+    "rx_338": "73 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 116,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 74 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),116(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 117,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 75 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),117(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 118,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 76 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),118(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 119,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 77 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),119(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 120,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 78 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),120(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 121,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 79 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),121(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 122,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 7A 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),122(-)])",
+    "rx_338": "7A 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 123,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 7B 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),123(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 124,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 7C 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),124(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 125,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 7D 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),125(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 126,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 7E 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),126(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 127,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 7F 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),127(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 128,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 80 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),128(-)])",
+    "rx_338": "80 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 129,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 81 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),129(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 130,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 82 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),130(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 131,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 83 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),131(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 132,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 84 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),132(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 133,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 85 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),133(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 134,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 86 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),134(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 135,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 87 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),135(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 136,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 88 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),136(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 137,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 89 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),137(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 138,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 8A 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),138(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 139,
+    "lamp_name": "TIRE_FL_LOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 8B 00 A6 00 4B 00 (ActiveCC[p=0x10]=[139(TIRE_FL_LOW),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 140,
+    "lamp_name": "TIRE_RR_LOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 8C 00 A6 00 4B 00 (ActiveCC[p=0x10]=[140(TIRE_RR_LOW),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 141,
+    "lamp_name": "TIRE_RL_LOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 8D 00 A6 00 4B 00 (ActiveCC[p=0x10]=[141(TIRE_RL_LOW),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 142,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 8E 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),142(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 143,
+    "lamp_name": "TIRE_FR_LOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 8F 00 A6 00 4B 00 (ActiveCC[p=0x10]=[143(TIRE_FR_LOW),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 144,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 90 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),144(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 145,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 91 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),145(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 147,
+    "lamp_name": "TIRE_ALL_LOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 93 00 A6 00 4B 00 (ActiveCC[p=0x10]=[147(TIRE_ALL_LOW),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 148,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 94 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),148(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 149,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 4B 00 95 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),75(-),149(-)])",
+    "rx_338": "95 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 152,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 98 00 A6 00 4B 00 (ActiveCC[p=0x10]=[152(-),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 153,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 99 00 4B 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),153(-),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 161,
+    "lamp_name": "BATTERY_YELLOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A1 00 A6 00 4B 00 (ActiveCC[p=0x10]=[161(BATTERY_YELLOW),166(COOLANT_LOW),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 162,
+    "lamp_name": "ALARM_EXCL",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 A2 00 4B 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),162(ALARM_EXCL),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 164,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 A4 00 4B 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),164(-),75(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 165,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A5 00 A6 00 A4 00 (ActiveCC[p=0x10]=[165(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "A5 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 166,
+    "lamp_name": "COOLANT_LOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 A4 00 4B 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),164(-),75(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 167,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 A4 00 A7 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),164(-),167(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 168,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 A8 00 1B 00 FE FF (ActiveCC[p=0x11]=[168(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 169,
+    "lamp_name": "EXCLAMATION_YELLOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 A9 00 1B 00 FE FF (ActiveCC[p=0x11]=[169(EXCLAMATION_YELLOW),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 170,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 AA 00 A6 00 A4 00 (ActiveCC[p=0x10]=[170(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 171,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 AB 00 A6 00 A4 00 (ActiveCC[p=0x10]=[171(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 172,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 AC 00 A6 00 A4 00 (ActiveCC[p=0x10]=[172(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "AC 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 173,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 AD 00 A6 00 A4 00 (ActiveCC[p=0x10]=[173(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 174,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 AE 00 1B 00 FE FF (ActiveCC[p=0x11]=[174(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 176,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 B0 00 A4 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),176(-),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 178,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "10 B2 00 A6 00 A4 00 (ActiveCC[p=0x10]=[178(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "B2 00 02 F0 00 FE FE FE",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 179,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 B3 00 A6 00 A4 00 (ActiveCC[p=0x10]=[179(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 180,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "11 1B 00 B4 00 FE FF (ActiveCC[p=0x11]=[27(-),180(-)])",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 184,
+    "lamp_name": "DTC_BLINKING",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "11 B8 00 1B 00 FE FF (ActiveCC[p=0x11]=[184(DTC_BLINKING),27(-)])",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 185,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "11 B9 00 1B 00 FE FF (ActiveCC[p=0x11]=[185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 186,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "10 BA 00 A6 00 A4 00 (ActiveCC[p=0x10]=[186(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 187,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "10 A6 00 BB 00 A4 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),187(-),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 192,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "11 C0 00 B9 00 1B 00 (ActiveCC[p=0x11]=[192(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 195,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "11 C3 00 B9 00 1B 00 (ActiveCC[p=0x11]=[195(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 196,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "21 49 00 C4 00 B9 00 (ActiveCC[p=0x21]=[73(STEERING_EPS_FAULT),196(-),185(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 197,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "21 49 00 C5 00 B9 00 (ActiveCC[p=0x21]=[73(STEERING_EPS_FAULT),197(-),185(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 203,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 CB 00 A6 00 A4 00 (ActiveCC[p=0x10]=[203(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 205,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 CD 00 A6 00 A4 00 (ActiveCC[p=0x10]=[205(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 206,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 CE 00 B9 00 1B 00 (ActiveCC[p=0x11]=[206(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 208,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "11 D0 00 B9 00 1B 00 (ActiveCC[p=0x11]=[208(-),185(-),27(-)])",
+    "rx_338": "D0 00 02 F0 00 FE FE FE",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 209,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 D1 00 B9 00 1B 00 (ActiveCC[p=0x11]=[209(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 210,
+    "lamp_name": "",
+    "triage_bucket": "HIGH_INTEREST",
+    "rx_336": "10 D2 00 A6 00 A4 00 (ActiveCC[p=0x10]=[210(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "D2 00 02 F0 00 FE FE FE",
+    "rx_205": "0xF1"
+  },
+  {
+    "cc_id": 212,
+    "lamp_name": "OIL_PRESSURE_RED",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 D4 00 A6 00 A4 00 (ActiveCC[p=0x10]=[212(OIL_PRESSURE_RED),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 213,
+    "lamp_name": "BATTERY_RED",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 D5 00 A6 00 A4 00 (ActiveCC[p=0x10]=[213(BATTERY_RED),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 216,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 D8 00 B9 00 1B 00 (ActiveCC[p=0x11]=[216(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 217,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 D9 00 B9 00 1B 00 (ActiveCC[p=0x11]=[217(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 229,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 E5 00 B9 00 1B 00 (ActiveCC[p=0x11]=[229(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 231,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 E7 00 A6 00 A4 00 (ActiveCC[p=0x10]=[231(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 232,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 E8 00 A6 00 A4 00 (ActiveCC[p=0x10]=[232(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 233,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 E9 00 A6 00 A4 00 (ActiveCC[p=0x10]=[233(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 236,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 EC 00 A6 00 A4 00 (ActiveCC[p=0x10]=[236(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "EC 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 237,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 A4 00 ED 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),164(-),237(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 244,
+    "lamp_name": "FOOT_TO_BRAKE",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 F4 00 A6 00 A4 00 (ActiveCC[p=0x10]=[244(FOOT_TO_BRAKE),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 245,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 F5 00 B9 00 1B 00 (ActiveCC[p=0x11]=[245(-),185(-),27(-)])",
+    "rx_338": "F5 00 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 248,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 F8 00 A6 00 A4 00 (ActiveCC[p=0x10]=[248(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 250,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 FA 00 A6 00 A4 00 (ActiveCC[p=0x10]=[250(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 251,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "21 49 00 FB 00 B9 00 (ActiveCC[p=0x21]=[73(STEERING_EPS_FAULT),251(-),185(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 254,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 FE 00 A6 00 A4 00 (ActiveCC[p=0x20]=[254(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 255,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 FF 00 B9 00 1B 00 (ActiveCC[p=0x11]=[255(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 257,
+    "lamp_name": "OVERHEAT_YELLOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 01 01 A6 00 A4 00 (ActiveCC[p=0x10]=[257(OVERHEAT_YELLOW),166(COOLANT_LOW),164(-)])",
+    "rx_338": "01 01 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 259,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 03 01 B9 00 1B 00 (ActiveCC[p=0x11]=[259(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 260,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 04 01 B9 00 1B 00 (ActiveCC[p=0x11]=[260(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 261,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 05 01 B9 00 1B 00 (ActiveCC[p=0x11]=[261(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 262,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 06 01 B9 00 1B 00 (ActiveCC[p=0x11]=[262(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 265,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 09 01 A6 00 A4 00 (ActiveCC[p=0x10]=[265(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 266,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 0A 01 A6 00 A4 00 (ActiveCC[p=0x10]=[266(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "0A 01 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 268,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 0C 01 B9 00 1B 00 (ActiveCC[p=0x11]=[268(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 270,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 0E 01 B9 00 1B 00 (ActiveCC[p=0x11]=[270(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 271,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 0F 01 A6 00 A4 00 (ActiveCC[p=0x10]=[271(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 272,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 10 01 B9 00 1B 00 (ActiveCC[p=0x11]=[272(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 273,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 11 01 A6 00 A4 00 (ActiveCC[p=0x10]=[273(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 275,
+    "lamp_name": "FUEL_LOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 13 01 A4 00 (ActiveCC[p=0x10]=[166(COOLANT_LOW),275(FUEL_LOW),164(-)])",
+    "rx_338": "13 01 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 277,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 15 01 B9 00 1B 00 (ActiveCC[p=0x11]=[277(-),185(-),27(-)])",
+    "rx_338": "15 01 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 278,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 A6 00 A4 00 16 01 (ActiveCC[p=0x10]=[166(COOLANT_LOW),164(-),278(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 280,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 18 01 A6 00 A4 00 (ActiveCC[p=0x10]=[280(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 287,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 1F 01 A6 00 A4 00 (ActiveCC[p=0x10]=[287(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 288,
+    "lamp_name": "GEARBOX_ISSUE_YELLOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 20 01 B9 00 1B 00 (ActiveCC[p=0x11]=[288(GEARBOX_ISSUE_YELLOW),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 289,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 21 01 A6 00 A4 00 (ActiveCC[p=0x20]=[289(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 290,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 22 01 A6 00 A4 00 (ActiveCC[p=0x20]=[290(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "22 01 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 291,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 23 01 B9 00 1B 00 (ActiveCC[p=0x11]=[291(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 292,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 24 01 B9 00 1B 00 (ActiveCC[p=0x11]=[292(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 293,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 25 01 B9 00 1B 00 (ActiveCC[p=0x11]=[293(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 295,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "10 27 01 A6 00 A4 00 (ActiveCC[p=0x10]=[295(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 296,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 28 01 B9 00 1B 00 (ActiveCC[p=0x11]=[296(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 297,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 29 01 B9 00 1B 00 (ActiveCC[p=0x11]=[297(-),185(-),27(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 298,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "11 2A 01 B9 00 1B 00 (ActiveCC[p=0x11]=[298(-),185(-),27(-)])",
+    "rx_338": "2A 01 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 299,
+    "lamp_name": "SOS_TELEMATICS_FAULT",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "21 2A 01 2B 01 B9 00 (ActiveCC[p=0x21]=[298(-),299(SOS_TELEMATICS_FAULT),185(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 301,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "21 2A 01 2D 01 B9 00 (ActiveCC[p=0x21]=[298(-),301(-),185(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 302,
+    "lamp_name": "CAR_CAN_ROLL",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 2E 01 A6 00 A4 00 (ActiveCC[p=0x20]=[302(CAR_CAN_ROLL),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 303,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "21 2A 01 2F 01 B9 00 (ActiveCC[p=0x21]=[298(-),303(-),185(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 305,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "21 2A 01 31 01 B9 00 (ActiveCC[p=0x21]=[298(-),305(-),185(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 307,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 33 01 A6 00 A4 00 (ActiveCC[p=0x20]=[307(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "33 01 02 F0 00 FE FE FE",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 308,
+    "lamp_name": "BRAKE_FLUID_RED",
+    "triage_bucket": "NO_RESPONSE",
+    "rx_336": "",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 322,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 42 01 A6 00 A4 00 (ActiveCC[p=0x20]=[322(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 323,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 43 01 A6 00 A4 00 (ActiveCC[p=0x20]=[323(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 326,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 46 01 A6 00 A4 00 (ActiveCC[p=0x20]=[326(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "46 01 02 F0 00 FE FE FE",
+    "rx_205": "0xF3"
+  },
+  {
+    "cc_id": 334,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 4E 01 A6 00 A4 00 (ActiveCC[p=0x20]=[334(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 335,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 4F 01 A6 00 A4 00 (ActiveCC[p=0x20]=[335(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "4F 01 02 F0 00 FE FE FE",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 347,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 5B 01 A6 00 A4 00 (ActiveCC[p=0x20]=[347(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 349,
+    "lamp_name": "AUTO_GEARBOX_YELLOW",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 5D 01 A6 00 A4 00 (ActiveCC[p=0x20]=[349(AUTO_GEARBOX_YELLOW),166(COOLANT_LOW),164(-)])",
+    "rx_338": "5D 01 02 F0 00 FE FE FE",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 350,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 5E 01 A6 00 A4 00 (ActiveCC[p=0x20]=[350(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 351,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 5F 01 A6 00 A4 00 (ActiveCC[p=0x20]=[351(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  },
+  {
+    "cc_id": 353,
+    "lamp_name": "BRAKES_HOT",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 61 01 A6 00 A4 00 (ActiveCC[p=0x20]=[353(BRAKES_HOT),166(COOLANT_LOW),164(-)])",
+    "rx_338": "61 01 02 F0 00 FE FE FE",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 367,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 6F 01 A6 00 A4 00 (ActiveCC[p=0x20]=[367(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 369,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 71 01 A6 00 A4 00 (ActiveCC[p=0x20]=[369(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 370,
+    "lamp_name": "",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 72 01 A6 00 A4 00 (ActiveCC[p=0x20]=[370(-),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 446,
+    "lamp_name": "CHECKERED_FLAG",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 BE 01 A6 00 A4 00 (ActiveCC[p=0x20]=[446(CHECKERED_FLAG),166(COOLANT_LOW),164(-)])",
+    "rx_338": "BE 01 02 F0 00 FE FE FE",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 508,
+    "lamp_name": "ALARM_LIGHT",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 FC 01 A6 00 A4 00 (ActiveCC[p=0x20]=[508(ALARM_LIGHT),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 640,
+    "lamp_name": "ADBLUE_RED",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 80 02 A6 00 A4 00 (ActiveCC[p=0x20]=[640(ADBLUE_RED),166(COOLANT_LOW),164(-)])",
+    "rx_338": "80 02 02 F0 00 FE FE FE",
+    "rx_205": "0xF4"
+  },
+  {
+    "cc_id": 715,
+    "lamp_name": "DOOR_OPEN_LEFT",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 CB 02 A6 00 A4 00 (ActiveCC[p=0x20]=[715(DOOR_OPEN_LEFT),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": "0xF0"
+  },
+  {
+    "cc_id": 716,
+    "lamp_name": "DOOR_OPEN_RIGHT",
+    "triage_bucket": "ACK_ONLY",
+    "rx_336": "20 CC 02 A6 00 A4 00 (ActiveCC[p=0x20]=[716(DOOR_OPEN_RIGHT),166(COOLANT_LOW),164(-)])",
+    "rx_338": "",
+    "rx_205": ""
+  }
+]

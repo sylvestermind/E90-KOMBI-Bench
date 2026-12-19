@@ -1,0 +1,8 @@
+[
+  {
+    "skill_id": "bmw_e90_kombi_bench_bringup",
+    "title": "BMW E90 KOMBI ([HW_ID_REDACTED], SW 89.45.80) K-CAN Bench Bring-Up",
+    "summary": "100 kbps K-CAN on Uno + KS0411 requires MCP_16MHZ (verified crystal), D9 SD_CS forced HIGH, D8 polled INT, common GND, and One-Shot TX (CAN.enOneShotTX()) while the 121 (120 Ohm) SMD resistor remains populated.",
+    "updated_at": "2026-12-18T04:00:01"
+  }
+]

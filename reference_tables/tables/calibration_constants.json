@@ -1,0 +1,72 @@
+[
+  {
+    "parameter": "rpm_scale_permille",
+    "value": 1000,
+    "meaning": "1000 = 1.000x RPM multiplier applied in 0x0AA"
+  },
+  {
+    "parameter": "speed_scale_permille",
+    "value": 1000,
+    "meaning": "1000 = 1.000x speed multiplier applied in 0x1A6/0x1A0"
+  },
+  {
+    "parameter": "speed_pulse_cal",
+    "value": 44,
+    "meaning": "SPEED_CALIBRATION offset used in 0x1A6 wheel pulse integrator"
+  },
+  {
+    "parameter": "mpg_scale_permille",
+    "value": 1000,
+    "meaning": "1000 = 1.000x instantaneous fuel-flow scale in 0x1D0"
+  },
+  {
+    "parameter": "fuel_kwp_0pct",
+    "value": 0,
+    "meaning": "KWP2000 0x30 0x22 stepper steps at 0% fuel"
+  },
+  {
+    "parameter": "fuel_can_0pct",
+    "value": 950,
+    "meaning": "K-CAN 0x349 dual-sender raw value at 0% fuel"
+  },
+  {
+    "parameter": "fuel_kwp_25pct",
+    "value": 510,
+    "meaning": "KWP2000 0x30 0x22 stepper steps at 25% fuel"
+  },
+  {
+    "parameter": "fuel_can_25pct",
+    "value": 1800,
+    "meaning": "K-CAN 0x349 dual-sender raw value at 25% fuel"
+  },
+  {
+    "parameter": "fuel_kwp_50pct",
+    "value": 1019,
+    "meaning": "KWP2000 0x30 0x22 stepper steps at 50% fuel"
+  },
+  {
+    "parameter": "fuel_can_50pct",
+    "value": 2840,
+    "meaning": "K-CAN 0x349 dual-sender raw value at 50% fuel"
+  },
+  {
+    "parameter": "fuel_kwp_75pct",
+    "value": 1529,
+    "meaning": "KWP2000 0x30 0x22 stepper steps at 75% fuel"
+  },
+  {
+    "parameter": "fuel_can_75pct",
+    "value": 4040,
+    "meaning": "K-CAN 0x349 dual-sender raw value at 75% fuel"
+  },
+  {
+    "parameter": "fuel_kwp_100pct",
+    "value": 2038,
+    "meaning": "KWP2000 0x30 0x22 stepper steps at 100% fuel"
+  },
+  {
+    "parameter": "fuel_can_100pct",
+    "value": 5750,
+    "meaning": "K-CAN 0x349 dual-sender raw value at 100% fuel"
+  }
+]

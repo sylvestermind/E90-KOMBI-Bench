@@ -1,0 +1,1037 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+"http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<title>BMW CANBUS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="/css/lb_css2.css">
+</head>
+<style>
+
+table{
+  background     : #222;
+  color          : #eee;
+  border         : 1px solid #ddd;
+  border-radius  : 4px;
+  text-align     : left;
+  bordercolor    : #202020 ;
+
+}
+
+th, td {
+  border: 1px solid #555;
+  font-size : 11pt;
+  padding-top :3px;
+  padding-bottom :3px;
+}
+
+
+</style>
+<div id="mySidenav" class="sidenav">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+  <p>Polestar<p>
+  <a href="/wiring/diagram.php">Interactive block diagram</a>
+  <a href="/polestar/schematics.html">Schematic Diagrams</a>
+  <a href="/polestar/canbus.html">Polestar CANBUS</a>
+  <a href="/polestar/linbus.html">Polestar LIN Bus</a>
+  <a href="/polestar/overview.html">HK Audio teardown</a>
+  <a href="/polestar/range.html">Range Calculator</a>
+  <p>Austin A30<p>
+  <a href="/A30/mechanical.html">Mechanical</a>
+  <a href="/A30/eurotrips.html">Euro Trips</a>
+  <a href="/A30/gallery.html">Gallery</a>
+  <a href="/A30/speedo.html">Digital Dash</a>
+  <p>Archive<p>
+  <a href="/can/k_can.html">BMW Can-bus</a>
+  <a href="/A30/computer.html">A30 computer</a>
+  <a href="/Bread/">Recipes</a>
+  <p>Logging<p>
+  <a href="/temperature/temperature.php">Weather</a>
+  <a href="/power/index.php">Power</a>
+</div>
+<section>
+<article>
+
+  <header><span style="font-size:25px;cursor:pointer;float:left" onclick="openNav()">&#9776; Menu</span>BMW Can-bus Codes</header> 
+  <a href = "k_can_overview.html"><button class="tc_button" style="width: 23%">Overview</button></a>
+  <a href = "k_can.html"><button class="tc_button"style="width: 23%" >Canbus ID's</button></a>
+  <a href = "k_can_interface.html"><button class="tc_button" style="width: 23%" >Interface</button></a>
+  <a href = "https://www.loopybunny.co.uk"><button class="tc_button" style="width: 23%" >Loopybunny</button></a>
+  <br><br>
+
+    <font color="red">This is now part of an archive page and is no longer actively maintained<br>
+    The information on these pages was generated back in 2012. <br></font>
+    <br>
+    The following information was derived from the K-CAN interface of a BMW X1 (E84) & X2 (F39).<br>
+		Other BMW models (and BMW Mini's) have a similar data packet arrangement but with different CAN-ID's.<br>
+    <br>
+    <br>
+Click on the Can-ID for more information on that register.<br>
+	
+
+ <table>
+		<tr>
+      <th width=60>Can-ID</th>
+      <th width=58>Length</th>
+      <th width=218>DATA Packet HEX</th>
+      <th width=255>DATA Packet DECIMAL</th>
+      <th width=298>Register Description</th>
+      <th width=35>Reg</th>
+      <th width=55>KCan1</th>
+      <th width=55>KCan2</th>
+      <th width=75>Source</th>
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0A5">0A5</a> </td>
+      <td  ALIGN="center">8</td>
+      <td >CD D5 EC <font color="RED">C7 7E</font><font color="GREEN"> 34 0C</font> F1</td>
+      <td >205 213 236 <font color="RED">199 126</font><font color="GREEN"> 052 012</font> 241</td>
+      <td ><font color="RED">Throttle</font> and <font color="GREEN">RPM</font></td>
+      <td ALIGN="center">&nbsp; </td>
+      <td ALIGN="center"><font color="RED">N</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0A8">0A8</a> </td>
+      <td  ALIGN="center">8</td>
+      <td >54 <font color="BLUE">D7 2B </font><font color="CYAN">D0 2B</font><font color="RED"> F0</font> 0F<font color="GREEN"> 02</font></td>
+      <td >084<font color="BLUE"> 215 043</font><font color="CYAN"> 208 043</font><font color="RED"> 240</font> 015<font color="GREEN"> 002</font></td>
+      <td ><font color="BLUE">Torque, </font><font color="RED">Clutch</font> and <font color="GREEN">Brake</font> status</td>
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0AA">0AA</a> </td>
+      <td  ALIGN="center">8</td>
+      <td >5F 59 <font color="GREEN">FF 00</font>  <font color="RED">34 0D</font> 80 99</td>
+      <td >095 089 <font color="GREEN">255 000 </font> <font color="RED">052 013</font> 128 153</td>
+      <td ><font color="RED">Engine RPM</font> and <font color="GREEN">throttle position</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0C0">0C0</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">F4</font> FF</td>
+      <td ><font color="RED">244</font> 255</td>
+      <td >ABS / Brake counter</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center"><font color="GREY">JBE</font></td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td>0C4</td>
+      <td  ALIGN="center">7</td>
+      <td >83<font color="RED"> FD FC</font><font color="ORANGE"> 00 00</font> FF F1</td>
+      <td >131<font color="RED"> 253 252</font><font color="ORANGE"> 000 000</font> 255 241</td>
+      <td ><font color="RED">Steering Wheel position</font> (See 0C8)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0C8">0C8</a> </td>
+      <td  ALIGN="center">6</td>
+      <td ><font color="RED">DD 07</font> FC<font color="ORANGE"> 00 00</font> FF</td>
+      <td ><font color="RED">221 007</font> 252<font color="ORANGE"> 000 000</font> 255</td>
+      <td ><font color="RED">Steering Wheel position</font> (Sent 2x often 0C4)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">SZL</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0CE">0CE</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">DA 02</font> DC 02<font color="RED"> DC 02</font> D9 02</td>
+      <td ><font color="RED">218 002</font> 220 002<font color="RED"> 220 002</font> 217 002</td>
+      <td >Individual Wheel Speeds (4x Pairs)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0D7">0D7</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">C3</font> FF</td>
+      <td ><font color="RED">195</font> 255</td>
+      <td >Counter (Airbag / Seatbelt Related)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=doors">0E2</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">81 </font>FF E7 <font color="GREEN">FC </font>FF FF FF FF</td>
+      <td ><font color="RED">129 </font>255 231 <font color="GREEN">252 </font>255 255 255 255</td>
+      <td >Passenger door status <font color="RED">Unlocked</font>, <font color="GREEN">Open</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">JBE</font></td> <!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=doors">0E6</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">81 </font>FF E7 <font color="GREEN">FC </font>FF FF FF FF</td>
+      <td ><font color="RED">129 </font>255 231 <font color="GREEN">252 </font>255 255 255 255</td>
+      <td >Rear Passenger door status <font color="RED">Unlocked</font>, <font color="GREEN">Open</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">JBE</font></td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=doors">0EA</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">81 </font>FF E7 <font color="GREEN">FC </font>FF FF FF FF</td>
+      <td ><font color="RED">129 </font>255 231 <font color="GREEN">252 </font>255 255 255 255</td>
+      <td >Driver door status <font color="RED">Unlocked</font>, <font color="GREEN">Open</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">JBE</font></td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=doors">0EE</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">81 </font>FF E7 <font color="GREEN">FC </font>FF FF FF FF</td>
+      <td ><font color="RED">129 </font>255 231 <font color="GREEN">252 </font>255 255 255 255</td>
+      <td >Rear Driver door status <font color="RED">Unlocked</font>, <font color="GREEN">Open</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0F2">0F2</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">F1 </font>FF <font color="BLUE">87 </font><font color="GREEN">C0 </font>FF FF FF FF</td>
+      <td ><font color="RED">241 </font>255<font color="BLUE"> 135</font> <font color="GREEN">192 </font>255 255 255 255</td>
+      <td >Boot status <font color="RED">Unlocked</font>, <font color="BLUE">release button</font>, <font color="GREEN">Open</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0FA">0FA</a> </td>
+      <td  ALIGN="center">3</td>
+      <td ><font color="RED">C0 00</font> FF</td>
+      <td ><font color="RED">192 000</font> 255</td>
+      <td >Electric Window controls (Driver controls)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=0FB">0FB</a> </td>
+      <td  ALIGN="center">3</td>
+      <td ><font color="RED">C7</font> FF FF</td>
+      <td ><font color="RED">199 </font>255 255</td>
+      <td >Electric Window controls (Front Passenger)</td>
+      <td ALIGN="center">W</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=130">130</a> </td>
+      <td  ALIGN="center">5</td>
+      <td ><font color="RED">45 40 21 8F FE </font></td>
+      <td ><font color="RED">069 064 033 143 254</font></td>
+      <td ><font color="RED">Ignition and Key status (Term 15 / R ON?) </font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">CAS</font></td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=193">193</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="GREEN">27 </font><font color="RED">FE F1 </font>00 F8 <font color="RED">50 00</font> 00</td>
+      <td ><font color="GREEN">039 </font><font color="RED">254 241 </font>000 <font color="RED">248 080</font> 000 000</td>
+      <td ><font color="GREEN">Timer </font>& <font color="RED">Cruise control status</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=19E">19E</a> </td>
+      <td  ALIGN="center">8</td>
+      <td >00 E0<font color="RED"> B3 </font>FC F0 <font color="RED"> 43 00</font> 65</td>
+      <td >000 224 <font color="RED">179 </font>252 240 <font color="RED">067 000 </font> 101</td>
+      <td >ABS / Braking force</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">DSC</td><!-- flag_KCAN1 -->
+          </tr>
+		<tr>
+      <td><a href="canid.php?ID=1A1">1A1</a> </td>
+      <td  ALIGN="center">5</td>
+      <td >BE DE <font color="RED">12 04 </font>91</td>
+      <td >190 222 <font color="RED">018 004 </font>145</td>
+      <td ><font color="RED">Speed</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="RED">N</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1A6">1A6</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">13 4D 46 4D 33 4D </font>D0 FF</td>
+      <td ><font color="RED">019 077 070 077 051 077 </font>208 255</td>
+      <td >Speed, as used by the instrument cluster</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1B4">1B4</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">00 D0 </font>E0 F8 00 <font color="GREEN">32 </font>FE 91</td>
+      <td ><font color="RED">000 208 </font>224 248 000 <font color="GREEN">050 </font>254 145</td>
+      <td ><font color="RED">Speed </font>[MPH] <font color="GREEN">Handbrake </font>status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">Kombi</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1C2">1C2</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">8D 72 5B 5A </font><font color="GREEN">FF FF FF FF</font></td>
+      <td ><font color="RED">141 114 091 090 </font><font color="GREEN">255 255 255 255</font></td>
+      <td >PDC <font color="RED">(Reverse) </font>/ <font color="GREEN">(Front) </font>Sensor data</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1D0">1D0</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">4C</font> FF 63 CD 5D 37<font color="GREEN"> CD</font><font color="ORANGE"> A8</font></td>
+      <td ><font color="RED">076</font> 255 099 208 093 055 <font color="GREEN">205</font><font color="ORANGE"> 168</font></td>
+      <td ><font color="RED">Engine temp</font>, <font color="ORANGE">Pressure sensor</font> & <font color="GREEN">Handbrake</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1D6">1D6</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">C0 0C</font></td>
+      <td ><font color="RED">192 012</font></td>
+      <td >MFL (Steering Wheel) Buttons</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">SZL</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1E1">1E1</a></td>
+      <td  ALIGN="center">6</td>
+      <td ><font color="RED">D4 F1 </font><font color="GREEN">00</font> FF FF FF</td>
+      <td ><font color="RED">212 241</font> <font color="GREEN">000</font> 255 255 255</td>
+      <td ><font color="RED">Counter</font> and <font color="GREEN">Door</font> Status (200mS intervals)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1E3">1E3</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">F1</font> FF</td>
+      <td ><font color="RED">141</font> 255</td>
+      <td >Interior Light Switch</td>
+      <td ALIGN="center">W</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1EE">1EE</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">00 </font>FF</td>
+      <td ><font color="RED">000 </font>255</td>
+      <td >Indicator Stalk position</td>	
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=1F6">1F6</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">80 </font>F0</td>
+      <td ><font color="RED">128 </font>240</td>
+      <td >Indicator Status</td>
+      <td ALIGN="center">W*</td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=202">202</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">54</font> FF</td>
+      <td ><font color="RED">084</font> 255</td>
+      <td >Lights (Dimmer Status)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">Kombi</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=21A">21A</a> </td>
+      <td  ALIGN="center">3</td>
+      <td ><font color="RED">05 12 </font>F7</td>
+      <td ><font color="RED">005 018 </font>247</td>
+      <td >Lighting Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=23A">23A</a> </td>
+      <td  ALIGN="center">4</td>
+      <td >00 <font color="RED">30 00</font> 60</td>
+      <td >000 <font color="RED">048 000</font> 096</td>
+      <td >Remote Control Keyfob Actions</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=246">246</a> </td>
+      <td  ALIGN="center">5</td>
+      <td ><font color="RED">3F </font> F3 00 FC FF</td>
+      <td ><font color="RED">063 </font> 243 000 252 255</td>
+      <td >Air Con, Demister Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=24A">24A</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">06 </font>FF</td>
+      <td ><font color="RED">006</font> 255</td>
+      <td >Reverse Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td>24B</td>
+      <td  ALIGN="center">2</td>
+      <td >00 F8</td>
+      <td >000 248 </td>
+      <td >Door status, similar to 2FC</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=252">252</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">CE </font>FF</td>
+      <td ><font color="RED">206</font> 255</td>
+      <td >Windscreen Wiper Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center"><font color="GREY">JBE</font></td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=264">264</a> </td>
+      <td  ALIGN="center">6</td>
+      <td >E1 FD <font color="RED"> 21 A2 </font>7F 1E</td>
+      <td >225 253 <font color="RED"> 033 162 </font> 127 030</td>
+      <td ><font color="RED">iDrive  </font>Controller (Rotary Control)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">CON</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=267">267</a> </td>
+      <td  ALIGN="center">6</td>
+      <td >E1 FD CC<font color="RED"> 01 </font>DE<font color="RED"> 01</font></td>
+      <td >225 253 204<font color="RED"> 001 </font>222<font color="RED"> 001</font></td>
+      <td ><font color="RED">iDrive  </font>Controller (Direction / Buttons)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">CON</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr> 	
+      <td><a href="canid.php?ID=26E">26E</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">00 40 7F </font>50 FF FF FF FF</td>
+      <td ><font color="RED">000 064 127 </font>080 255 255 255 255</td>
+      <td >Ignition Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">CAS</font></td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=273">273</a> </td>
+      <td  ALIGN="center">8</td>
+      <td >1D E1 00 F0 FF 7F DE<font color="RED"> 04</font></td>
+      <td >029 225 000 240 255 127 222<font color="RED"> 004</font></td>
+      <td ><font color="RED">CCC / CIC </font>Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">CIC</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=277">277</a> </td>
+      <td  ALIGN="center">8</td>
+      <td >E1 9D <font color="RED">04 </font>FF</td>
+      <td >225 157 <font color="RED">004 </font>255</td>
+      <td ><font color="RED">iDrive </font>controller reply to 0x273</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">CON</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=286">286</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">00 </font>FF</td>
+      <td ><font color="RED">000</font> 255</td>
+      <td >Rear View Mirror, Light sensor</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2A6">2A6</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">00 </font>F9</td>
+      <td ><font color="RED">000</font> 249</td>
+      <td >Windscreen Wiper Controls</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">SZL</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2B4">2B4</a> </td>
+      <td  ALIGN="center">2</td>
+      <td >00 <font color="RED">F2</font></td>
+      <td >000 <font color="RED">242</font></td>
+      <td >Door locking (Via Remote Control)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2B8">2B8</a> </td>
+      <td  ALIGN="center">6</td>
+      <td >31 00 F0 00 00 <font color="RED">E3</font></td>
+      <td >049 000 240 000 000 <font color="RED">227</font></td>
+      <td ><font color="RED">Reset</font> Av Fuel  / Speed</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">Radio</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2BA">2BA</a> </td>
+      <td  ALIGN="center">5</td>
+      <td >00 00 00 00 <font color="RED">10</font></td>
+      <td >000 000 000 000 <font color="RED">16</font></td>
+      <td >Counter (Toggle / Heartbeat)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">Kombi</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2CA">2CA</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">61 </font>FF</td>
+      <td ><font color="RED">097</font> 255</td>
+      <td >Outside temperature</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">TBC</td>
+      <td ALIGN="center">Kombi</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2D6">2D6</a></td>
+      <td  ALIGN="center">3</td>
+      <td >FF <font color="RED">FC </font>FF</td>
+      <td >255 <font color="RED">252 </font>255</td>
+      <td >Air Conditioning Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2E6">2E6</a></td>
+      <td  ALIGN="center">8</td>
+      <td >64 00 00 FF 00<font color="RED"> 01</font> 3F <font color="GREEN">34</font></td>
+      <td >100 000 000 255 000 <font color="RED">001</font> 063<font color="GREEN"> 052</font></td>
+      <td >Climate control status (<font color="RED">Fan</font> and<font color="GREEN"> Temp</font> speed)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2EA">2EA</a></td>
+      <td  ALIGN="center">8</td>
+      <td >FF FF FF FF FF FF FF <font color="RED">34</font></td>
+      <td >255 255 255 255 255 255 255 <font color="RED">52</font></font></td>
+      <td >Climate control status (Passenger)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2F8">2F8</a></td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">13 2E 1E</font><font color="GREEN"> 01</font><font color="ORANGE"> 4</font>F<font color="BLUE"> DC 07 </font>FD</td>
+      <td ><font color="RED">019 046 030</font><font color="GREEN"> 001</font> 079 <font color="BLUE">220 007</font> 253</td>
+      <td ><font color="RED">Report Time and Date</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">Kombi</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=2FC">2FC</a></td>
+      <td  ALIGN="center">7</td>
+      <td >81 <font color="RED">01 00</font> FF FF FF FF</td>
+      <td >129 <font color="RED">001 000</font> 255 255 255 255</td>
+      <td >Door Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">CAS</font></td> <!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=328">328</a> </td>
+      <td  ALIGN="center">6</td>
+      <td ><font color="RED">16 83 A2 04</font> <font color="ORANGE">DE</font> 11</td>
+      <td ><font color="RED">022 126 244 003</font> <font color="ORANGE"> 222</font> 017 </td>
+      <td >1 Second count from battery removal / reset</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">Kombi</td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=32E">32E</a></td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="BLUE">00 </font>FF 8F <font color="RED">63</font><font color="ORANGE"> 6A</font> 00<font color="GREEN"> 2E 0F</font></td>
+      <td ><font color="BLUE">00 </font>255 143 <font color="RED">099</font><font color="ORANGE"> 106</font> 000 <font color="GREEN">046 015</font></td>
+      <td ><font color="RED">Internal Temp</font>, <font color="BLUE">Light</font> and <font color="ORANGE">solar </font>sensors</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=330">330</a></td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">7A 5A 00</font><font color="ORANGE">  2D</font> 29 2F <font color="GREEN">9C 34</font></td>
+      <td ><font color="RED">122 090 000</font><font color="ORANGE"> 045 </font>041 047 <font color="GREEN">156 052</font></td>
+      <td ><font color="RED">Odometer, </font> <font color="ORANGE">Av Fuel, </font> and <font color="GREEN">Range</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">Kombi</td> <!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=338">338</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">8D 01 </font> 20 F0 00 FE FE FE</td>
+      <td ><font color="RED">141 001  </font> 032 240 000 254 254 254</td>
+      <td >CC-ID Error Code</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED"></font></td>
+      <td ALIGN="center"></td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=349">349</a></td>
+      <td  ALIGN="center">5</td>
+      <td ><font color="RED">76 0F</font><font color="GREEN"> BE 1A</font> 00</td>
+      <td ><font color="RED">118 015</font><font color="GREEN"> 190 026</font> 000</td>
+      <td >Fuel Level sensors</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">JBE</font></td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=34A">34A</a> </td>
+      <td  ALIGN="center">5</td>
+      <td ><font color="RED">6F 15 13 FF</font><font color="GREEN"> 03 BE B5 24</font></td>
+      <td ><font color="RED">111 021 019 255</font><font color="GREEN"> 003 190 181 036</font></td>
+      <td >GPS Position</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">CCC</font></td><!-- flag_KCAN1 flag_KCAN2 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=34F">34F</a></td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">FE </font> FF</td>
+      <td ><font color="RED">254</font> 255</td>
+      <td >Handbrake status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=362">362</a> </td>
+      <td  ALIGN="center">7</td>
+      <td ><font color="RED">AE </font><font color="GREEN">F</font><font color="red">3 </font><font color="GREEN">1E </font>FF FF FF EA</td>
+      <td >174 241 030 255 255 255 234</td>
+      <td ><font color="RED">Average MPH</font> & <font color="GREEN">Average MPG</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">Kombi</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=366">366</a> </td>
+      <td  ALIGN="center">4</td>
+      <td ><font color="RED">78 </font><font color="GREEN"> 50 14</font> FC</td>
+      <td ><font color="RED">120  </font><font color="GREEN"> 080 020</font> 252</td>
+      <td ><font color="RED">Ext Temp</font> & <font color="GREEN">Range</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">Kombi</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=380">380</a></td>
+      <td  ALIGN="center">7</td>
+      <td >56 xx 35 32 38 37 xx</td>
+      <td >086 xxx 053 050 056 055 xxx</td>
+      <td >VIN Number</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center"><font color="GREY">CAS</font></td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=394">394</a></td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="Green">48 0F </font><font color="Red">10 6B</font> 00 88 58 01</td>
+      <td ><font color="Green">072 015 </font><font color="Red">016 107</font> 000 136 088 001</td>
+      <td ><font color="RED">Hours / Distance since last service.</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=39E">39E</a></td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">0B 10 00</font><font color="GREEN"> 0D</font><font color="ORANGE"> 1</font>F<font color="BLUE"> DF 07 </font>F2</td>
+      <td ><font color="RED">011 016 000</font><font color="GREEN"> 013</font> 031 <font color="BLUE">223 007</font> 242</td>
+      <td ><font color="RED">Set Time and Date</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=3B0">3B0</a> </td>
+      <td  ALIGN="center">2</td>
+      <td ><font color="RED">FD </font>FF</td>
+      <td ><font color="RED">253</font> 255</td>
+      <td >Reverse Status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=3B4">3B4</a> </td>
+      <td  ALIGN="center">8</td>
+      <td ><font color="RED">A6 F3 </font><font color="GREEN">00 </font>FC FF FF FF FF</td>
+      <td ><font color="RED">165 243 </font><font color="GREEN">000 </font> 252 255 255 255 255</td>
+      <td ><font color="RED">Battery Voltage</font> & <font color="GREEN">Charge status</font></td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=window">3B6</a></td>
+      <td  ALIGN="center">3</td>
+      <td ><font color="RED">00 FC F0</font></td>
+      <td ><font color="RED">000 252 240</font></td>
+      <td >Passenger Front Window status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="RED">N</font></td>
+      <td ALIGN="center">&nbsp;</td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=window">3B7</a></td>
+      <td  ALIGN="center">3</td>
+      <td ><font color="RED">41 F5</font> F8</td>
+      <td ><font color="RED">065 245</font> 248</td>
+      <td >Driver Rear Window status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center"><font color="GREY">JBE</font></td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=window">3B8</a></td>
+      <td  ALIGN="center">3</td>
+      <td ><font color="RED">00 FC F0</font></td>
+      <td ><font color="RED">000 252 240</font></td>
+      <td >Driver Front Window status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=window">3B9</a></td>
+      <td  ALIGN="center">3</td>
+      <td ><font color="RED">41 F5</font> F8</td>
+      <td ><font color="RED">065 245</font> 248</td>
+      <td >Passenger Rear Window status</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center"><font color="GREY">JBE</font></td><!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td><a href="canid.php?ID=581">581</a> </td>
+      <td  ALIGN="center">8</td>
+      <td >40 4D 00 <font color="RED">28</font> FF FF FF FF</td>
+      <td >064 077 000 <font color="RED">040 </font> 255 255 255 255</td>
+      <td ><font color="RED">Seatbelt Status</font> </td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td>
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center">&nbsp;</td> <!-- flag_KCAN1 -->
+		</tr>
+		<tr>
+      <td>7C3</td>
+      <td  ALIGN="center">8</td>
+      <td >xx xx xx xx xx xx xx xx</td>
+      <td >xxx xxx xxx xxx xxx xxx xxx xxx</td>
+      <td >Keyfob (security, comfort and CBS data)</td>
+      <td ALIGN="center">&nbsp;</td>		
+      <td ALIGN="center"><font color="GREEN">Y</font></td> 
+      <td ALIGN="center">&nbsp;</td>
+      <td ALIGN="center"><font color="GREY">CAS</font></td><!-- flag_KCAN1 -->
+		</tr>
+		</table >
+		<!--END_of_IDs-->
+Reg = Register type, W = Writeable (the ID can be emulated by an external Can controller, whilst in the car with no adverse affects)<br>
+<br>
+Source Information<br>
+Kombi = Instrument Cluster. <br>
+Multi = Multiple sources.<br>
+JBE = Junction Box Electronic Module<br>
+CAS = Car Access System<br>
+SZL = Steering column switch cluster (The SZL is on the 500KHz F-CAN bus. Data is passed onto the K-can via gateway module.)<br>
+CON = idrive Controller<br>
+DSC = Dynamic Stability Control<br>
+<br>
+Physical Modules:-<br>
+ <table >
+		<tr>
+		<th width=70>Can-ID</th>
+		<th width=60>Length</th>
+		<th width=220>DATA Packet HEX</th>
+		<th width=240>DATA Packet DECIMAL</th>
+		<th width=300>Register Description</th>
+		<th width=37>Reg</th>
+		</tr>
+		<tr>
+      <td>600</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 09</td>
+      <td >241 016 031 090 128 000 000 009</td>
+      <td >JBBF, Junction Box Module</td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>601</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 09</td>
+      <td >241 016 031 090 128 000 000 009</td>
+      <td >MRS, Airbag  </td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>640</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 06</td>
+      <td >241 016 031 090 128 000 000 006</td>
+      <td >CAS. CAS ELV. car access sytem </td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+				<tr>
+      <td>641</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 06</td>
+      <td >241 016 031 090 128 000 000 006</td>
+      <td >DWA, AntiTheft Alarm System. </td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>650</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 06</td>
+      <td >241 016 031 090 128 000 000 006</td>
+      <td >SINE, Siren And Tilt Sensor.</td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>656</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 06</td>
+      <td >241 016 031 090 128 000 000 006</td>
+      <td >FZD, functional roof sensor</td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>660</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 06</td>
+      <td >241 016 031 090 128 000 000 006</td>
+      <td >KOMBI, Intrument Cluster, </td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>664</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 06</td>
+      <td >241 016 031 090 128 000 000 006</td>
+      <td >PDC, Rear Parking Sensors</td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>672</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 06</td>
+      <td >241 016 031 090 128 000 000 006</td>
+      <td >FRM, Footwell module</td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>678</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 06</td>
+      <td >241 016 031 090 128 000 000 006</td>
+      <td >KLIMA, Climate control.</td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+</table><br>
+<font face="Arial" size="+1">For More information of communicating with physical modules click here.(In Progress)</font><br><br><br>
+		PT-CAN ONLY (500KHz Canbus)<br>
+		<br>
+		
+<table border="0" cellspacing="0" cellpadding="1" rules="groups" bgcolor=#111111 BORDERCOLOR=WHITE >
+		<tr>
+		<th width=70>Can-ID</th>
+		<th width=60>Length</th>
+		<th width=220>DATA Packet HEX</th>
+		<th width=240>DATA Packet DECIMAL</th>
+		<th width=300>Register Description</th>
+		<th width=37>Reg</th>
+		</tr>
+		<tr>
+      <td>612</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 3C 5A 80 00 00 08</td>
+      <td >241 016 060 090 128 000 000 008</td>
+      <td >DDE 6.0 N47 module</td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>617</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 09</td>
+      <td >241 016 031 090 128 000 000 009</td>
+      <td >EKP, </td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+		<tr>
+      <td>629</td>
+      <td  ALIGN="center">8</td>
+      <td >F1 10 1F 5A 80 00 00 09</td>
+      <td >241 016 031 090 128 000 000 009</td>
+      <td >ABS, DSC</td>
+      <td ALIGN="center">&nbsp;</td>		
+		</tr>
+</table>
+<br><br><br>
+
+<br>
+<br>
+<br>
+
+</article>
+</section>
+<footer>
+  
+  <a href = "https://www.loopybunny.co.uk"><IMG BORDER=0 SRC="/images/logo4.jpg" width=370 style="float:right"></a>
+  <br><br>Created by Trevor Cook 2024
+</footer>
+</body>
+</html>
+<script>
+
+//https://www.loopybunny.co.uk/temperature/temperature3.php
+
+
+function openNav() {
+  document.getElementById("mySidenav").style.width = "250px";
+}
+
+function closeNav() {
+  document.getElementById("mySidenav").style.width = "0";
+}
+
+
+</script>

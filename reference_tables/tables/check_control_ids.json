@@ -1,0 +1,429 @@
+[
+  {
+    "cc_id": 19,
+    "cli_alias": "boot",
+    "description": "Boot / Tailgate Open",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 21,
+    "cli_alias": "-",
+    "description": "Fix Car / Workshop",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_SUPPRESSED"
+  },
+  {
+    "cc_id": 24,
+    "cli_alias": "-",
+    "description": "Yellow General Warning",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 26,
+    "cli_alias": "-",
+    "description": "Cruise Control Fault",
+    "severity": "AMBER",
+    "verified_status": "SUPPRESSED_BY_0X193"
+  },
+  {
+    "cc_id": 28,
+    "cli_alias": "oillow",
+    "description": "Engine Oil Level Low",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 31,
+    "cli_alias": "emissions",
+    "description": "Check Engine (Emissions)",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 34,
+    "cli_alias": "checkeng",
+    "description": "Check Engine (Half-Power/MIL)",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 35,
+    "cli_alias": "-",
+    "description": "DTC Triangle Double Excl",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 36,
+    "cli_alias": "-",
+    "description": "DSC Triangle Double",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 37,
+    "cli_alias": "triangle_y",
+    "description": "Yellow Warning Triangle",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 39,
+    "cli_alias": "overheat_r",
+    "description": "Engine Overheat Red",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 40,
+    "cli_alias": "-",
+    "description": "Press Foot Brake to Start",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 41,
+    "cli_alias": "triangle_r",
+    "description": "Red Warning Triangle",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 42,
+    "cli_alias": "abs",
+    "description": "ABS + DSC + Brake Triad",
+    "severity": "AMBER",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 43,
+    "cli_alias": "-",
+    "description": "Suspension Warning",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 49,
+    "cli_alias": "-",
+    "description": "Diesel Particulate Filter",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 50,
+    "cli_alias": "tire_y",
+    "description": "Tire Pressure Low Yellow",
+    "severity": "AMBER",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 62,
+    "cli_alias": "-",
+    "description": "Speed Limit Red",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 63,
+    "cli_alias": "tire_r",
+    "description": "Flat Tire Red",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 69,
+    "cli_alias": "cruise",
+    "description": "Cruise Control Warning",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 73,
+    "cli_alias": "steering",
+    "description": "Steering / EPS Fault",
+    "severity": "AMBER",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 78,
+    "cli_alias": "-",
+    "description": "Speed Limit Yellow",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 79,
+    "cli_alias": "cold",
+    "description": "Cold Weather / Ice Warning",
+    "severity": "AMBER",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 97,
+    "cli_alias": "mrs_airbag",
+    "description": "Multiple Restraint System (MRS/Airbag)",
+    "severity": "RED",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 104,
+    "cli_alias": "-",
+    "description": "Gearbox Temp Yellow",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 105,
+    "cli_alias": "-",
+    "description": "Gearbox Temp Red",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 139,
+    "cli_alias": "-",
+    "description": "Tire FL Deflated",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 140,
+    "cli_alias": "-",
+    "description": "Tire RR Deflated",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 141,
+    "cli_alias": "-",
+    "description": "Tire RL Deflated",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 143,
+    "cli_alias": "-",
+    "description": "Tire FR Deflated",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 147,
+    "cli_alias": "tire_all",
+    "description": "All Tires Pressure Warning",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 161,
+    "cli_alias": "battery_y",
+    "description": "Battery / Charging Yellow",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 162,
+    "cli_alias": "-",
+    "description": "Alarm Exclamation",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 166,
+    "cli_alias": "coolant",
+    "description": "Coolant Level Low",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 169,
+    "cli_alias": "-",
+    "description": "Exclamation Mark Yellow",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 184,
+    "cli_alias": "-",
+    "description": "DTC Double Blinking",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 207,
+    "cli_alias": "ctrl_elec",
+    "description": "Central Electronics Failure (Car on Lift)",
+    "severity": "RED",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 212,
+    "cli_alias": "oilred",
+    "description": "Oil Pressure Low Red",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 213,
+    "cli_alias": "battery_r",
+    "description": "Battery / Alternator Red",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 215,
+    "cli_alias": "dsc",
+    "description": "DSC Dynamic Stability",
+    "severity": "AMBER",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 244,
+    "cli_alias": "-",
+    "description": "Foot on Brake Symbol",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 257,
+    "cli_alias": "overheat_y",
+    "description": "Engine Overheat Yellow",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 275,
+    "cli_alias": "fuel",
+    "description": "Low Fuel Reserve",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 281,
+    "cli_alias": "service",
+    "description": "Service Car on Lift",
+    "severity": "RED/AMBER",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 282,
+    "cli_alias": "-",
+    "description": "ACC Car Ahead Yellow",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 283,
+    "cli_alias": "-",
+    "description": "ACC Car Ahead Red",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 286,
+    "cli_alias": "-",
+    "description": "KOMBI Init Alert (Bench Active)",
+    "severity": "AMBER",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 288,
+    "cli_alias": "gearbox",
+    "description": "Gearbox Fault Yellow",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 299,
+    "cli_alias": "sos",
+    "description": "SOS Telematics Fault",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_SUPPRESSED"
+  },
+  {
+    "cc_id": 302,
+    "cli_alias": "-",
+    "description": "Car Can Roll (No P)",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 308,
+    "cli_alias": "brakered",
+    "description": "Brake Fluid / System Red",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 349,
+    "cli_alias": "-",
+    "description": "Auto Gearbox Yellow",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 353,
+    "cli_alias": "brakehot",
+    "description": "Brakes Overheated",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 357,
+    "cli_alias": "-",
+    "description": "DTC Symbol Only",
+    "severity": "AMBER",
+    "verified_status": "VERIFIED_ON_BENCH"
+  },
+  {
+    "cc_id": 446,
+    "cli_alias": "flag",
+    "description": "Checkered Flag Icon",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 508,
+    "cli_alias": "alarm",
+    "description": "Alarm / Beacon Symbol",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 640,
+    "cli_alias": "-",
+    "description": "AdBlue Refill Red",
+    "severity": "RED",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 643,
+    "cli_alias": "-",
+    "description": "AdBlue Refill Yellow",
+    "severity": "AMBER",
+    "verified_status": "SOURCE_REF"
+  },
+  {
+    "cc_id": 673,
+    "cli_alias": "dscoff",
+    "description": "DSC Disabled Symbol",
+    "severity": "AMBER",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 715,
+    "cli_alias": "door_l",
+    "description": "Left Door Open",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  },
+  {
+    "cc_id": 716,
+    "cli_alias": "door_r",
+    "description": "Right Door Open",
+    "severity": "RED",
+    "verified_status": "FIRMWARE_NAMED"
+  }
+]

@@ -1,0 +1,15 @@
+parameter,value,meaning
+rpm_scale_permille,1000,1000 = 1.000x RPM multiplier applied in 0x0AA
+speed_scale_permille,1000,1000 = 1.000x speed multiplier applied in 0x1A6/0x1A0
+speed_pulse_cal,44,SPEED_CALIBRATION offset used in 0x1A6 wheel pulse integrator
+mpg_scale_permille,1000,1000 = 1.000x instantaneous fuel-flow scale in 0x1D0
+fuel_kwp_0pct,0,KWP2000 0x30 0x22 stepper steps at 0% fuel
+fuel_can_0pct,950,K-CAN 0x349 dual-sender raw value at 0% fuel
+fuel_kwp_25pct,510,KWP2000 0x30 0x22 stepper steps at 25% fuel
+fuel_can_25pct,1800,K-CAN 0x349 dual-sender raw value at 25% fuel
+fuel_kwp_50pct,1019,KWP2000 0x30 0x22 stepper steps at 50% fuel
+fuel_can_50pct,2840,K-CAN 0x349 dual-sender raw value at 50% fuel
+fuel_kwp_75pct,1529,KWP2000 0x30 0x22 stepper steps at 75% fuel
+fuel_can_75pct,4040,K-CAN 0x349 dual-sender raw value at 75% fuel
+fuel_kwp_100pct,2038,KWP2000 0x30 0x22 stepper steps at 100% fuel
+fuel_can_100pct,5750,K-CAN 0x349 dual-sender raw value at 100% fuel

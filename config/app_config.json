@@ -1,0 +1,11 @@
+{
+  "workspace_root": ".",
+  "default_port": "AUTO",
+  "default_baud": 115200,
+  "auto_connect_on_launch": false,
+  "active_profile": "e90_2010_320i_rhd_sw89_45_80",
+  "database_relpath": "database/bmw_e90_kombi.db",
+  "exports_relpath": "reference_tables",
+  "baudrate": 115200,
+  "app_name": "BMW E90 KOMBI Studio"
+}

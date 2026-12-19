@@ -1,0 +1,24 @@
+name,ecosystem,version,purpose
+mcp_can,Arduino,1.5.1,Primary MCP2515 driver (Cory J. Fowler) - supports enOneShotTX() & 100 kbps
+CAN,Arduino,0.3.1,Sandeep Mistry CAN library (used by Adam-Sidor reference)
+autowp-mcp2515,Arduino,1.3.1,Alternative MCP2515 C++ library
+ACAN2515,Arduino,2.1.5,Pierre Molinaro MCP2515 driver
+ACAN2515Tiny,Arduino,1.0.6,Lightweight MCP2515 driver
+107-Arduino-MCP2515,Arduino,1.5.2,107-Systems MCP2515 driver
+AA_MCP2515,Arduino,1.0.7,MCP2515 alternative driver
+Adafruit MCP2515,Arduino,0.2.1,Adafruit MCP2515 CAN driver
+Adafruit CAN,Arduino,0.2.3,Adafruit CAN abstraction
+Adafruit BusIO,Arduino,1.17.4,Dependency for Adafruit CAN/MCP2515
+mcp_canbus,Arduino,1.0.0,Legacy CAN-BUS shield driver
+ACAN_ESP32,Arduino,3.0.3,ESP32 TWAI CAN driver for future projects
+due_can,Arduino,2.0.1,Arduino Due CAN driver
+OBD2,Arduino,0.0.1,OBD-II PID helper
+OBD2 CanBus,Arduino,1.0.1,OBD-II CAN helper
+ESP32 TWAI ISO-TP,Arduino,0.0.1,ISO 15765-2 multi-frame transport
+ELMDuino,Arduino,3.4.1,ELM327 Arduino client
+SD,Arduino,1.3.0,MicroSD library (KS0411 D9 slot)
+elapsedMillis,Arduino,1.0.6,Non-blocking millisecond timers
+pyserial,Python,installed,COMx serial telemetry & raw logger communication
+reportlab,Python,installed,PDF engineering report generation
+pillow,Python,installed,Prototype photo inspection & PDF thumbnail embedding
+matplotlib,Python,installed,Telemetry/sweep plotting

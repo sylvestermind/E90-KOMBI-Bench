@@ -1,0 +1,112 @@
+[
+  {
+    "session_id": "e90_m3_extra1_named_20261218_021306",
+    "started_at": "2026-12-18T02:13:06.291",
+    "ended_at": "2026-12-18T02:13:06.293",
+    "source_mode": "DUMP_PARSE",
+    "port": "-",
+    "bitrate_kbps": 100,
+    "total_frames": 161,
+    "unique_ids": 24,
+    "notes": "Synced from logs/e90_m3_extra1_named_20261218_021306_frames.csv"
+  },
+  {
+    "session_id": "tier1_verified_final_bench_20261218_021301",
+    "started_at": "2026-12-18T02:13:01.927",
+    "ended_at": "2026-12-18T02:13:05.930",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 89,
+    "unique_ids": 23,
+    "notes": "Synced from logs/tier1_verified_final_bench_20261218_021301_frames.csv"
+  },
+  {
+    "session_id": "tier2_1k_button_capture_20261218_025140",
+    "started_at": "2026-12-18T02:51:40.914",
+    "ended_at": "2026-12-18T02:53:32.532",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 2127,
+    "unique_ids": 20,
+    "notes": "Synced from logs/tier2_1k_button_capture_20261218_025140_frames.csv"
+  },
+  {
+    "session_id": "tier2_pin16_1k_button_capture_20261218_025809",
+    "started_at": "2026-12-18T02:58:10.260",
+    "ended_at": "2026-12-18T02:59:03.801",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 991,
+    "unique_ids": 20,
+    "notes": "Synced from logs/tier2_pin16_1k_button_capture_20261218_025809_frames.csv"
+  },
+  {
+    "session_id": "tier2_pin16_1k_retest2_20261218_030941",
+    "started_at": "2026-12-18T03:09:42.446",
+    "ended_at": "2026-12-18T03:10:31.208",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 899,
+    "unique_ids": 18,
+    "notes": "Synced from logs/tier2_pin16_1k_retest2_20261218_030941_frames.csv"
+  },
+  {
+    "session_id": "tier2_pin16_1k_retest_20261218_030806",
+    "started_at": "2026-12-18T03:08:07.428",
+    "ended_at": "2026-12-18T03:09:05.914",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 1065,
+    "unique_ids": 18,
+    "notes": "Synced from logs/tier2_pin16_1k_retest_20261218_030806_frames.csv"
+  },
+  {
+    "session_id": "tier2_pin16_check_ccid_hold_20261218_033202",
+    "started_at": "2026-12-18T03:32:02.728",
+    "ended_at": "2026-12-18T03:33:06.622",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 1209,
+    "unique_ids": 18,
+    "notes": "Synced from logs/tier2_pin16_check_ccid_hold_20261218_033202_frames.csv"
+  },
+  {
+    "session_id": "tier2_pin16_menus_20261218_032424",
+    "started_at": "2026-12-18T03:24:24.902",
+    "ended_at": "2026-12-18T03:26:10.817",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 1967,
+    "unique_ids": 18,
+    "notes": "Synced from logs/tier2_pin16_menus_20261218_032424_frames.csv"
+  },
+  {
+    "session_id": "tier2_pin16_menus_redo_20261218_032756",
+    "started_at": "2026-12-18T03:27:57.066",
+    "ended_at": "2026-12-18T03:30:10.521",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 2453,
+    "unique_ids": 18,
+    "notes": "Synced from logs/tier2_pin16_menus_redo_20261218_032756_frames.csv"
+  },
+  {
+    "session_id": "tier2_pins45_b50k_temp_sweep_20261218_034239",
+    "started_at": "2026-12-18T03:42:39.616",
+    "ended_at": "2026-12-18T03:45:08.091",
+    "source_mode": "LIVE_SERIAL_COMx",
+    "port": "COMx",
+    "bitrate_kbps": 100,
+    "total_frames": 2811,
+    "unique_ids": 20,
+    "notes": "Synced from logs/tier2_pins45_b50k_temp_sweep_20261218_034239_frames.csv"
+  }
+]

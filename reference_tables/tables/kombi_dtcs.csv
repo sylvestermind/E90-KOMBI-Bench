@@ -1,0 +1,11 @@
+dtc_hex,status_byte,is_active,source_service,description
+0xA550,0x20,1,0x18 00 FF FF,KOMBI: CAN ID timeout (DME / engine / speed)
+0xA54B,0x60,1,0x18 00 FF FF,KOMBI: CAN ID timeout (DSC / brake)
+0xA3BD,0x20,1,0x18 00 FF FF,KOMBI: CAN ID timeout (FRM / JBE lights)
+0xA554,0x20,1,0x18 00 FF FF,KOMBI: CAN ID timeout (drivetrain/body)
+0xA562,0x60,1,0x18 00 FF FF,KOMBI: CAN ID timeout (EGS/CAS/body)
+0xA3B6,0x60,1,0x18 00 FF FF,KOMBI: CAN ID timeout (CAS / reverse / terminal)
+0xA3AF,0x60,1,0x18 00 FF FF,KOMBI: CAN ID timeout (missing vehicle bus node)
+0xA3BB,0x60,1,0x18 00 FF FF,KOMBI: CAN ID timeout (missing vehicle bus node)
+0xE107,0x24,1,0x18 00 FF FF,KOMBI: K-CAN communication / missing vehicle nodes
+0xE104,0x20,1,0x18 00 FF FF,KOMBI: K-CAN bus fault / bench isolation
