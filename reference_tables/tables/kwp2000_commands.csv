@@ -14,7 +14,7 @@ id,req_id,resp_id,sid,target,name,payload,max_raw,cli_command,notes
 13,0x6F1,0x660,0x18,0x01,READ_DTC_ALL_SUPPORTED,60 04 18 01 FF FF 00 00,164B,tx 6F1 60 04 18 01 FF FF,VERIFIED: Returns all 54 supported KOMBI DTCs + status flags
 14,0x6F1,0x660,0x30,0x20,IO_CTRL_SPEEDO_NEEDLE,60 05 30 20 06 <HI> <LO> 00,4625,kwpsweep,Direct stepper override to max/min; release with sub=0x00
 15,0x6F1,0x660,0x30,0x21,IO_CTRL_TACHO_NEEDLE,60 05 30 21 06 <HI> <LO> 00,4625,kwpsweep,Direct tachometer stepper sweep
-16,0x6F1,0x660,0x30,0x22,IO_CTRL_FUEL_NEEDLE,60 05 30 22 06 <HI> <LO> 00,1810,kwpsweep,Direct fuel gauge stepper sweep
+16,0x6F1,0x660,0x30,0x22,IO_CTRL_FUEL_NEEDLE,60 05 30 22 06 <HI> <LO> 00,2718,kwpsweep,"Direct fuel gauge stepper sweep: 0=Bar1(0), 680=Bar2(1/4), 1359=Bar3(1/2), 2038=Bar4(3/4), 2718=Bar5(1 Full)."
 17,0x6F1,0x660,0x30,0x23,IO_CTRL_MPG_OIL_NEEDLE,60 05 30 23 06 <HI> <LO> 00,1810,kwpsweep,Direct MPG (320i) / Oil temp stepper sweep
 18,0x6F1,0x660,0x30,0x24,IO_CTRL_CRUISE_RING,60 05 30 24 06 <HI> <LO> 00,-,-,Cruise ring stepper (high-cluster variants)
 19,0x6F1,0x660,0x30,0x26,IO_CTRL_TARGET_26,60 03 30 26 00 ...,-,-,VERIFIED supported IO-Ctrl target (0x70 0x26 on release)

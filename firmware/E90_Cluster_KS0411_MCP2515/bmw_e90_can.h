@@ -36,7 +36,7 @@ enum TxMode : uint8_t {
 };
 
 // Maximum simultaneously active Check-Control IDs refreshed on 0x592
-#define MAX_CC_SLOTS 8
+#define MAX_CC_SLOTS 14
 
 struct ClusterState {
   OperatingMode mode;
@@ -67,6 +67,7 @@ struct ClusterState {
 
   bool           handbrake;      // 0x34F
   bool           shiftArrow;     // 0x2F3 manual up-arrow (if coded)
+  bool           gearboxTx;      // Enable 0x1D2 gearbox + 0x2F3 shift frames when desired
   char           gear;           // 'P', 'R', 'N', 'D', or 'M'
   uint8_t        gearNum;        // 0..8 (1..8 for M1..M8)
 
@@ -85,6 +86,10 @@ struct ClusterState {
   bool           suppressWarnings; // Suppresses 281 (service), 73 (EPS), 299 (SOS), etc.
   uint16_t       ccActive[MAX_CC_SLOTS];
   uint8_t        ccCount;
+
+  // SimHub / BeamNG active telemetry failsafe tracker
+  bool           simHubActive;
+  uint32_t       lastSimHubMs;
 };
 
 struct FuzzState {
@@ -129,7 +134,7 @@ extern KwpSweepState g_kwpSweep;
 // Persistent gauge calibration stored in ATmega328P EEPROM
 struct GaugeCalConfig {
   uint32_t magic;              // 0x45393043 ('E90C')
-  uint8_t  version;            // 1
+  uint8_t  version;            // 2 (2010 RHD E90 62.5L 5-bar calibrated fuel LUT)
   uint16_t rpmScalePermille;   // 1000 = 1.000x (range 700..1300)
   uint16_t speedScalePermille; // 1000 = 1.000x (range 700..1300)
   uint16_t speedPulseCal;      // default SPEED_CALIBRATION (44)
@@ -164,6 +169,9 @@ void canReleaseKwpFuel();
 void canSyncKwpFuel(bool force);
 bool setWarnByName(const char* name, bool on);
 void printWarnNames();
+void simHubTouch(bool syncKwpFuel);
+void simHubApplyWarnings(uint16_t warnMask, uint8_t tpmsMask, uint8_t doorMask);
+void simHubResetState();
 
 // Diagnostic & Reverse-Engineering workflows (non-blocking)
 void startFuzz(uint16_t id, uint8_t byteIdx, uint8_t startVal, uint8_t endVal, uint16_t intervalMs);

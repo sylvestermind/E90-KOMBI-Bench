@@ -165752,12 +165752,12 @@
           "5/8",
           200,
           "b0..b1=Left sender (LE); b2..b3=Right sender (LE); b4=0x00",
-          "6-pt non-linear PROGMEM lookup (0%->625/950 to 100%->9700/8400)",
+          "5-pt EEPROM v2 LUT (500=0L, 2100=15.66L, 3530=31.24L, 5420=46.95L, 9800=62.50L) + paced KWP 0x30 0x22 (0..2718)",
           "VERIFIED_ON_BENCH",
           588,
           "e90_m3:577, extra1:5, extra2:6",
           "[5] 61 18 CE 1C 00",
-          "Fuel needle verified sweeping from 0 past 1/4 in IMG_003740..003751."
+          "Calibrated live against KWP 0x21 0x0A (1/128 L units: 8000 = 62.50 L = 0x330 b3 0x3E). Verified <=0.11% error across 0/25/50/75/100%."
         ],
         [
           "0x34F",
@@ -167650,18 +167650,18 @@
         [
           "0x1FB",
           507,
-          "Status_EPS",
+          "EPS_LCI_STEERING_KEEPALIVE",
           "EPS",
-          "BUS_BROADCAST",
-          "8",
-          0,
-          "DBC opendbc_bmw_e9x_e8x_new.dbc (EPS)",
-          "DBC_SIGNALS",
-          "DBC_MAPPED",
+          "TX_TO_KOMBI",
+          "2",
+          100,
+          "b0=(0xF0 | alive[0..14]); b1=0xFF",
+          "txEpsKeepalive() @ 100ms (clears DTC A54B & CC-ID 73)",
+          "VERIFIED_ON_BENCH",
           0,
           "dbc_only",
           "-",
-          "Imported from opendbc_bmw_e9x_e8x_new.dbc."
+          "Bench-verified on 2010 LCI 320i SW 89.45.80: flips DTC A54B active bit and eliminates CC-ID 73 steering fault completely."
         ],
         [
           "0x1FC",
@@ -172550,9 +172550,9 @@
           "0x22",
           "IO_CTRL_FUEL_NEEDLE",
           "60 05 30 22 06 <HI> <LO> 00",
-          "1810",
+          "2718",
           "kwpsweep",
-          "Direct fuel gauge stepper sweep"
+          "Direct fuel gauge stepper sweep: 0=Bar1(0), 680=Bar2(1/4), 1359=Bar3(1/2), 2038=Bar4(3/4), 2718=Bar5(1 Full)."
         ],
         [
           17,
@@ -175342,47 +175342,47 @@
         ],
         [
           "fuel_can_0pct",
-          950,
+          500,
           "K-CAN 0x349 dual-sender raw value at 0% fuel"
         ],
         [
           "fuel_kwp_25pct",
-          510,
+          680,
           "KWP2000 0x30 0x22 stepper steps at 25% fuel"
         ],
         [
           "fuel_can_25pct",
-          1800,
+          2100,
           "K-CAN 0x349 dual-sender raw value at 25% fuel"
         ],
         [
           "fuel_kwp_50pct",
-          1019,
+          1359,
           "KWP2000 0x30 0x22 stepper steps at 50% fuel"
         ],
         [
           "fuel_can_50pct",
-          2840,
+          3530,
           "K-CAN 0x349 dual-sender raw value at 50% fuel"
         ],
         [
           "fuel_kwp_75pct",
-          1529,
+          2038,
           "KWP2000 0x30 0x22 stepper steps at 75% fuel"
         ],
         [
           "fuel_can_75pct",
-          4040,
+          5420,
           "K-CAN 0x349 dual-sender raw value at 75% fuel"
         ],
         [
           "fuel_kwp_100pct",
-          2038,
+          2718,
           "KWP2000 0x30 0x22 stepper steps at 100% fuel"
         ],
         [
           "fuel_can_100pct",
-          5750,
+          9800,
           "K-CAN 0x349 dual-sender raw value at 100% fuel"
         ]
       ]

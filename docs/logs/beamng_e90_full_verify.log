@@ -1,0 +1,57 @@
+[21:02:32.721] ARD_RX: Mode -> 2
+[21:02:32.721] ARD_RX: Sniff -> 1
+[21:02:32.721] ARD_RX: TxMode -> 2
+[21:02:32.721] ARD_RX: OK
+[21:02:32.920] === STEP 1: Live BeamNG Idle Stream -> Arduino <COM_PORT> ===
+[21:02:32.979] ARD_RX: [KWP 0x660] F1 02 70 22 00 00 00 00
+[21:02:33.032] ARD_RX: [KOMBI 0x1B4] Disp=0 mph HB=OFF
+[21:02:34.375] ARD_RX: [STATUS] mode=2 ign=3 rpm=541 kmh=0 fuel=99% temp=27C gear=N ind=0 hb=0 low=0 high=0 sniff=1
+[21:02:34.376] ARD_RX: [CAN ERR] EFLG=0x00 TEC=0 REC=0
+[21:02:34.618] STAT_1: sent=55 max_pkt_bytes=45 BNG_RPM=541 IGN=3
+[21:02:34.618] === STEP 2: BeamNG Throttle Blip -> RPM Gauge + Stress ===
+[21:02:34.999] ARD_RX: [KWP 0x660] F1 02 70 22 00 00 00 00
+[21:02:35.436] ARD_RX: [KOMBI 0x1B4] Disp=0 mph HB=ON
+[21:02:35.857] ARD_RX: [STATUS] mode=2 ign=3 rpm=544 kmh=0 fuel=99% temp=27C gear=N ind=0 hb=0 low=0 high=0 sniff=1
+[21:02:35.857] ARD_RX: [CAN ERR] EFLG=0x00 TEC=0 REC=0
+[21:02:36.064] STAT_2: sent=47 max_pkt_bytes=45 BNG_RPM=544
+[21:02:36.064] === STEP 3: BeamNG Lights + Fog + Blinkers + Hazards Matrix ===
+[21:02:36.900] ARD_RX: [STATUS] mode=2 ign=3 rpm=541 kmh=0 fuel=99% temp=27C gear=N ind=1 hb=0 low=1 high=0 sniff=1
+[21:02:36.901] ARD_RX: [CAN ERR] EFLG=0x00 TEC=0 REC=0
+[21:02:37.090] LAMP[Low+Fog+Left]: low=True high=False ffog=True rfog=False ind=left maxB=45
+[21:02:37.141] ARD_RX: [KWP 0x660] F1 02 70 22 00 00 00 00
+[21:02:37.425] ARD_RX: [KOMBI 0x1B4] Disp=0 mph HB=OFF
+[21:02:37.949] ARD_RX: [STATUS] mode=2 ign=3 rpm=537 kmh=0 fuel=99% temp=27C gear=N ind=2 hb=0 low=1 high=1 sniff=1
+[21:02:37.949] ARD_RX: [CAN ERR] EFLG=0x00 TEC=0 REC=0
+[21:02:38.139] LAMP[High+Fog2+Right]: low=True high=True ffog=True rfog=True ind=right maxB=45
+[21:02:38.982] ARD_RX: [STATUS] mode=2 ign=3 rpm=547 kmh=0 fuel=99% temp=28C gear=N ind=3 hb=0 low=1 high=1 sniff=1
+[21:02:38.982] ARD_RX: [CAN ERR] EFLG=0x00 TEC=0 REC=0
+[21:02:39.161] LAMP[Hazard]: low=True high=True ffog=True rfog=True ind=hazard maxB=45
+[21:02:39.192] ARD_RX: [KOMBI 0x338] CC-ACK: 49 00 02 F0 00 FE FE FE
+[21:02:39.194] ARD_RX: [KWP 0x660] F1 02 70 22 00 00 00 00
+[21:02:40.002] ARD_RX: [STATUS] mode=2 ign=3 rpm=3046 kmh=0 fuel=99% temp=28C gear=N ind=2 hb=0 low=0 high=0 sniff=1
+[21:02:40.003] ARD_RX: [CAN ERR] EFLG=0x00 TEC=0 REC=0
+[21:02:40.193] LAMP[AllOff]: low=False high=False ffog=True rfog=False ind=right maxB=48
+[21:02:40.193] === STEP 4: Speed Echo 0x1B4 + Fuel + CC + Warnings Verification (40 Hz Stress) ===
+[21:02:40.218] ARD_RX: [KWP 0x660] F1 02 70 22 00 00 00 00
+[21:02:40.323] ARD_RX: [KOMBI 0x1B4] Disp=21 mph HB=ON
+[21:02:40.426] ARD_RX: [KOMBI 0x1B4] Disp=34 mph HB=ON
+[21:02:40.529] ARD_RX: [KOMBI 0x1B4] Disp=44 mph HB=ON
+[21:02:40.631] ARD_RX: [KOMBI 0x1B4] Disp=51 mph HB=ON
+[21:02:40.734] ARD_RX: [KOMBI 0x1B4] Disp=55 mph HB=ON
+[21:02:40.836] ARD_RX: [KOMBI 0x1B4] Disp=59 mph HB=ON
+[21:02:40.914] ARD_RX: [KOMBI 0x1B4] Disp=61 mph HB=ON
+[21:02:41.017] ARD_RX: [KOMBI 0x1B4] Disp=62 mph HB=ON
+[21:02:41.119] ARD_RX: [KOMBI 0x1B4] Disp=63 mph HB=ON
+[21:02:41.222] ARD_RX: [KOMBI 0x1B4] Disp=64 mph HB=ON
+[21:02:41.324] ARD_RX: [KOMBI 0x1B4] Disp=65 mph HB=ON
+[21:02:41.734] ARD_RX: [KOMBI 0x1B4] Disp=66 mph HB=ON
+[21:02:42.172] ARD_RX: [KOMBI 0x338] CC-ACK: 37 00 02 F0 00 FE FE FE
+[21:02:42.224] ARD_RX: [KWP 0x660] F1 02 70 22 00 00 00 00
+[21:02:42.782] ARD_RX: [STATUS] mode=2 ign=3 rpm=4200 kmh=105 fuel=50% temp=92C gear=D4 ind=0 hb=1 low=1 high=0 sniff=1
+[21:02:42.783] ARD_RX: [CAN ERR] EFLG=0x00 TEC=0 REC=0
+[21:02:43.087] STRESS_40HZ: sent=98 frames max_bytes=53
+[21:02:43.087] === STEP 5: Clean simstop Reset ===
+[21:02:43.118] ARD_RX: OK
+[21:02:43.118] ARD_RX: [KWP 0x660] F1 02 70 22 00 00 00 00
+[21:02:43.130] ARD_RX: [STATUS] mode=2 ign=0 rpm=0 kmh=0 fuel=50% temp=92C gear=D4 ind=0 hb=0 low=0 high=0 sniff=1
+[21:02:43.131] ARD_RX: [CAN ERR] EFLG=0x00 TEC=0 REC=0

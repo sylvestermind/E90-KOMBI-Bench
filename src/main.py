@@ -47,9 +47,9 @@ STARTUP_DISCLAIMER = (
     "cable and disconnect +12 V power from the E90 cluster to reset everything.\n\n"
     "• Double-Click Tip: Double-click the function button you want to test (for example, "
     "double-click the blinker button) to make sure it powers on properly.\n\n"
-    "• Scope & Future Updates: This app is purely for testing E90 KOMBI functions. "
-    "SimHub support is not ready yet, but is expected to arrive soon along with many new "
-    "features — check GitHub for updates.\n\n"
+    "• Scope & SimHub / BeamNG: Includes E90 KOMBI bench testing plus universal "
+    "BeamNG.drive + SimHub Live Bridge (Page 9). More features and cluster profiles are "
+    "actively arriving — check GitHub for updates.\n\n"
     "• Open Source: This is an open-source project, so feel free to inspect and tweak "
     "the files any way you like."
 )

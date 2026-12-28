@@ -7,8 +7,8 @@ app/
 build/
 backup/
 
-# Logs (local captures & runtime logs)
-logs/
+# Root runtime logs (local captures & runtime logs; sanitized docs/logs/ is tracked)
+/logs/
 
 # Python cache & virtualenvs
 __pycache__/

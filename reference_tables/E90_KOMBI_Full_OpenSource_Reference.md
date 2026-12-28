@@ -13826,7 +13826,7 @@ Every table from `database/bmw_e90_kombi.db` plus `calibration/calibrated_consta
 | 0x202 | 514 | IHKA_KOMBI_BACKLIGHT_DIMMER | IHKA/FRM | TX_TO_KOMBI | 2 | 1000 | b0=brightness(0..253, 0xFE=off/auto); b1=0xFF | PWM dimmer scale 0x00..0xFD | VERIFIED_ON_BENCH | 28 | e90_m3:21, e64:7 | [2] FE FF | Orange dial illumination active at level 250 across sweep photos. |
 | 0x21A | 538 | FRM_EXTERIOR_LIGHTS_STATUS | FRM | TX_TO_KOMBI | 3/8 | 200 | b0: 0x01=Low, 0x02=High, 0x04=Backlight, 0x20=FrontFog, 0x40=RearFog, 0x80=Brake; b1=0x00; b2=0xF7 | Bitmask; b2=0xFB enables High-Beam Assist if coded | VERIFIED_ON_BENCH | 83 | e90_m3:57, extra1:5, extra2:6, e64:15 | [3] 85 12 F7 | Orange backlight, Green Front Fog (IMG_003740/003757), Blue High Beam (IMG_003757) verified. |
 | 0x26E | 622 | CAS_IGNITION_KEY_STATUS | CAS | TX_TO_KOMBI | 8 | 200 | 40 40 7F 50 FF FF FF FF | Key-in-slot / terminal status | VERIFIED_ON_BENCH | 83 | e90_m3:59, e64:24 | [8] 00 40 7F 00 FF FF FF FF | Accompanies 0x130 during ignition ON/RUN. |
-| 0x349 | 841 | JBE_DUAL_FUEL_SENDERS_RAW | JBE/EKP | TX_TO_KOMBI | 5/8 | 200 | b0..b1=Left sender (LE); b2..b3=Right sender (LE); b4=0x00 | 6-pt non-linear PROGMEM lookup (0%->625/950 to 100%->9700/8400) | VERIFIED_ON_BENCH | 588 | e90_m3:577, extra1:5, extra2:6 | [5] 61 18 CE 1C 00 | Fuel needle verified sweeping from 0 past 1/4 in IMG_003740..003751. |
+| 0x349 | 841 | JBE_DUAL_FUEL_SENDERS_RAW | JBE/EKP | TX_TO_KOMBI | 5/8 | 200 | b0..b1=Left sender (LE); b2..b3=Right sender (LE); b4=0x00 | 5-pt EEPROM v2 LUT (500=0L, 2100=15.66L, 3530=31.24L, 5420=46.95L, 9800=62.50L) + paced KWP 0x30 0x22 (0..2718) | VERIFIED_ON_BENCH | 588 | e90_m3:577, extra1:5, extra2:6 | [5] 61 18 CE 1C 00 | Calibrated live against KWP 0x21 0x0A (1/128 L units: 8000 = 62.50 L = 0x330 b3 0x3E). Verified <=0.11% error across 0/25/50/75/100%. |
 | 0x34F | 847 | JBE_HANDBRAKE_SWITCH | JBE/CAS | TX_TO_KOMBI | 2/8 | 200 | b0=0xFE(ON) / 0xFD(OFF); b1=0xFF | Boolean state byte | VERIFIED_ON_BENCH | 33 | e90_m3:22, extra1:5, extra2:6 | [2] FE FF | Red PARK ((P)) LCD alert verified ON in IMG_003740. |
 | 0x39E | 926 | CIC_TIME_DATE_SET | CIC/CCC | TX_TO_KOMBI | 8 | 1000 | b0=HH, b1=MM, b2=SS, b3=DD, b4=(Mo<<4)\|0x0F, b5..b6=Year(LE), b7=0xF2 | Sets KOMBI RTC clock/date | VERIFIED_ON_BENCH | 2 | extra1:1, extra2:1 | [8] 0C 00 00 01 1F DA 07 F2 | Verified live: time 14 35 10 + date 18 12 2026 echoed on 0x2F8 & 0x21 0x20! |
 | 0x592 | 1426 | KOMBI_CHECK_CONTROL_MSG | MULTI | TX_TO_KOMBI | 8 | 500 | b0=0x40; b1..b2=CC-ID (LE uint16); b3=0x31(ON)/0x30(OFF); b4..b7=0xFF | Refreshes active warnings & suppresses startup IDs (281,73,299,21,50) | VERIFIED_ON_BENCH | 57 | e90_m3:24, extra1:9, extra2:9, e64:15 | [8] 30 01 00 DD E9 F1 00 10 | Toggled ABS/DSC/TPMS/SERVICE icons cleanly between IMG_002557 & IMG_003744. |
@@ -13945,7 +13945,7 @@ Every table from `database/bmw_e90_kombi.db` plus `calibration/calibrated_consta
 | 0x1EE | 494 | Steering_column_switch_operation | FRMFA | BUS_BROADCAST | 2 | 0 | 2 \| 00 FF \| 000 255 \| Indicator Stalk position \|  \| Y \| Y \|  | DBC_SIGNALS | DBC_MAPPED | 159 | e90_m3:116, e64:43 | [2] 00 FF | Imported from opendbc_bmw_e9x_e8x_new.dbc + real K-CAN dumps. |
 | 0x1F3 | 499 | Operation_seat_memory_FA | XXX | BUS_BROADCAST | 8 | 0 | DBC opendbc_bmw_e9x_e8x_new.dbc (XXX) | DBC_SIGNALS | DBC_MAPPED | 0 | dbc_only | - | Imported from opendbc_bmw_e9x_e8x_new.dbc. |
 | 0x1F8 | 504 | Operation_SHD_MDS | FZD | BUS_BROADCAST | 8 | 0 | DBC opendbc_bmw_e9x_e8x_new.dbc (FZD) | DBC_SIGNALS | DBC_MAPPED | 0 | dbc_only | - | Imported from opendbc_bmw_e9x_e8x_new.dbc. |
-| 0x1FB | 507 | Status_EPS | EPS | BUS_BROADCAST | 8 | 0 | DBC opendbc_bmw_e9x_e8x_new.dbc (EPS) | DBC_SIGNALS | DBC_MAPPED | 0 | dbc_only | - | Imported from opendbc_bmw_e9x_e8x_new.dbc. |
+| 0x1FB | 507 | EPS_LCI_STEERING_KEEPALIVE | EPS | TX_TO_KOMBI | 2 | 100 | b0=(0xF0 \| alive[0..14]); b1=0xFF | txEpsKeepalive() @ 100ms (clears DTC A54B & CC-ID 73) | VERIFIED_ON_BENCH | 0 | dbc_only | - | Bench-verified on 2010 LCI 320i SW 89.45.80: flips DTC A54B active bit and eliminates CC-ID 73 steering fault completely. |
 | 0x1FC | 508 | Status_AFS | AFS | BUS_BROADCAST | 2 | 0 | DBC opendbc_bmw_e9x_e8x_new.dbc (AFS) | DBC_SIGNALS | DBC_MAPPED | 215 | e64:215 | [2] A9 05 | Imported from opendbc_bmw_e9x_e8x_new.dbc + real K-CAN dumps. |
 | 0x1FD | 509 | Status_request_EMF_KCAN | EMF | BUS_BROADCAST | 8 | 0 | DBC opendbc_bmw_e9x_e8x_new.dbc (EMF) | DBC_SIGNALS | DBC_MAPPED | 0 | dbc_only | - | Imported from opendbc_bmw_e9x_e8x_new.dbc. |
 | 0x1FE | 510 | Crash | ACSM | BUS_BROADCAST | 2 | 0 | DBC opendbc_bmw_e9x_e8x_new.dbc (ACSM) | DBC_SIGNALS | DBC_MAPPED | 36 | e64:36 | [2] C0 00 | Imported from opendbc_bmw_e9x_e8x_new.dbc + real K-CAN dumps. |
@@ -14340,7 +14340,7 @@ Every table from `database/bmw_e90_kombi.db` plus `calibration/calibrated_consta
 | 13 | 0x6F1 | 0x660 | 0x18 | 0x01 | READ_DTC_ALL_SUPPORTED | 60 04 18 01 FF FF 00 00 | 164B | tx 6F1 60 04 18 01 FF FF | VERIFIED: Returns all 54 supported KOMBI DTCs + status flags |
 | 14 | 0x6F1 | 0x660 | 0x30 | 0x20 | IO_CTRL_SPEEDO_NEEDLE | 60 05 30 20 06 <HI> <LO> 00 | 4625 | kwpsweep | Direct stepper override to max/min; release with sub=0x00 |
 | 15 | 0x6F1 | 0x660 | 0x30 | 0x21 | IO_CTRL_TACHO_NEEDLE | 60 05 30 21 06 <HI> <LO> 00 | 4625 | kwpsweep | Direct tachometer stepper sweep |
-| 16 | 0x6F1 | 0x660 | 0x30 | 0x22 | IO_CTRL_FUEL_NEEDLE | 60 05 30 22 06 <HI> <LO> 00 | 1810 | kwpsweep | Direct fuel gauge stepper sweep |
+| 16 | 0x6F1 | 0x660 | 0x30 | 0x22 | IO_CTRL_FUEL_NEEDLE | 60 05 30 22 06 <HI> <LO> 00 | 2718 | kwpsweep | Direct fuel gauge stepper sweep: 0=Bar1(0), 680=Bar2(1/4), 1359=Bar3(1/2), 2038=Bar4(3/4), 2718=Bar5(1 Full). |
 | 17 | 0x6F1 | 0x660 | 0x30 | 0x23 | IO_CTRL_MPG_OIL_NEEDLE | 60 05 30 23 06 <HI> <LO> 00 | 1810 | kwpsweep | Direct MPG (320i) / Oil temp stepper sweep |
 | 18 | 0x6F1 | 0x660 | 0x30 | 0x24 | IO_CTRL_CRUISE_RING | 60 05 30 24 06 <HI> <LO> 00 | - | - | Cruise ring stepper (high-cluster variants) |
 | 19 | 0x6F1 | 0x660 | 0x30 | 0x26 | IO_CTRL_TARGET_26 | 60 03 30 26 00 ... | - | - | VERIFIED supported IO-Ctrl target (0x70 0x26 on release) |
@@ -14722,12 +14722,12 @@ Every table from `database/bmw_e90_kombi.db` plus `calibration/calibrated_consta
 | speed_pulse_cal | 44 | SPEED_CALIBRATION offset used in 0x1A6 wheel pulse integrator |
 | mpg_scale_permille | 1000 | 1000 = 1.000x instantaneous fuel-flow scale in 0x1D0 |
 | fuel_kwp_0pct | 0 | KWP2000 0x30 0x22 stepper steps at 0% fuel |
-| fuel_can_0pct | 950 | K-CAN 0x349 dual-sender raw value at 0% fuel |
-| fuel_kwp_25pct | 510 | KWP2000 0x30 0x22 stepper steps at 25% fuel |
-| fuel_can_25pct | 1800 | K-CAN 0x349 dual-sender raw value at 25% fuel |
-| fuel_kwp_50pct | 1019 | KWP2000 0x30 0x22 stepper steps at 50% fuel |
-| fuel_can_50pct | 2840 | K-CAN 0x349 dual-sender raw value at 50% fuel |
-| fuel_kwp_75pct | 1529 | KWP2000 0x30 0x22 stepper steps at 75% fuel |
-| fuel_can_75pct | 4040 | K-CAN 0x349 dual-sender raw value at 75% fuel |
-| fuel_kwp_100pct | 2038 | KWP2000 0x30 0x22 stepper steps at 100% fuel |
-| fuel_can_100pct | 5750 | K-CAN 0x349 dual-sender raw value at 100% fuel |
+| fuel_can_0pct | 500 | K-CAN 0x349 dual-sender raw value at 0% fuel |
+| fuel_kwp_25pct | 680 | KWP2000 0x30 0x22 stepper steps at 25% fuel |
+| fuel_can_25pct | 2100 | K-CAN 0x349 dual-sender raw value at 25% fuel |
+| fuel_kwp_50pct | 1359 | KWP2000 0x30 0x22 stepper steps at 50% fuel |
+| fuel_can_50pct | 3530 | K-CAN 0x349 dual-sender raw value at 50% fuel |
+| fuel_kwp_75pct | 2038 | KWP2000 0x30 0x22 stepper steps at 75% fuel |
+| fuel_can_75pct | 5420 | K-CAN 0x349 dual-sender raw value at 75% fuel |
+| fuel_kwp_100pct | 2718 | KWP2000 0x30 0x22 stepper steps at 100% fuel |
+| fuel_can_100pct | 9800 | K-CAN 0x349 dual-sender raw value at 100% fuel |

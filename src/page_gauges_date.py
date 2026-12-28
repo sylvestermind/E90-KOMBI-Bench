@@ -153,13 +153,13 @@ class PageGaugesDate(QWidget):
         self.btn_kwp_fuel = QPushButton("Instant Fuel (KWP 0x30 0x22)")
         self.btn_kwp_fuel.setObjectName("SmallPill")
         self.btn_kwp_fuel.setCheckable(True)
-        self.btn_kwp_fuel.setChecked(False)
+        self.btn_kwp_fuel.setChecked(True)
         self.btn_kwp_fuel.toggled.connect(lambda on: self.worker.send_cli(f"kwpfuel {1 if on else 0}"))
         ex_row.addWidget(self.btn_kwp_fuel)
 
         ex_row.addWidget(QLabel("Raw Fuel L/R:"))
-        self.raw_l = QSpinBox(); self.raw_l.setRange(0, 65535); self.raw_l.setValue(2840)
-        self.raw_r = QSpinBox(); self.raw_r.setRange(0, 65535); self.raw_r.setValue(2840)
+        self.raw_l = QSpinBox(); self.raw_l.setRange(0, 65535); self.raw_l.setValue(3530)
+        self.raw_r = QSpinBox(); self.raw_r.setRange(0, 65535); self.raw_r.setValue(3530)
         btn_rawf = QPushButton("Send fuelraw")
         btn_rawf.setObjectName("SmallPill")
         btn_rawf.clicked.connect(self._send_fuelraw)
@@ -325,6 +325,9 @@ class PageGaugesDate(QWidget):
         self.btn_cruise_on.blockSignals(True)
         self.btn_cruise_on.setChecked(False)
         self.btn_cruise_on.blockSignals(False)
+        self.btn_kwp_fuel.blockSignals(True)
+        self.btn_kwp_fuel.setChecked(True)
+        self.btn_kwp_fuel.blockSignals(False)
         for ctl in (self.rpm_ctl, self.spd_ctl, self.fuel_ctl, self.mpg_ctl):
             if send_to_hw:
                 ctl.set_and_emit(0)

@@ -4,7 +4,7 @@ BMW E90/E91 KOMBI K-CAN Raw & Named Data Logger
 Logs live Arduino Uno + Keyestudio KS0411 (MCP2515) serial telemetry / raw CAN
 frames on COMx AND parses real BMW E90/E64 K-CAN bus dumps into human-readable
 named logs (.log), structured tables (.csv), JSON lines (.jsonl), and SQLite
-(Projects/BMW E90 Cluster/knowledge_base/bmw_e90_kombi.db).
+(database/bmw_e90_kombi.db).
 
 Usage examples:
   python tools/e90_can_logger.py --live --port COMx --duration 8 --sniff 2 --name bench_sweep_live
@@ -67,6 +67,7 @@ CAN_ID_NAMES: Dict[int, Dict[str, Any]] = {
     0x1D6: {"name": "MFL_STEERING_WHEEL_BUTTONS", "module": "SZL/MFL", "dir": "RX_FROM_KOMBI", "cycle_ms": 1000, "status": "VERIFIED_BY_DUMP"},
     0x1EE: {"name": "FRM_STALK_HIGH_BEAM_FLASH", "module": "FRM", "dir": "BUS_BROADCAST", "cycle_ms": 1000, "status": "REAL_CAR_LOG_ONLY"},
     0x1F6: {"name": "FRM_TURN_SIGNALS_HAZARD", "module": "FRM", "dir": "TX_TO_KOMBI", "cycle_ms": 200, "status": "VERIFIED_ON_BENCH"},
+    0x1FB: {"name": "EPS_LCI_STEERING_KEEPALIVE", "module": "EPS", "dir": "TX_TO_KOMBI", "cycle_ms": 100, "status": "VERIFIED_ON_BENCH"},
     0x200: {"name": "DSC_CRUISE_PRELCI_ALT", "module": "DSC/SZL", "dir": "TX_TO_KOMBI", "cycle_ms": 200, "status": "VERIFIED_ON_BENCH"},
     0x202: {"name": "IHKA_KOMBI_BACKLIGHT_DIMMER", "module": "KOMBI/IHKA", "dir": "BIDIR_TX_RX", "cycle_ms": 1000, "status": "VERIFIED_BIDIR_RX"},
     0x205: {"name": "Acoustic_request_Kombi", "module": "KOMBI", "dir": "RX_FROM_KOMBI", "cycle_ms": 500, "status": "VERIFIED_BIDIR_RX"},
@@ -232,6 +233,8 @@ def decode_frame(can_id: int, data: List[int]) -> str:
     if can_id == 0x1F6 and n >= 2:
         ind = {0x80: "OFF", 0x91: "LEFT", 0xA1: "RIGHT", 0xB1: "HAZARD"}.get(data[0], f"0x{data[0]:02X}")
         return f"Indicator={ind} phase=0x{data[1]:02X}"
+    if can_id == 0x1FB and n >= 2:
+        return f"EPS_LCI_Alive={data[0] & 0x0F} b0=0x{data[0]:02X} b1=0x{data[1]:02X}"
     if can_id == 0x34F and n >= 1:
         return f"Handbrake={'ON' if data[0] == 0xFE else 'OFF'}"
     if can_id == 0x1D2 and n >= 5:

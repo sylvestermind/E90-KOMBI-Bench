@@ -56,7 +56,7 @@ def _sub_ray_deg(outer_deg: float, outer_r_ratio: float = 0.90) -> float:
     """Exact ray angle (deg) from sub-dial hub (cx, SUB_CY) to outer dial perimeter point."""
     a = math.radians(outer_deg)
     rx = math.cos(a) * (DIAL_R * outer_r_ratio)
-    ry = DIAL_CY - math.sin(a) * (DIAL_R * outer_r_ratio) if False else (DIAL_CY + math.sin(a) * (DIAL_R * outer_r_ratio))
+    ry = DIAL_CY + math.sin(a) * (DIAL_R * outer_r_ratio)
     return math.degrees(math.atan2(ry - SUB_CY, rx))
 
 
@@ -273,8 +273,42 @@ def _draw_cc_popup_graphic(p: QPainter, box: QRectF, cc_id: int, label: str, is_
             p.drawLine(QPointF(px, py), QPointF(px + math.cos(ang - 0.6) * 10, py + math.sin(ang - 0.6) * 10))
     elif cc_id == 73:  # Bold Steering + !
         _draw_telltale_icon(p, "steering", QRectF(cx - 40, cy - 38, 80, 76), fg)
-    elif cc_id in (308, 42):  # Bold (!)
+    elif cc_id == 308:  # Bold (!) Red Brake Fault
         _draw_telltale_icon(p, "brake", QRectF(cx - 40, cy - 38, 80, 76), fg)
+    elif cc_id == 673:  # DSC OFF icon
+        _draw_telltale_icon(p, "dsc", QRectF(cx - 32, cy - 42, 64, 54), fg)
+        p.setFont(QFont(DIAL_FONT, 17, QFont.Bold))
+        p.drawText(QRectF(cx - 42, cy + 14, 84, 24), Qt.AlignCenter, "OFF")
+    elif cc_id in (39, 166, 257):  # Coolant Thermometer in waves
+        p.drawLine(QPointF(cx, cy - 30), QPointF(cx, cy + 8))
+        p.setBrush(fg)
+        p.drawEllipse(QPointF(cx, cy + 12), 8, 8)
+        p.setBrush(Qt.NoBrush)
+        for dy in (-22, -13, -4):
+            p.drawLine(QPointF(cx + 2, cy + dy), QPointF(cx + 12, cy + dy))
+        p.drawLine(QPointF(cx - 34, cy + 26), QPointF(cx - 14, cy + 20))
+        p.drawLine(QPointF(cx - 14, cy + 20), QPointF(cx + 14, cy + 26))
+        p.drawLine(QPointF(cx + 14, cy + 26), QPointF(cx + 34, cy + 20))
+    elif cc_id in (19, 282, 715, 716):  # Top-down Car with Door / Hood / Trunk open
+        p.drawRoundedRect(QRectF(cx - 18, cy - 34, 36, 68), 10, 10)
+        p.drawLine(QPointF(cx - 14, cy - 12), QPointF(cx + 14, cy - 12))
+        p.drawLine(QPointF(cx - 14, cy + 16), QPointF(cx + 14, cy + 16))
+        if cc_id == 715:  # Left door open
+            p.drawLine(QPointF(cx - 18, cy - 8), QPointF(cx - 38, cy + 10))
+        elif cc_id == 716:  # Right door open
+            p.drawLine(QPointF(cx + 18, cy - 8), QPointF(cx + 38, cy + 10))
+        elif cc_id == 282:  # Hood open
+            p.drawLine(QPointF(cx - 16, cy - 34), QPointF(cx - 26, cy - 42))
+            p.drawLine(QPointF(cx + 16, cy - 34), QPointF(cx + 26, cy - 42))
+        else:  # 19 Boot / Trunk open
+            p.drawLine(QPointF(cx - 16, cy + 34), QPointF(cx - 26, cy + 42))
+            p.drawLine(QPointF(cx + 16, cy + 34), QPointF(cx + 26, cy + 42))
+    elif cc_id == 200:  # BMW Cruise Control Setpoint Banner (speedo dial + mph)
+        p.drawArc(QRectF(cx - 26, cy - 36, 52, 52), -20 * 16, 220 * 16)
+        p.drawLine(QPointF(cx, cy - 10), QPointF(cx + 16, cy - 26))
+        p.setFont(QFont(DIAL_FONT, 19, QFont.Bold))
+        spd_txt = label.replace("CRUISE ", "")
+        p.drawText(QRectF(box.x() + 4, cy + 10, box.width() - 8, 30), Qt.AlignCenter, spd_txt)
     elif cc_id == 212:  # Oil Can Red
         p.drawRect(QRectF(cx - 26, cy - 6, 40, 20))
         p.drawLine(QPointF(cx - 26, cy - 2), QPointF(cx - 38, cy - 12))
@@ -786,6 +820,8 @@ class Kombi3DOpenGLWidget(QOpenGLWidget):
             self._cruise_active = bool(kw["cruise_active"])
         if "cruise_spd" in kw:
             self._cruise_spd = int(kw["cruise_spd"])
+        elif "cruise_speed" in kw:
+            self._cruise_spd = int(round(float(kw["cruise_speed"]) / 1.60934))
         if "cc_set" in kw:
             self._active_cc = set(kw["cc_set"])
         if "kwp_override" in kw:
@@ -940,21 +976,25 @@ class Kombi3DOpenGLWidget(QOpenGLWidget):
         popup = None
         if pwr and self._ign_mode >= 2:
             if all_cc:
-                prio = [39, 212, 213, 97, 207, 63, 147, 34, 31, 42, 79, 281, 275, 166, 28, 73, 50]
+                prio = [39, 212, 213, 97, 207, 308, 63, 147, 34, 31, 42, 257, 166, 715, 716, 282, 19, 79, 281, 275, 28, 73, 673, 50]
                 chosen = next((c for c in prio if c in all_cc), sorted(all_cc)[0])
                 red_ids = {39, 41, 62, 63, 97, 105, 139, 140, 141, 143, 147, 207, 212, 213, 302, 308, 508, 640, 715, 716}
-                lbl_map = {31: "EMISSIONS", 34: "ENGINE", 39: "OVERHEAT", 42: "ABS/DSC", 50: "TIRE LOW", 73: "STEERING",
-                           79: "ICE <=3C", 97: "AIRBAG", 207: "CENTRAL", 212: "OIL PRESS", 213: "BATTERY", 275: "FUEL LOW", 281: "SERVICE"}
+                lbl_map = {
+                    19: "BOOT OPEN", 31: "EMISSIONS", 34: "ENGINE", 39: "OVERHEAT", 42: "ABS/DSC", 50: "TIRE LOW",
+                    73: "STEERING", 79: "ICE <=3C", 97: "AIRBAG", 166: "COOLANT", 207: "CENTRAL", 212: "OIL PRESS",
+                    213: "BATTERY", 257: "HOT ENG", 275: "FUEL LOW", 281: "SERVICE", 282: "HOOD OPEN",
+                    308: "BRAKE RED", 673: "DSC OFF", 715: "DOOR L", 716: "DOOR R",
+                }
                 popup = {"cc_id": chosen, "label": lbl_map.get(chosen, f"CC {chosen}"), "is_red": chosen in red_ids}
             elif self._cruise_active:
-                popup = {"cc_id": 200, "label": f"CRUISE {self._cruise_spd}mph", "is_red": False}
+                popup = {"cc_id": 200, "label": f"CRUISE {self._cruise_spd} mph", "is_red": False}
 
         odo_val = f"{int(self._odo_km * 0.621371)}" if self._odo_km else "------"
         t_str = f"{self._outside_temp:+.1f}°C" if self._outside_temp is not None else "--.-°C"
         rtc_parts = self._rtc_str.split()
         rtc_short = rtc_parts[0][:5] if rtc_parts else "--:--"
         date_short = rtc_parts[1] if len(rtc_parts) > 1 else "--.--.----"
-        cc_num = popup["cc_id"] if popup else None
+        cc_num = popup["cc_id"] if (popup and popup["cc_id"] != 200) else None
 
         return {
             "powered": pwr,

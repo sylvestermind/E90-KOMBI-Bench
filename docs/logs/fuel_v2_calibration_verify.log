@@ -1,0 +1,21 @@
+# BMW E90 KOMBI Fuel v2 Calibration & Hold Verification Log (Sanitized)
+# Hardware: 2010 BMW E90 320i RHD SW 89.45.80 + Arduino Uno / KS0411 (MCP2515 @ 16 MHz, 100 kbps)
+# Calibration: fkwp=0,680,1359,2038,2718 | fcan=500,2100,3530,5420,9800 (62.50 L = 8000 / 128)
+
+[CAN 0x349 SWEEP vs KWP 0x21 0x0A]
+  target=  0%  0x349=  500 -> SUM=   0/8000 (  0.00%,  0.00 L) [L= 0.00L  R= 0.00L]
+  target= 25%  0x349= 2100 -> SUM=2005/8000 ( 25.06%, 15.66 L) [L= 7.29L  R= 8.38L]
+  target= 50%  0x349= 3530 -> SUM=3999/8000 ( 49.99%, 31.24 L) [L=16.36L  R=14.88L]
+  target= 75%  0x349= 5420 -> SUM=6009/8000 ( 75.11%, 46.95 L) [L=25.80L  R=21.14L]
+  target=100%  0x349= 9800 -> SUM=8000/8000 (100.00%, 62.50 L) [L=35.00L  R=27.50L]
+
+[FIRMWARE v2 POST-FLASH VERIFICATION]
+  CAL_GET: rpm=1000 spd=1000 spdpulse=44 mpg=1000 fkwp=0,680,1359,2038,2718 fcan=500,2100,3530,5420,9800
+  fuel   0% -> 0x21 0A SUM=   0/8000 (  0.00%,  0.00L) | KWP 70 22 ACKs=1 [PASS]
+  fuel  25% -> 0x21 0A SUM=2005/8000 ( 25.06%, 15.66L) | KWP 70 22 ACKs=1 [PASS]
+  fuel  50% -> 0x21 0A SUM=3999/8000 ( 49.99%, 31.24L) | KWP 70 22 ACKs=1 [PASS]
+  fuel  75% -> 0x21 0A SUM=6009/8000 ( 75.11%, 46.95L) | KWP 70 22 ACKs=1 [PASS]
+  fuel 100% -> 0x21 0A SUM=8000/8000 (100.00%, 62.50L) | KWP 70 22 ACKs=1 [PASS]
+  6.2s Hold Keepalive (0x30 0x22): 3 refreshes @ t=[0.95, 2.75, 4.58]s [PASS]
+  0x1B4 Echo: 71.3 mph (target ~70 mph) | HB=True | RTC=True | CC73_Seen=False [PASS]
+  SimHub Stream ($S;): [CAN ERR] EFLG=0x00 TEC=0 REC=0 [PASS]

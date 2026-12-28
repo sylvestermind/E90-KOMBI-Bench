@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cluster_profile": "bmw_e90_rhd_lci_sw89_45_80",
   "rpm_scale_permille": 1000,
   "speed_scale_permille": 1000,
@@ -7,17 +7,17 @@
   "mpg_scale_permille": 1000,
   "fuel_kwp_pts": [
     0,
-    510,
-    1019,
-    1529,
-    2038
+    680,
+    1359,
+    2038,
+    2718
   ],
   "fuel_can_pts": [
-    950,
-    1800,
-    2840,
-    4040,
-    5750
+    500,
+    2100,
+    3530,
+    5420,
+    9800
   ],
-  "notes": "Calibrated 2010 BMW E90/E91 RHD KOMBI constants; used by firmware EEPROM, Studio sliders, and external tools."
+  "notes": "Calibrated BMW E90 KOMBI constants (v2: 5-bar 0/1/4/1/2/3/4/1 fuel dial + 62.5L 0x349 curve); used automatically by firmware EEPROM, Studio, and SimHub."
 }

@@ -7,7 +7,7 @@ Exact layout & controls requested from user's visual inspection (`Front panel da
           Signals OFF, Low Beam, High Beam, Front Fog, Rear Fog, Backlight (bl 1/0)
 - Row 2 — Safety & Braking: Handbrake (!), ABS, DSC, DTC, Airbag / MRS, Seatbelt, Steering (EPS)
 - Row 3 — Engine & Core Faults: Check Engine (MIL), Emissions, Low Fuel, Service Lift, Cold / Ice, All OFF / Clear
-- Row 4 — Live Sliders: RPM, Speed (mph), Fuel (%), MPG (uL/s), Dimmer (0x202)
+- Row 4 — Live Sliders: RPM, Speed (mph), Fuel (%), MPG (uL/s)
 """
 
 from __future__ import annotations
@@ -384,7 +384,9 @@ class PageTestDeck(QWidget):
         self.reset_ui_only(ign_level=2)
         self.worker.send_cli("mode 2")
         self.worker.send_cli("txmode 2")
+        self.worker.send_cli("suppress 1")
         self.worker.send_cli("cruisealt 1")
+        self.worker.send_cli("kwpfuel 1")
         for c in ("ind off", "low 0", "high 0", "fog 0", "rfog 0", "bl 0", "hb 0", "rpm 0", "speed 0", "fuel 0", "fuelrate 0", "cruise 0"):
             self.worker.send_cli(c)
         self.worker.send_cli("ign 2")
@@ -413,16 +415,16 @@ class PageTestDeck(QWidget):
         now = datetime.now()
         steps = [
             ("1/8 Wake + IGN RUN + Backlight + Clock Sync", 1200, [
-                "mode 2", "txmode 2", "ign 3", "suppress 1", "bl 1",
+                "mode 2", "txmode 2", "ign 3", "suppress 1", "kwpfuel 1", "bl 1",
                 f"time {now.hour} {now.minute} {now.second}", f"date {now.day} {now.month} {now.year}",
             ]),
             ("2/8 Left Blinker (0x1F6 91 F0)", 2200, ["ind left"]),
             ("3/8 Right Blinker (0x1F6 A1 F0)", 2200, ["ind right"]),
             ("4/8 Hazard Flashers (0x1F6 B1 F0)", 2200, ["ind hazard"]),
             ("5/8 Exterior Lamps: Low + High + Front/Rear Fog + Handbrake", 1800, ["ind off", "low 1", "high 1", "fog 1", "rfog 1", "hb 1"]),
-            ("6/8 Gauges Mid (3200 RPM | 70 mph | 65% Fuel | 8000 uL/s MPG)", 2600, ["rpm 3200", "speed 113", "fuel 65", "fuelrate 8000"]),
+            ("6/8 Gauges Sweep (3200 RPM | 70 mph | 100% Fuel | 8000 uL/s MPG)", 2600, ["rpm 3200", "speed 113", "fuel 100", "fuelrate 8000"]),
             ("7/8 Brief Safety Alerts (CC 34 MIL + CC 79 Cold)", 1800, ["cc 34 1", "cc 79 1"]),
-            ("8/8 Clean Restore Ready State", 600, ["alloff", "high 0", "fog 0", "rfog 0", "hb 0", "low 0", "bl 0", "rpm 0", "speed 0", "fuelrate 0", "ign 2"]),
+            ("8/8 Clean Restore Ready State", 600, ["alloff", "high 0", "fog 0", "rfog 0", "hb 0", "low 0", "bl 0", "rpm 0", "speed 0", "fuel 0", "fuelrate 0", "ign 2"]),
         ]
         self.worker.start_sequence(steps)
 
@@ -439,8 +441,8 @@ class PageTestDeck(QWidget):
         elif lbl.startswith("5/8"):
             self.preview.update_tx_state(ind="off", low=True, high=True, ffog=True, rfog=True, hb=True)
         elif lbl.startswith("6/8"):
-            self.preview.update_tx_state(rpm=3200, speed=113, fuel=65, fuelrate=8000)
+            self.preview.update_tx_state(rpm=3200, speed=113, fuel=100, fuelrate=8000)
         elif lbl.startswith("7/8"):
             self.preview.update_tx_state(cc_set={34, 79})
         elif lbl.startswith("8/8") or (not running and pct in (0, 100)):
-            self.preview.update_tx_state(rpm=0, speed=0, fuelrate=0, ign=2, high=False, ffog=False, rfog=False, hb=False, low=False, backlight=False, ind="off", cc_set=set())
+            self.preview.update_tx_state(rpm=0, speed=0, fuel=0, fuelrate=0, ign=2, high=False, ffog=False, rfog=False, hb=False, low=False, backlight=False, ind="off", cc_set=set())

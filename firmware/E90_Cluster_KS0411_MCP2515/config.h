@@ -64,6 +64,14 @@
 // Number of forward gears for M1..M8 / shift indicator (320i manual = 6)
 #define MAX_GEARS            6
 
+// Optional automatic gearbox (0x1D2) & shift-up arrow (0x2F3) frames.
+// Set 0 for manual petrol E90 clusters where 0x1D2 is coding-gated, or 1 for auto/coded clusters.
+#define ENABLE_GEARBOX_TX    0
+
+// SimHub / game bridge failsafe timeout (ms): if no telemetry packet arrives while
+// SimHub streaming is active, safely return cluster to idle wake-only (ign=0).
+#define SIMHUB_TIMEOUT_MS    8000UL
+
 // One-Shot TX fallback:
 // E90 KOMBI uses a fault-tolerant K-CAN transceiver (TJA1054) whose weak ACK
 // driver can fail to register on MCP2551 when a 120 Ohm ('121') termination

@@ -19,8 +19,8 @@ ClusterState g_state = {
   /* fuelCurX10 */      0,
   /* fuelRawOverride */ false,
   /* kwpFuelSync */     false,
-  /* fuelRawL */        950,
-  /* fuelRawR */        950,
+  /* fuelRawL */        500,
+  /* fuelRawR */        500,
   /* fuelRateUlSec */   0,
   /* indicators */      IND_OFF,
   /* lowBeam */         false,
@@ -32,6 +32,7 @@ ClusterState g_state = {
   /* dimmerLevel */     -1,
   /* handbrake */       false,
   /* shiftArrow */      false,
+  /* gearboxTx */       (ENABLE_GEARBOX_TX != 0),
   /* gear */            'N',
   /* gearNum */         0,
   /* cruiseActive */    false,
@@ -45,7 +46,9 @@ ClusterState g_state = {
   /* year */            2010,
   /* suppressWarnings*/ false,
   /* ccActive */        {0},
-  /* ccCount */         0
+  /* ccCount */         0,
+  /* simHubActive */    false,
+  /* lastSimHubMs */    0
 };
 
 FuzzState     g_fuzz     = {};
@@ -63,39 +66,45 @@ static uint16_t calChecksum(const GaugeCalConfig& c) {
   return sum;
 }
 
+#define CAL_EEPROM_VERSION 2
+
 void calLoadDefaults() {
   g_cal.magic = 0x45393043UL;
-  g_cal.version = 1;
+  g_cal.version = CAL_EEPROM_VERSION;
   g_cal.rpmScalePermille   = 1000;
   g_cal.speedScalePermille = 1000;
   g_cal.speedPulseCal      = SPEED_CALIBRATION;
   g_cal.mpgScalePermille   = 1000;
-  g_cal.fuelKwpPts[0] = 0;    // 0%
-  g_cal.fuelKwpPts[1] = 510;  // 25%
-  g_cal.fuelKwpPts[2] = 1019; // 50% (1/2)
-  g_cal.fuelKwpPts[3] = 1529; // 75% (3/4)
-  g_cal.fuelKwpPts[4] = 2038; // 100% (1/1)
-  g_cal.fuelCanPts[0] = 950;
-  g_cal.fuelCanPts[1] = 1800;
-  g_cal.fuelCanPts[2] = 2840;
-  g_cal.fuelCanPts[3] = 4040;
-  g_cal.fuelCanPts[4] = 5750;
+  // Verified 5-bar E90 RHD fuel dial (0, 1/4, 1/2, 3/4, 1) against physical ticks & KWP 0x30 0x22
+  g_cal.fuelKwpPts[0] = 0;    // 0%   (Bar 1: 0)
+  g_cal.fuelKwpPts[1] = 680;  // 25%  (Bar 2: 1/4)
+  g_cal.fuelKwpPts[2] = 1359; // 50%  (Bar 3: 1/2)
+  g_cal.fuelKwpPts[3] = 2038; // 75%  (Bar 4: 3/4)
+  g_cal.fuelKwpPts[4] = 2718; // 100% (Bar 5: 1 Full)
+  // Verified 0x349 dual-sender curve against KWP 0x21 0x0A (8000 / 128 = 62.50 L full)
+  g_cal.fuelCanPts[0] = 500;  // 0.00%   (0.00 L)
+  g_cal.fuelCanPts[1] = 2100; // 25.06%  (15.66 L)
+  g_cal.fuelCanPts[2] = 3530; // 49.99%  (31.24 L)
+  g_cal.fuelCanPts[3] = 5420; // 75.11%  (46.95 L)
+  g_cal.fuelCanPts[4] = 9800; // 100.00% (62.50 L, 0x330 b3 = 62 L)
   g_cal.checksum = calChecksum(g_cal);
 }
 
 void calLoadEeprom() {
   GaugeCalConfig tmp;
   EEPROM.get(0, tmp);
-  if (tmp.magic == 0x45393043UL && tmp.version == 1 && tmp.checksum == calChecksum(tmp)) {
+  if (tmp.magic == 0x45393043UL && tmp.version == CAL_EEPROM_VERSION && tmp.checksum == calChecksum(tmp)) {
     g_cal = tmp;
   } else {
     calLoadDefaults();
+    // Auto-upgrade legacy v1 EEPROM cleanly to v2 5-bar calibrated defaults
+    calSaveEeprom();
   }
 }
 
 void calSaveEeprom() {
   g_cal.magic = 0x45393043UL;
-  g_cal.version = 1;
+  g_cal.version = CAL_EEPROM_VERSION;
   g_cal.checksum = calChecksum(g_cal);
   EEPROM.put(0, g_cal);
 }
@@ -128,14 +137,14 @@ struct FuelPoint {
   uint16_t rightRaw;
 };
 
-// Calibrated on 2010 RHD E90 320i (SW 89.45.80) against KWP 0x21 0A & 0x330 (62 L full)
+// Calibrated on 2010 RHD E90 320i (SW 89.45.80) against KWP 0x21 0A (1/128 L units: 8000 = 62.50 L full)
 static const FuelPoint FUEL_TABLE[6] PROGMEM = {
-  { 1000, 5750, 5750 },
-  {  750, 4040, 4040 },
-  {  500, 2840, 2840 },
-  {  250, 1800, 1800 },
-  {  100, 1320, 1320 },
-  {    0,  950,  950 }
+  { 1000, 9800, 9800 },
+  {  750, 5420, 5420 },
+  {  500, 3530, 3530 },
+  {  250, 2100, 2100 },
+  {  100, 1280, 1280 },
+  {    0,  500,  500 }
 };
 
 struct WarnEntry {
@@ -183,6 +192,7 @@ static const uint8_t WARN_COUNT = sizeof(WARNS) / sizeof(WARNS[0]);
 // ============================================================================
 
 static uint8_t g_txFailStreak = 0;
+static uint8_t g_txTimeoutStreak = 0;
 static bool    g_oneShotActive = false;
 
 void canSetOneShot(bool enable) {
@@ -200,11 +210,22 @@ void canSetOneShot(bool enable) {
 }
 
 bool canSendRaw(uint16_t id, uint8_t dlc, const uint8_t* data) {
+  pollSerial();
   if (dlc > 8) dlc = 8;
   uint8_t rc = CAN.sendMsgBuf((INT32U)id, 0, dlc, (INT8U*)data);
+  pollSerial();
   if (rc == CAN_OK) {
     g_txFailStreak = 0;
+    g_txTimeoutStreak = 0;
+#if AUTO_ONESHOT_ON_NO_ACK
+    if (g_oneShotActive && g_state.ignition >= IGN_ON && CAN.errorCountTX() == 0) {
+      canSetOneShot(false);
+    }
+#endif
     return true;
+  }
+  if (CAN.errorCountTX() == 0 && g_txTimeoutStreak < 255) {
+    g_txTimeoutStreak++;
   }
 #if AUTO_ONESHOT_ON_NO_ACK
   // Only engage One-Shot TX if the bus actually lacks ACKs (TEC >= 96),
@@ -301,12 +322,33 @@ void canPrintErrors() {
 
 void canCheckHealth() {
   uint8_t eflg = CAN.getError();
+  uint8_t tec  = CAN.errorCountTX();
   if (eflg & MCP_EFLG_TXBO) {
     Serial.println(F("[CAN] Bus-Off detected! Reinitializing MCP2515..."));
     canPrintErrors();
     if (canInitBus()) {
       Serial.println(F("[CAN] Bus recovered to NORMAL"));
     }
+  } else if (g_txTimeoutStreak >= 20 && !g_oneShotActive) {
+    Serial.println(F("[CAN] TX buffer stall detected! Resetting MCP2515..."));
+    CAN.abortTX();
+    g_txTimeoutStreak = 0;
+    if (canInitBus()) {
+      Serial.println(F("[CAN] MCP2515 TX recovered"));
+    }
+  } else if (g_oneShotActive && tec == 0 && (eflg & MCP_EFLG_TXEP) == 0 && g_state.ignition >= IGN_ON) {
+    canSetOneShot(false);
+  }
+}
+
+// Runtime self-healing guard: prevents any corrupted calibration factor from zeroing RPM/Speed/MPG
+static void ensureCalSane() {
+  if (g_cal.magic != 0x45393043UL ||
+      g_cal.rpmScalePermille < 700U || g_cal.rpmScalePermille > 1300U ||
+      g_cal.speedScalePermille < 700U || g_cal.speedScalePermille > 1300U ||
+      g_cal.speedPulseCal > 200U ||
+      g_cal.mpgScalePermille < 500U || g_cal.mpgScalePermille > 1500U) {
+    calLoadEeprom();
   }
 }
 
@@ -337,6 +379,7 @@ static void txDmeStatus() {
 
 // 0x0AA - Engine RPM (50 ms, DLC 8)
 static void txRpm() {
+  ensureCalSane();
   uint32_t scaled = ((uint32_t)g_state.rpm * 4UL * (uint32_t)g_cal.rpmScalePermille + 500UL) / 1000UL;
   uint16_t v = (scaled > 36000UL) ? 36000U : (uint16_t)scaled;
   uint8_t d[8] = {
@@ -354,11 +397,14 @@ static void txWheelSpeed() {
   static uint16_t speedCnt = 0;
   static uint16_t tickCnt  = 0;
 
+  ensureCalSane();
   uint32_t kmh10 = ((uint32_t)g_state.speedKmhX10 * (uint32_t)g_cal.speedScalePermille + 500UL) / 1000UL;
-  uint32_t pulseFactor = (g_cal.speedPulseCal < 1300U) ? (1360UL - g_cal.speedPulseCal) : 1300UL;
+  if (kmh10 > 3200UL) kmh10 = 3200UL;
+  uint32_t pulseFactor = (g_cal.speedPulseCal <= 200U) ? (1360UL - g_cal.speedPulseCal) : 1316UL;
   acc += kmh10 * pulseFactor;
   uint16_t inc = (uint16_t)(acc / 10000UL);
   acc %= 10000UL;
+  if (inc > 450U) inc = 450U; // physical sanity bound (~340 km/h max per 100 ms tick)
 
   speedCnt += inc;
   tickCnt  += 400;
@@ -378,11 +424,13 @@ static void txWheelSpeed() {
 
 // 0x1A0 - Vehicle Dynamics Speed + Checksum (100 ms, DLC 8)
 static void txVehicleDynamics() {
+  static uint8_t alive = 0;
+  ensureCalSane();
   uint32_t scaled = ((uint32_t)g_state.speedKmhX10 * (uint32_t)g_cal.speedScalePermille + 500UL) / 1000UL;
   uint16_t vRaw = (scaled > 0x0FFFUL) ? 0x0FFFU : (uint16_t)scaled;
 
   uint8_t dir = (vRaw >= 10) ? 0x10 : 0x00;
-  uint8_t alive = (uint8_t)(((millis() % 300UL) * 16UL / 300UL) & 0x0F);
+  alive = (alive + 1) & 0x0F;
 
   uint8_t d[8] = {
     (uint8_t)(vRaw & 0xFF),
@@ -392,9 +440,11 @@ static void txVehicleDynamics() {
     0x00
   };
 
-  uint16_t sum = 0x00A0;
+  // BMW 8-bit carry-folded checksum seeded with (0x1A0 & 0xFF) + (0x1A0 >> 8) = 0xA1
+  uint16_t sum = 0x00A1;
   for (uint8_t i = 0; i < 7; i++) sum += d[i];
-  d[7] = (uint8_t)(sum + (sum >> 8) + 0x01);
+  sum = (sum & 0xFFU) + (sum >> 8);
+  d[7] = (uint8_t)((sum & 0xFFU) + (sum >> 8));
 
   canSendRaw(0x1A0, 8, d);
 }
@@ -420,6 +470,7 @@ static void txEngineData() {
   int16_t w = constrain(g_state.waterTempC + 48, 0, 255);
   int16_t o = constrain(g_state.oilTempC + 48, 0, 255);
 
+  ensureCalSane();
   uint32_t scaledRate = ((uint32_t)g_state.fuelRateUlSec * (uint32_t)g_cal.mpgScalePermille + 500UL) / 1000UL;
   fuelRem += scaledRate * dt;
   injTotal += (uint16_t)(fuelRem / 1000UL);
@@ -601,38 +652,47 @@ static void txCruiseControl() {
   }
 }
 
-// Alive / Keepalive Counters split into 2 staggered slices to prevent TX bursts
-static void txModuleKeepalivesPart(uint8_t part) {
-  static uint8_t absCnt  = 0xF0;
+// Individual Alive / Keepalive Senders (queued cleanly with >= 2.5 ms inter-frame gap)
+static void txAbsCounter() {
+  static uint8_t absCnt = 0xF0;
+  uint8_t c0[2] = { absCnt, 0xFF };
+  canSendRaw(0x0C0, 2, c0);
+  absCnt = (absCnt == 0xFF) ? 0xF0 : (absCnt + 1);
+}
+
+static void txAbsStatus() {
   static uint8_t absStep = 0;
-  static uint8_t abgCnt  = 0xC3;
+  uint8_t c1[8] = {
+    0x00, 0xE0, (uint8_t)(((absStep % 3) << 4) | 0x03),
+    0xFC, 0xCC, 0x00, 0x00, absStep
+  };
+  absStep++;
+  canSendRaw(0x19E, 8, c1);
+}
 
-  if (part == 1) {
-    // 0x0C0 - ABS Counter
-    uint8_t c0[2] = { absCnt, 0xFF };
-    canSendRaw(0x0C0, 2, c0);
-    absCnt = (absCnt == 0xFF) ? 0xF0 : (absCnt + 1);
+static void txAirbagCounter() {
+  static uint8_t abgCnt = 0xC3;
+  uint8_t c2[2] = { abgCnt++, 0xFF };
+  canSendRaw(0x0D7, 2, c2);
+}
 
-    // 0x19E - ABS/DSC Status
-    uint8_t c1[8] = {
-      0x00, 0xE0, (uint8_t)(((absStep % 3) << 4) | 0x03),
-      0xFC, 0xCC, 0x00, 0x00, absStep
-    };
-    absStep++;
-    canSendRaw(0x19E, 8, c1);
+static void txSteeringAngle() {
+  static const uint8_t szl[7] = { 0x83, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xF1 };
+  canSendRaw(0x0C4, 7, szl);
+}
 
-    // 0x0D7 - Airbag/MRS Counter
-    uint8_t c2[2] = { abgCnt++, 0xFF };
-    canSendRaw(0x0D7, 2, c2);
-  } else {
-    // 0x0C4 - SZL Steering Angle Sensor
-    static const uint8_t szl[7] = { 0x83, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xF1 };
-    canSendRaw(0x0C4, 7, szl);
+// 0x1FB - LCI Electric Power Steering (EPS) Status Keepalive (100 ms, DLC 2)
+// Bench-verified on 2010 LCI 320i SW 89.45.80: clears active DTC 0xA54B & silences CC-ID 73!
+static void txEpsKeepalive() {
+  static uint8_t epsCnt = 0;
+  uint8_t d[2] = { (uint8_t)(0xF0 | epsCnt), 0xFF };
+  epsCnt = (epsCnt + 1) % 15;
+  canSendRaw(0x1FB, 2, d);
+}
 
-    // 0x26E - CAS Ignition Status
-    static const uint8_t cas[8] = { 0x40, 0x40, 0x7F, 0x50, 0xFF, 0xFF, 0xFF, 0xFF };
-    canSendRaw(0x26E, 8, cas);
-  }
+static void txCasStatus() {
+  static const uint8_t cas[8] = { 0x40, 0x40, 0x7F, 0x50, 0xFF, 0xFF, 0xFF, 0xFF };
+  canSendRaw(0x26E, 8, cas);
 }
 
 // 0x39E - Time & Date (1000 ms, DLC 8)
@@ -695,7 +755,7 @@ bool setCheckControlSlot(uint16_t ccId, bool on) {
     return true;
   }
   if (g_state.ccCount >= MAX_CC_SLOTS) {
-    Serial.println(F("[CC] Max active slots reached (8)"));
+    Serial.println(F("[CC] Max active slots reached (14)"));
     return false;
   }
   g_state.ccActive[g_state.ccCount++] = ccId;
@@ -737,6 +797,107 @@ void printWarnNames() {
   Serial.println();
 }
 
+static uint16_t s_prevSimWarn = 0;
+static uint8_t  s_prevSimTpms = 0;
+static uint8_t  s_prevSimDoor = 0;
+
+void simHubTouch(bool syncKwpFuel) {
+  g_state.mode = OP_SERIAL_CLI;
+  g_state.txMode = TX_NORMAL_ALL;
+  g_state.suppressWarnings = true;
+  g_state.kwpFuelSync = syncKwpFuel;
+  g_state.simHubActive = true;
+  g_state.lastSimHubMs = millis();
+  if (g_state.ignition < IGN_ON) {
+    canReleaseKwpFuel();
+  }
+}
+
+void simHubApplyWarnings(uint16_t warnMask, uint8_t tpmsMask, uint8_t doorMask) {
+  static const uint16_t WARN_IDS[16] PROGMEM = {
+    42,   // bit0:  ABS
+    215,  // bit1:  DSC / TC active
+    673,  // bit2:  DSC OFF
+    34,   // bit3:  Check Engine / MIL
+    212,  // bit4:  Oil Pressure / Critical engine
+    213,  // bit5:  Battery / Alternator
+    257,  // bit6:  Coolant Overheat Yellow
+    39,   // bit7:  Coolant Overheat Red
+    275,  // bit8:  Low Fuel
+    50,   // bit9:  TPMS Yellow / Tire Warning
+    308,  // bit10: Brake Fault Red
+    73,   // bit11: EPS Steering
+    288,  // bit12: Gearbox Fault
+    79,   // bit13: Cold / Ice Warning
+    19,   // bit14: Trunk / Boot Open
+    37    // bit15: Yellow Triangle / Shift Redline Alert
+  };
+  static const uint16_t TPMS_IDS[4] PROGMEM = { 139, 143, 141, 140 }; // FL, FR, RL, RR
+  static const uint16_t DOOR_IDS[6] PROGMEM = { 715, 716, 715, 716, 282, 19 }; // FL, FR, RL, RR, Hood, Trunk
+
+  uint16_t wDiff = warnMask ^ s_prevSimWarn;
+  if (wDiff) {
+    for (uint8_t i = 0; i < 16; i++) {
+      if (wDiff & (1U << i)) {
+        setCheckControlSlot(pgm_read_word(&WARN_IDS[i]), (warnMask & (1U << i)) != 0);
+      }
+    }
+    s_prevSimWarn = warnMask;
+  }
+
+  uint8_t tDiff = tpmsMask ^ s_prevSimTpms;
+  if (tDiff) {
+    for (uint8_t i = 0; i < 4; i++) {
+      if (tDiff & (1U << i)) {
+        setCheckControlSlot(pgm_read_word(&TPMS_IDS[i]), (tpmsMask & (1U << i)) != 0);
+      }
+    }
+    s_prevSimTpms = tpmsMask;
+  }
+
+  uint8_t dDiff = (doorMask ^ s_prevSimDoor) & 0x3F;
+  if (dDiff) {
+    // Map left/right doors cleanly so FL/RL share 715 and FR/RR share 716 without clearing each other
+    bool prevL = (s_prevSimDoor & 0x05) != 0;
+    bool curL  = (doorMask & 0x05) != 0;
+    if (prevL != curL) setCheckControlSlot(715, curL);
+
+    bool prevR = (s_prevSimDoor & 0x0A) != 0;
+    bool curR  = (doorMask & 0x0A) != 0;
+    if (prevR != curR) setCheckControlSlot(716, curR);
+
+    if ((dDiff & 0x10) != 0) setCheckControlSlot(pgm_read_word(&DOOR_IDS[4]), (doorMask & 0x10) != 0);
+    if ((dDiff & 0x20) != 0 && !(warnMask & (1U << 14))) {
+      setCheckControlSlot(pgm_read_word(&DOOR_IDS[5]), (doorMask & 0x20) != 0);
+    }
+    s_prevSimDoor = doorMask & 0x3F;
+  }
+}
+
+void simHubResetState() {
+  g_state.simHubActive = false;
+  g_state.ignition = IGN_OFF;
+  g_state.rpm = 0;
+  g_state.speedKmhX10 = 0;
+  g_state.fuelRateUlSec = 0;
+  g_state.indicators = IND_OFF;
+  g_state.lowBeam = false;
+  g_state.highBeam = false;
+  g_state.frontFog = false;
+  g_state.rearFog = false;
+  g_state.brakeLight = false;
+  g_state.backlightOn = false;
+  g_state.handbrake = false;
+  g_state.shiftArrow = false;
+  g_state.cruiseActive = false;
+  canReleaseKwpFuel();
+  clearAllCheckControl();
+  s_prevSimWarn = 0;
+  s_prevSimTpms = 0;
+  s_prevSimDoor = 0;
+  g_state.txMode = TX_WAKE_ONLY;
+}
+
 static bool isCcSlotActive(uint16_t id) {
   for (uint8_t i = 0; i < g_state.ccCount; i++) {
     if (g_state.ccActive[i] == id) return true;
@@ -744,15 +905,18 @@ static bool isCcSlotActive(uint16_t id) {
   return false;
 }
 
-static void txCheckControlCycle() {
+static void txCheckControlActive() {
+  static uint8_t ccIdx = 0;
+  if (g_state.ccCount > 0) {
+    if (ccIdx >= g_state.ccCount) ccIdx = 0;
+    sendCheckControl(g_state.ccActive[ccIdx], true);
+    ccIdx = (ccIdx + 1) % g_state.ccCount;
+  }
+}
+
+static void txCheckControlSuppress() {
   static uint8_t supIdx = 0;
   static const uint16_t SUPPRESS_IDS[5] PROGMEM = { 281, 73, 299, 21, 50 };
-
-  // Refresh one active user warning per cycle, or suppress one stray startup icon
-  for (uint8_t i = 0; i < g_state.ccCount; i++) {
-    sendCheckControl(g_state.ccActive[i], true);
-  }
-
   if (g_state.suppressWarnings && !g_ccScan.active) {
     uint16_t sid = pgm_read_word(&SUPPRESS_IDS[supIdx]);
     if (!isCcSlotActive(sid)) {
@@ -768,15 +932,22 @@ static void txCheckControlCycle() {
 
 static uint16_t s_lastFuelKwpPctX10 = 0xFFFF;
 static uint32_t s_lastFuelKwpMs     = 0;
+static bool     s_fuelKwpControlled = false;
 
 void canReleaseKwpFuel() {
+  if (!s_fuelKwpControlled && s_lastFuelKwpPctX10 == 0xFFFF) {
+    return;
+  }
   uint8_t d[8] = { 0x60, 0x03, 0x30, 0x22, 0x00, 0x00, 0x00, 0x00 };
   canSendRaw(0x6F1, 8, d);
   s_lastFuelKwpPctX10 = 0xFFFF;
+  s_fuelKwpControlled = false;
 }
 
-// Empirically calibrated from 2010 RHD 320i SW 89.45.80 fuel dial sweep photos (2038 = 1/1, 1019 = 1/2)
-#define KWP_FUEL_MAX_RAW 2038UL
+// Empirically calibrated on 2010 RHD 320i SW 89.45.80 (2718 = Bar 5 / 1 Full, 2038 = Bar 4 / 3/4, 1359 = Bar 3 / 1/2)
+#define KWP_FUEL_MAX_RAW 2718UL
+
+static bool s_forceKwpFuel = false;
 
 void canSyncKwpFuel(bool force) {
   if (g_state.txMode != TX_NORMAL_ALL || g_state.fuelRawOverride ||
@@ -789,11 +960,11 @@ void canSyncKwpFuel(bool force) {
   }
   uint32_t now = millis();
   uint16_t pct = (g_state.fuelTargetX10 > 1000U) ? 1000U : g_state.fuelTargetX10;
-  if (!force) {
+  if (!force && !s_forceKwpFuel) {
     if (pct != s_lastFuelKwpPctX10) {
       if ((now - s_lastFuelKwpMs) < 65UL) return;
     } else {
-      if ((now - s_lastFuelKwpMs) < 2000UL) return;
+      if ((now - s_lastFuelKwpMs) < 1800UL) return;
     }
   }
   uint16_t raw = interp5Pts(pct, g_cal.fuelKwpPts);
@@ -801,7 +972,13 @@ void canSyncKwpFuel(bool force) {
   if (canSendRaw(0x6F1, 8, d)) {
     s_lastFuelKwpPctX10 = pct;
     s_lastFuelKwpMs     = now;
+    s_fuelKwpControlled = true;
+    s_forceKwpFuel      = false;
   }
+}
+
+static void txKwpFuelTick() {
+  canSyncKwpFuel(false);
 }
 
 void startFuzz(uint16_t id, uint8_t byteIdx, uint8_t startVal, uint8_t endVal, uint16_t intervalMs) {
@@ -929,9 +1106,9 @@ static void tickDiagnostics() {
   }
 
   if (g_kwpSweep.active && (long)(now - g_kwpSweep.nextStepMs) >= 0) {
-    // Targets: 0x20=Speedo (4625), 0x21=Tacho (4625), 0x22=Fuel (2038), 0x23=MPG/Oil (1810)
+    // Targets: 0x20=Speedo (4625), 0x21=Tacho (4625), 0x22=Fuel (2718 = Bar 5 Full), 0x23=MPG/Oil (1810)
     static const uint8_t  TARGETS[4] PROGMEM = { 0x20, 0x21, 0x22, 0x23 };
-    static const uint16_t MAXVALS[4] PROGMEM = { 4625, 4625, 2038, 1810 };
+    static const uint16_t MAXVALS[4] PROGMEM = { 4625, 4625, 2718, 1810 };
 
     uint8_t phase = g_kwpSweep.step / 4; // 0=max, 1=min, 2=release
     uint8_t idx   = g_kwpSweep.step % 4;
@@ -999,23 +1176,40 @@ void benchSweepTick() {
 }
 
 // ============================================================================
-// Non-Blocking CAN Scheduler
+// Non-Blocking Paced Single-Frame CAN TX Queue (Zero TX bursts, Zero RX_OVR)
 // ============================================================================
 
+typedef void (*CanTaskFn)();
+#define TX_QUEUE_CAP 32
+static CanTaskFn s_txQueue[TX_QUEUE_CAP];
+static uint8_t   s_txHead = 0;
+static uint8_t   s_txTail = 0;
+
+static void txQueuePush(CanTaskFn fn) {
+  uint8_t next = (uint8_t)((s_txTail + 1U) % TX_QUEUE_CAP);
+  if (next != s_txHead) {
+    s_txQueue[s_txTail] = fn;
+    s_txTail = next;
+  }
+}
+
+static CanTaskFn txQueuePop() {
+  if (s_txHead == s_txTail) return nullptr;
+  CanTaskFn fn = s_txQueue[s_txHead];
+  s_txHead = (uint8_t)((s_txHead + 1U) % TX_QUEUE_CAP);
+  return fn;
+}
+
 void canTick() {
-  // Staggered scheduler offsets prevent >3 frames from hitting MCP2515 TXB0..2 at once,
-  // avoiding CAN_SENDMSGTIMEOUT while draining RX between every slice to prevent RX_OVR.
-  static uint32_t t50    = 5;
-  static uint32_t t100A  = 0;
-  static uint32_t t100B  = 15;
-  static uint32_t t200A  = 35;
-  static uint32_t t200C  = 55;
-  static uint32_t t200B  = 115;
-  static uint32_t t200D  = 135;
-  static uint32_t t500   = 75;
-  static uint32_t t1000  = 95;
-  static uint32_t t2000  = 155;
-  static uint32_t t5000  = 175;
+  static uint32_t t50       = 5;
+  static uint32_t t100      = 0;
+  static uint32_t t200A     = 25;
+  static uint32_t t200B     = 125;
+  static uint32_t t500      = 75;
+  static uint32_t t1000     = 95;
+  static uint32_t t2000     = 155;
+  static uint32_t t5000     = 175;
+  static uint32_t lastTxUs  = 0;
 
   uint32_t now = millis();
 
@@ -1027,79 +1221,75 @@ void canTick() {
   if (now - t50 >= 50) {
     t50 = now;
     if (g_state.txMode == TX_NORMAL_ALL) {
-      txRpm();
-      canPollRx();
+      txQueuePush(txRpm);
     }
   }
 
-  // 100 ms Part A: Ignition keepalive, Wheel speed, Vehicle Dynamics
-  if (now - t100A >= 100) {
-    t100A = now;
+  // 100 ms: Ignition, Speed, Vehicle Dynamics, DME, Engine Temp/MPG, LCI EPS (0x1FB)
+  if (now - t100 >= 100) {
+    t100 = now;
     if (g_state.txMode >= TX_WAKE_ONLY) {
-      txIgnition();
+      txQueuePush(txIgnition);
     }
     if (g_state.txMode == TX_NORMAL_ALL) {
-      txWheelSpeed();
-      txVehicleDynamics();
-    }
-    canPollRx();
-  }
-
-  // 100 ms Part B (+15 ms staggered): DME Status & Engine temp/MPG
-  if (now - t100B >= 100) {
-    t100B = now;
-    if (g_state.txMode == TX_NORMAL_ALL) {
-      txDmeStatus();
-      txEngineData();
-      canPollRx();
+      txQueuePush(txWheelSpeed);
+      txQueuePush(txVehicleDynamics);
+      txQueuePush(txDmeStatus);
+      txQueuePush(txEngineData);
+      txQueuePush(txEpsKeepalive);
     }
   }
 
-  // 200 ms Part A: Fuel, Lights, Indicators
+  // 200 ms Slice A: Fuel, Lights, Indicators, Handbrake, Cruise, optional Gearbox
   if (now - t200A >= 200) {
     t200A = now;
     if (g_state.txMode == TX_NORMAL_ALL) {
-      txFuel();
-      txLights();
-      txIndicators();
-      canPollRx();
+      txQueuePush(txFuel);
+      txQueuePush(txLights);
+      txQueuePush(txIndicators);
+      txQueuePush(txHandbrake);
+      txQueuePush(txCruiseControl);
+      if (g_state.gearboxTx) {
+        txQueuePush(txGearbox);
+        txQueuePush(txShiftIndicator);
+      }
     }
   }
 
-  // 200 ms Part C (+20 ms staggered): Handbrake & Cruise (0x200)
-  if (now - t200C >= 200) {
-    t200C = now;
-    if (g_state.txMode == TX_NORMAL_ALL) {
-      txHandbrake();
-      txCruiseControl();
-      canPollRx();
-    }
-  }
-
-  // 200 ms Part B (+115 ms staggered): Module Keepalives Part 1 (0x0C0, 0x19E, 0x0D7)
+  // 200 ms Slice B (+100 ms offset): ABS, Airbag, SZL, CAS keepalives
   if (now - t200B >= 200) {
     t200B = now;
     if (g_state.txMode == TX_NORMAL_ALL) {
-      txModuleKeepalivesPart(1);
-      canPollRx();
+      txQueuePush(txAbsCounter);
+      txQueuePush(txAbsStatus);
+      txQueuePush(txAirbagCounter);
+      txQueuePush(txSteeringAngle);
+      txQueuePush(txCasStatus);
     }
   }
 
-  // 200 ms Part D (+135 ms staggered): Module Keepalives Part 2 (0x0C4, 0x26E)
-  if (now - t200D >= 200) {
-    t200D = now;
-    if (g_state.txMode == TX_NORMAL_ALL) {
-      txModuleKeepalivesPart(2);
-      canPollRx();
-    }
-  }
-
-  // 500 ms: Check-Control refresh / startup error suppression
+  // 500 ms: Check-Control refresh / startup error suppression (queued individually for 2.5ms pacing)
   if (now - t500 >= 500) {
     t500 = now;
     if (g_state.txMode == TX_NORMAL_ALL) {
-      txCheckControlCycle();
-      canPollRx();
+      if (g_state.ccCount > 0) txQueuePush(txCheckControlActive);
+      if (g_state.suppressWarnings && !g_ccScan.active) txQueuePush(txCheckControlSuppress);
+    }
+  }
+
+  // Paced KWP 0x30 0x22 fuel refresh (prevents 5-second KWP session drop in BOTH Studio & SimHub)
+  if (g_state.kwpFuelSync && g_state.txMode == TX_NORMAL_ALL && g_state.ignition >= IGN_ON &&
+      !g_state.fuelRawOverride && !g_kwpSweep.active && !g_dtcClear.active) {
+    uint16_t tgtPct = (g_state.fuelTargetX10 > 1000U) ? 1000U : g_state.fuelTargetX10;
+    bool due = s_forceKwpFuel ||
+               (tgtPct != s_lastFuelKwpPctX10 && (now - s_lastFuelKwpMs) >= 65UL) ||
+               ((now - s_lastFuelKwpMs) >= 1800UL);
+    if (due) {
+      static uint32_t s_lastQueueKwpMs = 0;
+      if ((now - s_lastQueueKwpMs) >= 60UL) {
+        s_lastQueueKwpMs = now;
+        txQueuePush(txKwpFuelTick);
+      }
     }
   }
 
@@ -1114,17 +1304,16 @@ void canTick() {
       }
     }
     if (g_state.txMode == TX_NORMAL_ALL) {
-      txTimeDate();
+      txQueuePush(txTimeDate);
     }
     canCheckHealth();
-    canPollRx();
   }
 
   // 2000 ms: SOS keepalive
   if (now - t2000 >= 2000) {
     t2000 = now;
     if (g_state.txMode == TX_NORMAL_ALL) {
-      txSosKeepalive();
+      txQueuePush(txSosKeepalive);
     }
   }
 
@@ -1132,12 +1321,31 @@ void canTick() {
   if (now - t5000 >= 5000) {
     t5000 = now;
     if (g_state.txMode == TX_NORMAL_ALL) {
-      txOilLevel();
+      txQueuePush(txOilLevel);
     }
+  }
+
+  // Paced dispatch: emit at most ONE CAN frame every 2.5 ms (100 kbps frame = 1.25 ms).
+  // Guarantees a free MCP2515 TX buffer on every send, zero 2.5ms timeout spin-waits, and zero RX_OVR.
+  uint32_t nowUs = micros();
+  if ((uint32_t)(nowUs - lastTxUs) >= 2500UL) {
+    CanTaskFn fn = txQueuePop();
+    if (fn != nullptr) {
+      lastTxUs = nowUs;
+      fn();
+    }
+  }
+
+  // SimHub telemetry stream failsafe: read fresh millis() after pollSerial() slices so signed delta never underflows
+  uint32_t simNow = millis();
+  if (g_state.simHubActive && (int32_t)(simNow - g_state.lastSimHubMs) >= (int32_t)SIMHUB_TIMEOUT_MS) {
+    simHubResetState();
+    Serial.println(F("[SIMHUB] Stream timeout — idle wake-only"));
   }
 
   tickDiagnostics();
   canPollRx();
+  pollSerial();
 }
 
 // ============================================================================
@@ -1146,7 +1354,7 @@ void canTick() {
 
 void canPollRx() {
   uint8_t processed = 0;
-  while (processed < 16 && CAN.checkReceive() == CAN_MSGAVAIL) {
+  while (processed < 32 && CAN.checkReceive() == CAN_MSGAVAIL) {
     processed++;
     INT32U id = 0;
     INT8U  len = 0;

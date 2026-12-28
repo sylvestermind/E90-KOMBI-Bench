@@ -158,12 +158,16 @@ def check_runtime_files() -> None:
     cfg_file = ROOT / "config" / "app_config.json"
     cal_file = ROOT / "calibration" / "calibrated_constants.json"
     html_file = ROOT / "reference_tables" / "BMW_E90_KOMBI_OpenSource_Reference.html"
+    simhub_file = ROOT / "simhub" / "E90_KOMBI_SimHub_v2.shsds"
+    bng_mod = ROOT / "simhub" / "beamng" / "simhubextras.zip"
     print(f"  Launcher EXE : {'FOUND' if LAUNCHER_EXE.exists() else 'MISSING'} ({LAUNCHER_EXE.name})")
     print(f"  Studio App   : {'FOUND' if (ROOT / 'app' / 'BMW_E90_KOMBI_Studio.exe').exists() else 'Source fallback'}")
     print(f"  Config JSON  : {'FOUND' if cfg_file.exists() else 'MISSING'}")
     print(f"  Calibration  : {'FOUND' if cal_file.exists() else 'MISSING'}")
     print(f"  OpenRef HTML : {'FOUND' if html_file.exists() else 'MISSING'}")
     print(f"  SQLite DB    : {'FOUND' if db_file.exists() else 'MISSING'}")
+    print(f"  SimHub Prof  : {'FOUND' if simhub_file.exists() else 'MISSING'}")
+    print(f"  BeamNG Mod   : {'FOUND' if bng_mod.exists() else 'MISSING'}")
 
     try:
         import serial.tools.list_ports as lp
@@ -180,6 +184,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="BMW E90 KOMBI Studio Auto-Installer")
     ap.add_argument("--check", action="store_true", help="Only verify imports, Arduino toolchain, and files (no pip install)")
     ap.add_argument("--flash", action="store_true", help="Also compile and upload Arduino firmware to detected port")
+    ap.add_argument("--simhub", action="store_true", help="Also install BeamNG universal mod, enable OutGauge UDP, and enable SimHub CustomSerial")
     ap.add_argument("--launch", action="store_true", help="Start BMW_E90_KOMBI_Launcher.exe after install")
     args = ap.parse_args()
 
@@ -193,6 +198,11 @@ def main() -> int:
 
     ok = verify_imports()
     check_arduino_toolchain(flash=args.flash)
+    if args.simhub:
+        inst_script = ROOT / "tools" / "install_simhub_beamng.py"
+        if inst_script.exists():
+            print("\n[SIMHUB/BEAMNG] Configuring BeamNG mod, UDP OutGauge, and SimHub...")
+            _run([sys.executable, str(inst_script)], check=False)
     check_runtime_files()
 
     if not ok:

@@ -29,6 +29,7 @@ from page_custom_can import PageCustomCan
 from page_gauges_date import PageGaugesDate
 from page_live_events import PageLiveEvents
 from page_notebook import PageNotebook
+from page_simhub_beamng import PageSimHubBeamNG
 from page_test_deck import PageTestDeck
 from widgets_cluster import Kombi3DHeroPanel
 
@@ -152,13 +153,14 @@ class KombiStudioWindow(QMainWindow):
         self.nav_btns: List[QPushButton] = []
         nav_items = [
             "1. Main Dashboard",
-            "2. Gauges, Date + Text",
+            "2. Gauges, Date + CC",
             "3. Check-Control Grid",
             "4. Live Events Translator",
             "5. Captured Frames + DB",
             "6. Verified Notebook",
             "7. Custom CAN / P2 / D2",
             "8. Calibration Suite",
+            "9. SimHub / BeamNG Live",
         ]
         for idx, title in enumerate(nav_items):
             b = QPushButton(title)
@@ -216,9 +218,10 @@ class KombiStudioWindow(QMainWindow):
         self.p_notebook = PageNotebook(self.worker, self.dataset)
         self.p_custom = PageCustomCan(self.worker)
         self.p_cal = PageCalibration(self.worker, self.paths, self.preview)
+        self.p_simhub = PageSimHubBeamNG(self.worker, self.preview, self.paths)
         self.p_cal._export_open_files(self.p_cal._gather_cal())
 
-        for p in (self.p_deck, self.p_gauges, self.p_cc, self.p_events, self.p_captured, self.p_notebook, self.p_custom, self.p_cal):
+        for p in (self.p_deck, self.p_gauges, self.p_cc, self.p_events, self.p_captured, self.p_notebook, self.p_custom, self.p_cal, self.p_simhub):
             self.pages.addWidget(p)
 
         self.p_deck.all_outputs_reset.connect(self._on_all_reset)
@@ -307,6 +310,7 @@ class KombiStudioWindow(QMainWindow):
         self.p_custom.reset_controls()
 
     def _reset_all_ui_to_default(self, ign_level: int = 0, send_to_hw: bool = False) -> None:
+        self.p_simhub.stop_bridge()
         self.p_deck.reset_ui_only(ign_level=ign_level)
         self.p_cc.clear_ui_only()
         self.p_gauges.reset_controls(send_to_hw=send_to_hw)
@@ -382,20 +386,15 @@ class KombiStudioWindow(QMainWindow):
 
     def closeEvent(self, event) -> None:
         try:
+            self.p_simhub.stop_bridge()
+        except Exception:
+            pass
+        try:
             self.p_gauges._sweep_timer.stop()
         except Exception:
             pass
         try:
             self.preview.gl.cleanup()
-        except Exception:
-            pass
-        try:
-            if self.worker.is_connected():
-                self.worker.send_cli("alloff")
-                self.worker.send_cli("ign 0")
-                self.worker.send_cli("txmode 1")
-                self.worker.send_cli("ign 0")
-                self.worker.send_cli("txmode 1")
         except Exception:
             pass
         self.worker.shutdown()

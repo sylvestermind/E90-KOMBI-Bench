@@ -1,0 +1,29 @@
+can_id_hex,signal_name,rx_count,first_s,last_s,sample_decoded
+FW_MSG,ArduinoMsg,1690,0.895,410.895,
+0x1B4,KOMBI_DISPLAY_SPEED_HB_ECHO,1298,26.393,411.953,SpeedEcho=0.0 mph (0 km/h) | Handbrake=OFF
+0x338,Control_display_check_control_message,370,26.627,411.48,CC=19 state=0x02
+0x4E0,KOMBI_OSEK_NM_ALIVE_0x60,214,1.327,411.531,KOMBI OSEK NM Alive node=0x06 state=0x04
+0x2CA,KOMBI_OUTSIDE_AIR_TEMP,189,0.895,411.634,OutsideTemp=+6.0 °C (raw 0x5C)
+0x328,Relativzeit_UptimeSec,177,0.895,411.446,Uptime=43132s | DaysSince2000=65535
+0x2F8,KOMBI_TIME_DATE_BROADCAST,168,1.104,411.202,KOMBI RTC=00:25:47 28.12.2026
+0x5E0,ServicesKOMBI,145,26.427,411.429,Pin16/Menu Event: b2=0x80 b3=0xFF
+0x205,Acoustic_request_Kombi,81,29.851,137.531,0xF0 (Chime OFF / Quiet)
+0x660,KWP2000_KOMBI_DIAG_RESP,71,26.348,411.712,KWP2000 Diag RX: F1 02 70 22 00 00 00 00
+0x366,Display_Kombination_external_display,56,26.404,410.467,ExtDisplayTemp=+6.0 °C | status=0x90
+0x367,Control_display_of_demand_oriented_service,49,40.301,407.653,Raw [7] 16 01 00 C0 00 70 E1
+0x336,Display_check_control_message_role,45,26.678,409.176,ActiveCC Page 0x00 -> [207]
+0x202,IHKA_KOMBI_BACKLIGHT_DIMMER,35,26.381,410.455,Backlight Echo Dimmer=126 (0x7E)
+0x35E,Onboard_computer_data_trip_data,35,26.398,410.461,Raw [8] 00 F0 29 07 00 91 E8 FF
+0x362,Data_onboard_computer_average_values,35,26.404,410.467,Raw [7] 98 60 04 98 60 04 EA
+0x2BA,Stopwatch,33,26.387,411.701,Stopwatch 00m:00s
+0x35C,Status_onboard_computer,29,26.393,410.455,Raw [4] DF F0 FF 50
+0x360,Data_onboard_computer_start_of_journey,27,26.404,410.461,Raw [7] FD FD FF FD DF FD FF
+0x364,Data_onboard_computer_arrival,27,26.415,410.472,Raw [7] 0D FD FF FD DF FD FF
+0x330,Range_Mileage_KOMBI,22,0.895,409.858,Odo=16777215 km | Range=1 km
+0x311,Refill_quantity,20,30.149,387.17,Raw [2] 00 F0
+0x2C0,KOMBI_AMBIENT_LIGHT_SENSOR,19,26.672,405.799,Ambient Photodiode b0=0x1F b1=0x81 b2=0x04
+0x394,RDA_request_data_storage,18,27.498,41.874,Raw [8] 44 00 FF FF FF FF FF FF
+0x2F7,Units_KOMBI,12,28.072,41.451,Raw [4] 02 D6 BA F9
+0x312,Service_Call_Teleservice,3,26.387,41.388,Raw [2] F8 FF
+0x02A,CAN_0x02A,1,28.631,28.631,Raw [2] 5C FF
+0x0B4,WheelTorqueDriveTrain1,1,55.79,55.79,Raw [8] 00 D0 E2 FA 40 30 FC D1

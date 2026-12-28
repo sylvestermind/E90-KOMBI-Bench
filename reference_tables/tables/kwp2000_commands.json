@@ -187,9 +187,9 @@
     "target": "0x22",
     "name": "IO_CTRL_FUEL_NEEDLE",
     "payload": "60 05 30 22 06 <HI> <LO> 00",
-    "max_raw": "1810",
+    "max_raw": "2718",
     "cli_command": "kwpsweep",
-    "notes": "Direct fuel gauge stepper sweep"
+    "notes": "Direct fuel gauge stepper sweep: 0=Bar1(0), 680=Bar2(1/4), 1359=Bar3(1/2), 2038=Bar4(3/4), 2718=Bar5(1 Full)."
   },
   {
     "id": 17,

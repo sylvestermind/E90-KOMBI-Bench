@@ -1,0 +1,147 @@
+id,ts_iso,elapsed_s,source,severity,summary,detail
+1,2026-12-28T00:25:46.763,0.902,Arduino_CAN,ERROR,CAN ERR EFLG=0x45 TEC=103 REC=0,EWARN RX_OVR
+2,2026-12-28T00:25:46.798,0.937,Arduino_CAN,WARN,CAN ERR EFLG=0x40 TEC=48 REC=0,RX_OVR
+3,2026-12-28T00:26:12.544,26.683,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 281 (0x0119) state=0x02,raw=19 01 02 F0 00 FE FE FE expected=[215]
+4,2026-12-28T00:26:18.737,32.876,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,raw=49 00 02 F0 00 FE FE FE expected=[215]
+5,2026-12-28T00:26:21.734,35.873,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 281 (0x0119) state=0x02,raw=19 01 02 F0 00 FE FE FE expected=[215]
+6,2026-12-28T00:26:27.534,41.674,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 281 (0x0119) state=0x02,raw=19 01 02 F0 00 FE FE FE expected=[215]
+7,2026-12-28T00:26:36.635,50.775,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 715 (0x02CB) state=0x02,"raw=CB 02 02 F0 00 FE FE FE expected=[215, 716]"
+8,2026-12-28T00:26:39.635,53.774,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 716 (0x02CC) state=0x02,raw=CC 02 02 F0 00 FE FE FE expected=[215]
+9,2026-12-28T00:26:45.139,59.278,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,raw=49 00 02 F0 00 FE FE FE expected=[215]
+10,2026-12-28T00:26:56.337,70.476,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,"raw=49 00 02 F0 00 FE FE FE expected=[19, 215]"
+11,2026-12-28T00:27:05.236,79.376,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,raw=49 00 02 F0 00 FE FE FE expected=[215]
+12,2026-12-28T00:27:15.439,89.579,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,raw=49 00 02 F0 00 FE FE FE expected=[215]
+13,2026-12-28T00:27:25.634,99.773,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,raw=49 00 02 F0 00 FE FE FE expected=[215]
+14,2026-12-28T00:27:35.840,109.979,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,raw=49 00 02 F0 00 FE FE FE expected=[215]
+15,2026-12-28T00:27:46.040,120.179,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,raw=49 00 02 F0 00 FE FE FE expected=[215]
+16,2026-12-28T00:27:55.039,129.179,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 73 (0x0049) state=0x02,raw=49 00 02 F0 00 FE FE FE expected=[215]
+17,2026-12-28T00:28:00.390,134.529,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 207 (0x00CF) state=0x02,raw=CF 00 02 F0 00 FE FE FE expected=[215]
+18,2026-12-28T00:28:01.342,135.481,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=37.9 vs 0x1B4=411.9),rpm=6934 ign=3
+19,2026-12-28T00:28:01.431,135.57,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=135.57s
+20,2026-12-28T00:28:03.872,138.011,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=760 ign=3
+21,2026-12-28T00:28:03.948,138.087,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=138.087s
+22,2026-12-28T00:28:04.393,138.532,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 207 (0x00CF) state=0x02,raw=CF 00 02 F0 00 FE FE FE expected=[215]
+23,2026-12-28T00:28:06.382,140.521,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=761 ign=3
+24,2026-12-28T00:28:06.449,140.589,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=140.588s
+25,2026-12-28T00:28:08.897,143.036,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=36.4 vs 0x1B4=411.9),rpm=4906 ign=3
+26,2026-12-28T00:28:08.963,143.102,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=143.102s
+27,2026-12-28T00:28:09.394,143.533,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 207 (0x00CF) state=0x22,raw=CF 00 22 F0 00 FE FE FE expected=[215]
+28,2026-12-28T00:28:11.436,145.575,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=11.8 vs 0x1B4=411.9),rpm=1875 ign=3
+29,2026-12-28T00:28:11.471,145.61,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=145.609s
+30,2026-12-28T00:28:13.942,148.081,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=21.4 vs 0x1B4=411.9),rpm=5875 ign=3
+31,2026-12-28T00:28:13.980,148.119,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=148.118s
+32,2026-12-28T00:28:14.389,148.528,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 207 (0x00CF) state=0x22,raw=CF 00 22 F0 00 FE FE FE expected=[215]
+33,2026-12-28T00:28:16.455,150.594,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=36.9 vs 0x1B4=411.9),rpm=6928 ign=3
+34,2026-12-28T00:28:16.490,150.629,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=150.629s
+35,2026-12-28T00:28:18.390,152.529,Cluster_Unsolicited_CC,WARN,Unsolicited CC-ID 207 (0x00CF) state=0x22,raw=CF 00 22 F0 00 FE FE FE expected=[215]
+36,2026-12-28T00:28:18.984,153.123,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=29.5 vs 0x1B4=411.9),rpm=3386 ign=3
+37,2026-12-28T00:28:19.018,153.157,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=153.157s
+38,2026-12-28T00:28:21.499,155.638,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=74.8 vs 0x1B4=411.9),rpm=6526 ign=3
+39,2026-12-28T00:28:24.023,158.163,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=14.3 vs 0x1B4=411.9),rpm=949 ign=3
+40,2026-12-28T00:28:26.541,160.681,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=44.6 vs 0x1B4=411.9),rpm=6510 ign=3
+41,2026-12-28T00:28:29.067,163.206,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=85.7 vs 0x1B4=411.9),rpm=6902 ign=3
+42,2026-12-28T00:28:31.592,165.731,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=19.7 vs 0x1B4=411.9),rpm=2232 ign=3
+43,2026-12-28T00:28:34.109,168.248,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=34.3 vs 0x1B4=411.9),rpm=6574 ign=3
+44,2026-12-28T00:28:36.630,170.77,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=50.6 vs 0x1B4=411.9),rpm=6623 ign=3
+45,2026-12-28T00:28:39.157,173.296,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=84.3 vs 0x1B4=411.9),rpm=6579 ign=3
+46,2026-12-28T00:28:41.657,175.797,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=112.1 vs 0x1B4=411.9),rpm=5813 ign=3
+47,2026-12-28T00:28:44.173,178.312,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=66.6 vs 0x1B4=411.9),rpm=3193 ign=3
+48,2026-12-28T00:28:46.679,180.818,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.7 vs 0x1B4=411.9),rpm=0 ign=3
+49,2026-12-28T00:28:49.182,183.321,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=3.9 vs 0x1B4=411.9),rpm=0 ign=3
+50,2026-12-28T00:28:51.711,185.85,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=42.8 vs 0x1B4=411.9),rpm=6555 ign=3
+51,2026-12-28T00:28:54.240,188.379,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=76.5 vs 0x1B4=411.9),rpm=6984 ign=3
+52,2026-12-28T00:28:56.748,190.887,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=78.3 vs 0x1B4=411.9),rpm=6688 ign=3
+53,2026-12-28T00:28:59.272,193.411,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=1.8 vs 0x1B4=411.9),rpm=3765 ign=3
+54,2026-12-28T00:29:01.779,195.918,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=31.6 vs 0x1B4=411.9),rpm=6953 ign=3
+55,2026-12-28T00:29:04.304,198.443,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=34.6 vs 0x1B4=411.9),rpm=6757 ign=3
+56,2026-12-28T00:29:06.815,200.954,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=40.9 vs 0x1B4=411.9),rpm=6657 ign=3
+57,2026-12-28T00:29:09.340,203.479,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=47.8 vs 0x1B4=411.9),rpm=6801 ign=3
+58,2026-12-28T00:29:11.859,205.999,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=34.6 vs 0x1B4=411.9),rpm=6519 ign=3
+59,2026-12-28T00:29:14.366,208.505,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=45.6 vs 0x1B4=411.9),rpm=6605 ign=3
+60,2026-12-28T00:29:16.881,211.02,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=43.2 vs 0x1B4=411.9),rpm=6967 ign=3
+61,2026-12-28T00:29:19.399,213.538,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=33.9 vs 0x1B4=411.9),rpm=6876 ign=3
+62,2026-12-28T00:29:21.904,216.044,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=28.6 vs 0x1B4=411.9),rpm=6760 ign=3
+63,2026-12-28T00:29:24.416,218.555,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=29.5 vs 0x1B4=411.9),rpm=6654 ign=3
+64,2026-12-28T00:29:27.832,221.971,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=832 ign=3
+65,2026-12-28T00:29:30.341,224.48,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=765 ign=3
+66,2026-12-28T00:29:32.851,226.991,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=753 ign=3
+67,2026-12-28T00:29:34.991,229.13,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=229.129s
+68,2026-12-28T00:29:35.362,229.501,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=758 ign=3
+69,2026-12-28T00:29:37.503,231.642,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=231.642s
+70,2026-12-28T00:29:37.865,232.004,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=21.2 vs 0x1B4=411.9),rpm=3501 ign=3
+71,2026-12-28T00:29:40.395,234.534,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=68.7 vs 0x1B4=411.9),rpm=6641 ign=3
+72,2026-12-28T00:29:42.905,237.044,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=59.6 vs 0x1B4=411.9),rpm=4130 ign=3
+73,2026-12-28T00:29:45.420,239.559,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=71.3 vs 0x1B4=411.9),rpm=4947 ign=3
+74,2026-12-28T00:29:47.944,242.083,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=100.7 vs 0x1B4=411.9),rpm=4714 ign=3
+75,2026-12-28T00:29:50.469,244.609,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=133.4 vs 0x1B4=411.9),rpm=6226 ign=3
+76,2026-12-28T00:29:52.989,247.128,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=2.0 vs 0x1B4=411.9),rpm=0 ign=3
+77,2026-12-28T00:29:55.493,249.632,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=0 ign=2
+78,2026-12-28T00:29:56.115,250.254,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=250.254s
+79,2026-12-28T00:29:57.999,252.138,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.1 vs 0x1B4=411.9),rpm=0 ign=2
+80,2026-12-28T00:29:58.641,252.78,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=252.78s
+81,2026-12-28T00:30:00.516,254.655,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.1 vs 0x1B4=411.9),rpm=0 ign=2
+82,2026-12-28T00:30:01.174,255.313,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=255.312s
+83,2026-12-28T00:30:03.017,257.156,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.1 vs 0x1B4=411.9),rpm=0 ign=2
+84,2026-12-28T00:30:04.764,258.903,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=258.903s
+85,2026-12-28T00:30:07.265,261.404,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=39.2 vs 0x1B4=411.9),rpm=6628 ign=3
+86,2026-12-28T00:30:09.783,263.922,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=47.6 vs 0x1B4=411.9),rpm=6757 ign=3
+87,2026-12-28T00:30:12.316,266.455,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=39.7 vs 0x1B4=411.9),rpm=3462 ign=3
+88,2026-12-28T00:30:14.845,268.985,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=21.9 vs 0x1B4=411.9),rpm=6928 ign=3
+89,2026-12-28T00:30:17.358,271.498,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=40.2 vs 0x1B4=411.9),rpm=6932 ign=3
+90,2026-12-28T00:30:19.889,274.029,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=74.0 vs 0x1B4=411.9),rpm=6841 ign=3
+91,2026-12-28T00:30:22.415,276.554,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=87.4 vs 0x1B4=411.9),rpm=6506 ign=3
+92,2026-12-28T00:30:24.918,279.057,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=96.7 vs 0x1B4=411.9),rpm=6980 ign=3
+93,2026-12-28T00:30:27.437,281.576,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=94.4 vs 0x1B4=411.9),rpm=6767 ign=3
+94,2026-12-28T00:30:29.942,284.081,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=96.2 vs 0x1B4=411.9),rpm=6734 ign=3
+95,2026-12-28T00:30:32.445,286.584,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=93.2 vs 0x1B4=411.9),rpm=6982 ign=3
+96,2026-12-28T00:30:34.964,289.103,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=5.2 vs 0x1B4=411.9),rpm=820 ign=3
+97,2026-12-28T00:30:37.467,291.606,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.1 vs 0x1B4=411.9),rpm=6735 ign=3
+98,2026-12-28T00:30:38.424,292.563,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=292.563s
+99,2026-12-28T00:30:40.933,295.072,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=295.072s
+100,2026-12-28T00:30:42.745,296.884,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=31.7 vs 0x1B4=411.9),rpm=6033 ign=3
+101,2026-12-28T00:30:45.275,299.414,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=24.9 vs 0x1B4=411.9),rpm=2929 ign=3
+102,2026-12-28T00:30:47.780,301.919,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=40.4 vs 0x1B4=411.9),rpm=5707 ign=3
+103,2026-12-28T00:30:50.313,304.452,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=62.2 vs 0x1B4=411.9),rpm=4664 ign=3
+104,2026-12-28T00:30:52.823,306.963,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=79.8 vs 0x1B4=411.9),rpm=6404 ign=3
+105,2026-12-28T00:30:55.325,309.464,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=102.7 vs 0x1B4=411.9),rpm=6186 ign=3
+106,2026-12-28T00:30:57.850,311.989,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=138.4 vs 0x1B4=411.9),rpm=6962 ign=3
+107,2026-12-28T00:30:58.800,312.939,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=312.939s
+108,2026-12-28T00:31:00.361,314.5,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=21.1 vs 0x1B4=411.9),rpm=759 ign=3
+109,2026-12-28T00:31:01.315,315.454,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=315.453s
+110,2026-12-28T00:31:02.885,317.024,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=7.4 vs 0x1B4=411.9),rpm=6131 ign=3
+111,2026-12-28T00:31:03.836,317.975,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=317.975s
+112,2026-12-28T00:31:07.811,321.95,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=849 ign=3
+113,2026-12-28T00:31:10.340,324.479,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=37.1 vs 0x1B4=411.9),rpm=4986 ign=3
+114,2026-12-28T00:31:12.310,326.449,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=326.449s
+115,2026-12-28T00:31:12.844,326.983,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=42.6 vs 0x1B4=411.9),rpm=4961 ign=3
+116,2026-12-28T00:31:14.827,328.966,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=328.965s
+117,2026-12-28T00:31:15.369,329.508,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=53.9 vs 0x1B4=411.9),rpm=6734 ign=3
+118,2026-12-28T00:31:17.358,331.497,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=331.497s
+119,2026-12-28T00:31:17.897,332.037,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=87.4 vs 0x1B4=411.9),rpm=3432 ign=3
+120,2026-12-28T00:31:19.864,334.004,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=334.003s
+121,2026-12-28T00:31:20.424,334.563,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=34.0 vs 0x1B4=411.9),rpm=3301 ign=3
+122,2026-12-28T00:31:22.393,336.532,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=336.532s
+123,2026-12-28T00:31:22.933,337.073,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=33.3 vs 0x1B4=411.9),rpm=6645 ign=3
+124,2026-12-28T00:31:41.226,355.365,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=355.365s
+125,2026-12-28T00:31:43.741,357.88,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=834 ign=3
+126,2026-12-28T00:31:46.268,360.407,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=761 ign=3
+127,2026-12-28T00:31:48.238,362.377,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=362.376s
+128,2026-12-28T00:31:48.797,362.936,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=759 ign=3
+129,2026-12-28T00:31:51.300,365.439,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=752 ign=3
+130,2026-12-28T00:31:53.124,367.263,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=367.263s
+131,2026-12-28T00:31:53.806,367.945,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=752 ign=3
+132,2026-12-28T00:31:55.651,369.791,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=369.79s
+133,2026-12-28T00:31:56.325,370.464,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=757 ign=3
+134,2026-12-28T00:31:58.162,372.301,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=372.301s
+135,2026-12-28T00:31:58.829,372.968,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=0.0 vs 0x1B4=411.9),rpm=761 ign=3
+136,2026-12-28T00:32:00.665,374.804,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=374.804s
+137,2026-12-28T00:32:01.344,375.483,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=40.7 vs 0x1B4=411.9),rpm=6937 ign=3
+138,2026-12-28T00:32:03.181,377.32,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=377.32s
+139,2026-12-28T00:32:03.855,377.994,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=15.5 vs 0x1B4=411.9),rpm=3223 ign=3
+140,2026-12-28T00:32:05.714,379.853,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=379.852s
+141,2026-12-28T00:32:06.358,380.497,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=54.8 vs 0x1B4=411.9),rpm=6800 ign=3
+142,2026-12-28T00:32:08.218,382.357,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=382.356s
+143,2026-12-28T00:32:08.859,382.998,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=57.9 vs 0x1B4=411.9),rpm=6626 ign=3
+144,2026-12-28T00:32:10.724,384.863,Cluster_0x1B4,WARN,No 0x1B4 cluster echo >2.5s while IGN>=2,elapsed=384.863s
+145,2026-12-28T00:32:11.371,385.51,Cluster_Speed_Lag,ERROR,Speed mismatch >22km/h for >2.5s (tx=56.8 vs 0x1B4=411.9),rpm=6676 ign=3
+146,2026-12-28T00:32:11.955,386.095,Arduino_HW,CRITICAL,Unexpected Arduino reboot mid-session,BMW E90/E91 KOMBI - Uno + KS0411 (MCP2515)

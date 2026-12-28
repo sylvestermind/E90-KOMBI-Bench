@@ -39,15 +39,15 @@ from widgets_cluster import SectionCard
 
 
 DEFAULT_CAL: Dict[str, Any] = {
-    "schema_version": 1,
+    "schema_version": 2,
     "cluster_profile": "bmw_e90_rhd_lci_sw89_45_80",
     "rpm_scale_permille": 1000,
     "speed_scale_permille": 1000,
     "speed_pulse_cal": 44,
     "mpg_scale_permille": 1000,
-    "fuel_kwp_pts": [0, 510, 1019, 1529, 2038],
-    "fuel_can_pts": [950, 1800, 2840, 4040, 5750],
-    "notes": "Calibrated BMW E90 KOMBI constants; used automatically by firmware EEPROM, Studio, and external tools.",
+    "fuel_kwp_pts": [0, 680, 1359, 2038, 2718],
+    "fuel_can_pts": [500, 2100, 3530, 5420, 9800],
+    "notes": "Calibrated BMW E90 KOMBI constants (v2: 5-bar 0/1/4/1/2/3/4/1 fuel dial + 62.5L 0x349 curve); used automatically by firmware EEPROM, Studio, and SimHub.",
 }
 
 _CAL_RE = re.compile(
@@ -72,11 +72,11 @@ class _FuelAnchorRow(QWidget):
         lbl.setStyleSheet("font-weight:700; color:#E8F0FA;")
 
         self.sl = QSlider(Qt.Horizontal)
-        self.sl.setRange(0, 2800)
+        self.sl.setRange(0, 3500)
         self.sl.setValue(kwp_val)
 
         self.kwp_spin = QSpinBox()
-        self.kwp_spin.setRange(0, 2800)
+        self.kwp_spin.setRange(0, 3500)
         self.kwp_spin.setValue(kwp_val)
         self.kwp_spin.setPrefix("KWP ")
         self.kwp_spin.setMinimumWidth(105)
@@ -193,7 +193,7 @@ class PageCalibration(QWidget):
         # 1. Fuel Gauge 5-Point Calibration
         fcard = SectionCard(
             "1. FUEL TANK LEVEL CALIBRATION (0% / 25% / 50% / 75% / 100%)",
-            "Click 'Test Needle' or drag KWP raw steps (0..2800) until physical needle hits 0, 1/4, 1/2, 3/4, 1 exactly.",
+            "Click 'Test Needle' or drag KWP raw steps (0..3500) until physical needle hits 0, 1/4, 1/2, 3/4, 1 exactly.",
         )
         marks = [(0, "0 Empty"), (25, "1/4"), (50, "1/2"), (75, "3/4"), (100, "1 Full")]
         self.fuel_rows: List[_FuelAnchorRow] = []
@@ -315,7 +315,15 @@ class PageCalibration(QWidget):
         if self.cal_file.exists():
             try:
                 loaded = json.loads(self.cal_file.read_text(encoding="utf-8"))
-                cal.update(loaded)
+                ver = int(loaded.get("schema_version", 1))
+                if ver < 2:
+                    # Migrate legacy v1 (2038/5750 3/4-scale fuel) cleanly to v2 (2718/9800 5-bar full scale)
+                    for k in ("rpm_scale_permille", "speed_scale_permille", "speed_pulse_cal", "mpg_scale_permille"):
+                        if k in loaded:
+                            cal[k] = loaded[k]
+                    cal["schema_version"] = 2
+                else:
+                    cal.update(loaded)
             except Exception:
                 pass
         return cal
@@ -333,20 +341,10 @@ class PageCalibration(QWidget):
         self.cal_file.parent.mkdir(parents=True, exist_ok=True)
         self.cal_file.write_text(json.dumps(cal, indent=2), encoding="utf-8")
 
-        self.cal_dir.mkdir(parents=True, exist_ok=True)
-        (self.cal_dir / "calibrated_constants.json").write_text(json.dumps(cal, indent=2), encoding="utf-8")
-
-        csv_p = self.cal_dir / "calibrated_constants.csv"
-        with csv_p.open("w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(["parameter", "value", "unit_or_meaning"])
-            w.writerow(["rpm_scale_permille", cal["rpm_scale_permille"], "1000 = 1.000x RPM"])
-            w.writerow(["speed_scale_permille", cal["speed_scale_permille"], "1000 = 1.000x Speed"])
-            w.writerow(["speed_pulse_cal", cal["speed_pulse_cal"], "SPEED_CALIBRATION offset in 0x1A6"])
-            w.writerow(["mpg_scale_permille", cal["mpg_scale_permille"], "1000 = 1.000x Fuel Flow"])
-            for pct, k, c in zip((0, 25, 50, 75, 100), cal["fuel_kwp_pts"], cal["fuel_can_pts"]):
-                w.writerow([f"fuel_kwp_{pct}pct", k, f"KWP 0x30 0x22 stepper steps at {pct}%"])
-                w.writerow([f"fuel_can_{pct}pct", c, f"CAN 0x349 dual-sender raw at {pct}%"])
+        targets = [self.cal_dir]
+        ws_cal = self.paths.workspace_root / "calibration"
+        if ws_cal.resolve() != self.cal_dir.resolve() and ws_cal.exists():
+            targets.append(ws_cal)
 
         fk = cal["fuel_kwp_pts"]
         fc = cal["fuel_can_pts"]
@@ -360,7 +358,22 @@ class PageCalibration(QWidget):
             f"#define CAL_FUEL_KWP_PTS         {{{fk[0]}, {fk[1]}, {fk[2]}, {fk[3]}, {fk[4]}}}\n"
             f"#define CAL_FUEL_CAN_PTS         {{{fc[0]}, {fc[1]}, {fc[2]}, {fc[3]}, {fc[4]}}}\n"
         )
-        (self.cal_dir / "calibrated_constants.h").write_text(hdr_h, encoding="utf-8")
+
+        for out_dir in targets:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "calibrated_constants.json").write_text(json.dumps(cal, indent=2), encoding="utf-8")
+            csv_p = out_dir / "calibrated_constants.csv"
+            with csv_p.open("w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["parameter", "value", "unit_or_meaning"])
+                w.writerow(["rpm_scale_permille", cal["rpm_scale_permille"], "1000 = 1.000x RPM"])
+                w.writerow(["speed_scale_permille", cal["speed_scale_permille"], "1000 = 1.000x Speed"])
+                w.writerow(["speed_pulse_cal", cal["speed_pulse_cal"], "SPEED_CALIBRATION offset in 0x1A6"])
+                w.writerow(["mpg_scale_permille", cal["mpg_scale_permille"], "1000 = 1.000x Fuel Flow"])
+                for pct, k, c in zip((0, 25, 50, 75, 100), fk, fc):
+                    w.writerow([f"fuel_kwp_{pct}pct", k, f"KWP 0x30 0x22 stepper steps at {pct}%"])
+                    w.writerow([f"fuel_can_{pct}pct", c, f"CAN 0x349 dual-sender raw at {pct}%"])
+            (out_dir / "calibrated_constants.h").write_text(hdr_h, encoding="utf-8")
 
     def apply_to_firmware(self, burn_eeprom: bool = False) -> None:
         cal = self._gather_cal()
@@ -411,8 +424,11 @@ class PageCalibration(QWidget):
         self.worker.send_cli("txmode 2")
         self.worker.send_cli("ign 3")
         fk = " ".join(str(r.kwp_spin.value()) for r in self.fuel_rows)
+        fc = " ".join(str(r.can_spin.value()) for r in self.fuel_rows)
         self.worker.send_cli(f"cal_fuel_kwp {fk}")
-        self.worker.send_cli(f"cal_step 22 {raw}")
+        self.worker.send_cli(f"cal_fuel_can {fc}")
+        self.worker.send_cli("kwpfuel 1")
+        self.worker.send_cli(f"fuel {pct}")
         self.preview.update_tx_state(ign=3, fuel=pct, banner=f"CAL FUEL {pct}% -> KWP 0x30 0x22 = {raw}")
 
     def _test_speed_mph(self, mph: int) -> None:

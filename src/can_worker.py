@@ -79,6 +79,8 @@ def decode_e90_rx_frame(can_id: int, data: List[int], can_map: Dict[int, Dict[st
         mo = (data[4] >> 4) & 0x0F
         yr = data[5] | (data[6] << 8)
         return name, f"KOMBI RTC={hh:02d}:{mm:02d}:{ss:02d} {dd:02d}.{mo:02d}.{yr}"
+    if can_id == 0x1FB and len(data) >= 2:
+        return name, f"EPS LCI Keepalive alive={data[0] & 0x0F} b0=0x{data[0]:02X} b1=0x{data[1]:02X}"
     if can_id == 0x202 and len(data) >= 1:
         return name, f"Backlight Echo Dimmer={data[0]} (0x{data[0]:02X})"
     if can_id == 0x328 and len(data) >= 4:
@@ -99,7 +101,7 @@ def decode_e90_rx_frame(can_id: int, data: List[int], can_map: Dict[int, Dict[st
     if can_id == 0x338 and len(data) >= 4:
         cc = data[0] | (data[1] << 8)
         st = data[2]
-        st_name = {0x01: "ACK", 0x04: "CHECK_VIEW", 0x08: "BLINK", 0x10: "POPUP", 0x20: "HOLD", 0x22: "BG_ACTIVE", 0x28: "BLINK2"}.get(st, f"0x{st:02X}")
+        st_name = {0x01: "ACK", 0x02: "ACTIVE_POPUP", 0x04: "CHECK_VIEW", 0x08: "BLINK", 0x10: "POPUP", 0x20: "HOLD", 0x22: "BG_ACTIVE", 0x28: "BLINK2"}.get(st, f"0x{st:02X}")
         chars = "".join(chr(b) for b in data[5:] if 32 <= b < 127)
         txt = f" text='{chars}'" if chars else ""
         return name, f"CC={cc} state={st_name}{txt}"
@@ -150,6 +152,7 @@ class CanSerialWorker(QThread):
         self._connected = False
         self._want_connected = False
         self._desired_txmode = 2
+        self._sniff_level = 2
         self._last_rx_ts = 0.0
         self._last_ping_ts = 0.0
         self._ping_miss_count = 0
@@ -201,6 +204,11 @@ class CanSerialWorker(QThread):
             self.serial_line.emit(f"[OFFLINE] Connect COM port before sending: {c}")
             return
         self._cmd_q.put(("CLI", c))
+
+    def send_simhub_frame(self, line: str) -> None:
+        """Queue latest $S;... frame; older queued frames are coalesced away automatically."""
+        if self._connected and line:
+            self._cmd_q.put(("SIMHUB", line.strip()))
 
     def send_raw_can(self, can_id: int, data: List[int], watch_diff_ms: int = 0) -> None:
         if not self._connected:
@@ -344,9 +352,10 @@ class CanSerialWorker(QThread):
                 self._live_telemetry["rx_total"] = 0
 
             # Put firmware cleanly into Serial CLI + Raw CAN Sniff (spaced to fit 64B AVR UART RX)
-            for cmd in ("mode 2", "sniff 2", f"txmode {self._desired_txmode}", "status", "err"):
+            for cmd in ("mode 2", "sniff 2", f"txmode {self._desired_txmode}", "suppress 1", "oneshot 0", "status", "err"):
                 self._write_line(cmd)
                 time.sleep(0.025)
+            self._sniff_level = 2
             self._live_telemetry["txmode"] = self._desired_txmode
             tag = "Reconnected" if is_reconnect else "Connected"
             msg = f"{tag} {port} @ {baud} (sniff=2)"
@@ -411,6 +420,11 @@ class CanSerialWorker(QThread):
                     m = int(s_cmd.split()[1])
                     self._desired_txmode = m
                     self._live_telemetry["txmode"] = m
+                except Exception:
+                    pass
+            elif s_cmd.startswith("sniff "):
+                try:
+                    self._sniff_level = int(s_cmd.split()[1])
                 except Exception:
                     pass
             return True
@@ -484,11 +498,11 @@ class CanSerialWorker(QThread):
             line = raw.decode("ascii", errors="replace").strip()
             if not line:
                 continue
-            if "[MODE] Startup" in line:
-                wmsg = "[WATCHDOG] Arduino reset detected mid-session — restoring mode=2 / sniff=2"
+            if "[MODE] Startup" in line or "MCP_CLOCK:" in line:
+                wmsg = f"[WATCHDOG] Arduino reset detected mid-session — restoring mode=2 / sniff={self._sniff_level}"
                 log.warning(wmsg)
                 self.serial_line.emit(wmsg)
-                for rcmd in ("mode 2", "sniff 2", f"txmode {self._desired_txmode}"):
+                for rcmd in ("mode 2", f"sniff {self._sniff_level}", f"txmode {self._desired_txmode}", "suppress 1", "oneshot 0"):
                     self._write_line(rcmd)
                     time.sleep(0.020)
             m = RX_LINE_RE.match(line)
@@ -710,18 +724,21 @@ class CanSerialWorker(QThread):
             try:
                 # 1. Drain queued UI actions (coalescing continuous sliders & rapid duplicate toggles)
                 pending_coalesced: Dict[str, str] = {}
+                pending_simhub: Optional[str] = None
                 other_cmds: List[Tuple[str, Any]] = []
                 coalesce_prefixes = (
                     "rpm ", "speed ", "fuel ", "temp ", "oil ", "fuelrate ", "backlight ",
                     "ign ", "ind ", "low ", "high ", "fog ", "rfog ", "bl ", "hb ",
-                    "cruise ", "suppress ", "txmode ",
+                    "cruise ", "cruisealt ", "kwpfuel ", "gearboxtx ", "suppress ", "txmode ",
                 )
                 while True:
                     try:
                         kind, arg = self._cmd_q.get_nowait()
                     except queue.Empty:
                         break
-                    if kind == "CLI":
+                    if kind == "SIMHUB":
+                        pending_simhub = arg
+                    elif kind == "CLI":
                         s_arg = arg.strip()
                         toks = s_arg.split()
                         if toks and any(s_arg.startswith(pfx) for pfx in coalesce_prefixes):
@@ -732,6 +749,8 @@ class CanSerialWorker(QThread):
                             other_cmds.append((kind, arg))
                     else:
                         other_cmds.append((kind, arg))
+                if pending_simhub is not None:
+                    other_cmds.append(("SIMHUB", pending_simhub))
                 for k_c in pending_coalesced.values():
                     other_cmds.append(("CLI", k_c))
 
@@ -745,7 +764,7 @@ class CanSerialWorker(QThread):
                     elif kind == "DISCONNECT":
                         self._want_connected = False
                         self._close_serial(graceful_zero=True)
-                    elif kind == "CLI":
+                    elif kind in ("CLI", "SIMHUB"):
                         self._write_line(arg)
                     elif kind == "RAW_CAN":
                         self._exec_raw_with_watch(arg[0], arg[1], arg[2])
@@ -817,7 +836,10 @@ class CanSerialWorker(QThread):
                     if (now - self._last_rx_ts) >= 3.5 and (now - self._last_ping_ts) >= 2.0:
                         self._last_ping_ts = now
                         self._ping_miss_count += 1
-                        self._write_line("ping" if (self._ping_miss_count % 2) else "err")
+                        if self._sniff_level == 0:
+                            self._write_line("ping")
+                        else:
+                            self._write_line("ping" if (self._ping_miss_count % 2) else "err")
                         if self._ping_miss_count >= 3:
                             wmsg = "[WATCHDOG] COM port unresponsive >7.5s — reconnecting serial..."
                             log.error(wmsg)

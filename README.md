@@ -1,128 +1,178 @@
-# BMW E90 / E91 KOMBI Bench Controller & 3D Diagnostic Studio
+# E90 KOMBI cluster with simhub support
 
-**Open-source Arduino Uno + Keyestudio KS0411 (`MCP2515`) controller, real-time 1:1 3D OpenGL simulator, K-CAN / KWP2000 reverse-engineering suite, and full multi-format protocol database for BMW E90/E91 instrument clusters (`100 kbps` K-CAN).**
+**Open-source Arduino Uno + Keyestudio KS0411 (`MCP2515`) controller, BMW E90/E91 LCI K-CAN & KWP2000 reverse-engineering suite, BeamNG.drive + SimHub live telemetry bridge, real-time 1:1 3D OpenGL simulator, and multi-format protocol database (`100 kbps` K-CAN).**
 
-[![Download Release](https://img.shields.io/badge/Release-v1.0_Launcher-1c69d4?style=for-the-badge)](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest)
+[![Download Release](https://img.shields.io/badge/Release-v2.0_SimHub_%2B_Launcher-1c69d4?style=for-the-badge)](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest)
 [![Platform](https://img.shields.io/badge/Hardware-Arduino_Uno_%2B_KS0411-ff7a00?style=for-the-badge)](#hardware--wiring)
-[![CAN Bus](https://img.shields.io/badge/K--CAN-100_kbps_Bidirectional-2ea043?style=for-the-badge)](#bidirectional-k-can--rx-decoding)
+[![BeamNG + SimHub](https://img.shields.io/badge/SimHub-BeamNG.drive_Universal-2ea043?style=for-the-badge)](#how-to-set-up--use-simhub-beamngdrive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-> **Independent Project Notice:** This is an independent, unofficial open-source bench research project and is not affiliated with, endorsed by, or associated with BMW AG. All unit-specific VINs, serial/part numbers, dealer dates, and PC paths are stripped from public files.
+> **Independent Project Notice:** This is an independent, unofficial open-source bench project and is not affiliated with, endorsed by, or associated with BMW AG. All unit-specific VINs, serial/part numbers, dealer timestamps, local usernames/paths, and PC details have been stripped from public files.
 
 ---
 
-## Real Bench Cluster Gallery
+## Live Proof — Real E90 Cluster Running BeamNG.drive & Fuel v2 Calibration
 
-Every photo below is an actual photograph of the target BMW E90/E91 LCI KOMBI running live on the Arduino Uno + KS0411 bench harness:
+All 7 photos and 6 compressed H.264 MP4 proof clips below were captured on a physical 2010 RHD BMW E90 KOMBI driven live from **BeamNG.drive** over `100 kbps` K-CAN — click **[Open Interactive Photo & Video Proof Gallery (`docs/proof_media/index.html`)](docs/proof_media/index.html)** or stream individual clips below:
 
-| Full Telltale Matrix & Red Airbag CC | Speed, Tach, Fuel, MPG & Red `PARK` Popup |
-| :---: | :---: |
-| <img src="docs/prototype_photos/cluster_full_telltales_airbag.jpg" width="420" alt="Full telltales, blinkers, gauges, and red Airbag Check-Control popup" /> | <img src="docs/prototype_photos/IMG_20261218_003740.jpg" width="320" alt="Live speedometer, tachometer, front fog indicator, and PARK ((P)) Check-Control popup" /> |
-| **Left Turn Signal & Needle Sweep** | **Right Turn Signal (`~106 mph / ~4350 RPM`)** |
-| <img src="docs/prototype_photos/IMG_20261218_003746.jpg" width="320" alt="Left turn indicator arrow illuminated with needles sweeping" /> | <img src="docs/prototype_photos/IMG_20261218_003751.jpg" width="320" alt="Right turn indicator arrow illuminated at 106 mph and 4350 RPM" /> |
-| **High Beam + Fog + Amber `SERVICE`** | **Half-Tank (`1/2`) Fuel Dial & EPS Popup** |
-| <img src="docs/prototype_photos/IMG_20261218_003757.jpg" width="320" alt="Blue high beam, green front fog light, and amber SERVICE icon" /> | <img src="docs/prototype_photos/cluster_fuel_half_calibration.jpg" width="320" alt="Close-up fuel dial calibrated at 1/2 tank with EPS warning popup" /> |
-| **Negative Temp Alert (`-15.0°C`) & `B50K` Pot** | **Initial Wake-Up (`0x130`) Baseline** |
-| <img src="docs/prototype_photos/cluster_lcd_temp_minus15c.jpg" width="320" alt="Outside temperature at -15.0 C driven by B50K potentiometer on Pins 4-5" /> | <img src="docs/prototype_photos/cluster_wakeup_initial_service.jpg" width="360" alt="Initial cluster wake-up state before keepalive suppression" /> |
-
----
-
-## Diagnostic Studio Desktop App (`BMW E90 KOMBI Studio`)
-
-Launch **`BMW_E90_KOMBI_Launcher.exe`** (from [Releases](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest)) or run `python src/launcher.py` to open the PySide6 + PyOpenGL desktop diagnostic suite:
-
-### Top Master Control Bar & 1:1 3D OpenGL Simulator
-- **Safe COM Connection & Master Bus Bar:** Auto-scans USB serial ports (`AUTO` / `115200` baud), includes `Reload DB + CSVs`, `Cluster` profile selector (`profiles/`), **`STOP ALL CAN TX` (`txmode 0`)**, **`WAKE ONLY (0x130)` (`txmode 1`)**, and normal active TX (`txmode 2`).
-- **Real-Time 1:1 3D OpenGL Virtual Cluster ([`src/kombi_3d.py`](src/kombi_3d.py)):**
-  - `2048 × 1024` dynamic texture atlas mapped onto 3D geometry (hooded binnacle shroud, satin-chrome trim rings, trip reset pin, smoked glass glaze, interactive mouse drag orbit).
-  - Exact 2010 RHD LCI dials: `0–160 mph` / `0–260 km/h` Speedometer, `0–1/2–1` Fuel sub-gauge, `0–7 (×1000)` Tachometer with redline arc, and descending `50–30–20–16 mpg` Econometer.
-  - True dead-front stealth center matrix (`13` upper telltales + `L/R` chevrons + `DTC`), full-square solid Amber/Red Check-Control icon blocks, and segmented amber odometer/clock/temperature LCD.
-  - **Dark Off Sync:** When Ignition is OFF or `txmode 0`, dial backlighting, telltales, and LCDs turn completely off and all 4 needles park at `0`.
-
-### All 8 Diagnostic Pages
-| # | Page | Implemented Features |
+### Proof Videos (H.264 Web-Ready MP4)
+| Clip | Duration & Test Shown | Video Link |
 |---|---|---|
-| **1** | **Main Dashboard** ([`page_test_deck.py`](src/page_test_deck.py)) | Ignition selector (`0=OFF`, `1=ACC`, `2=ON`, `3=RUN`), suppress startup faults, sync PC clock, Lighting & Signals (`Left Blink`, `Right Blink`, `Hazards` with 500 ms flash sync, `Low/High Beam`, `Front/Rear Fog`, `Backlight`), Safety & Braking (`Handbrake`, `ABS`, `DSC`, `DTC`, `Airbag/MRS`, `Seatbelt`, `EPS Steering`), Engine & Core (`MIL`, `Emissions`, `Low Fuel`, `Service Lift`, `Cold/Ice`), live gauge sliders, `RUN TEST EVERYTHING` automated sequence, and `ALL OFF / CLEAR`. |
-| **2** | **Gauges, Date & Cruise** ([`page_gauges_date.py`](src/page_gauges_date.py)) | Live synchronized RPM, Speed (`0–260 km/h`), Fuel (`%`), Coolant/Oil Temp, and Fuel Rate sliders; **`ANIMATE SINE SWEEP (RPM + SPEED + FUEL + MPG)`**; `Instant Fuel (KWP 0x30 0x22)` + direct `fuelraw` Left/Right sender testing; custom **`0x39E` Date & Time** (`APPLY CUSTOM DATE & TIME` + `SYNC PC CLOCK NOW`); **`0x200` Cruise Control** speed/activation; quick `0x592` CC-ID trigger. |
-| **3** | **Check-Control Grid** ([`page_check_control.py`](src/page_check_control.py)) | Searchable grid built dynamically from `database/bmw_e90_kombi.db` (`61` named CC-IDs) and `Suite 4` discoveries (`209` verified ACKs + `HIGH_INTEREST` triage), with `Direct ON`, `Direct OFF`, and `CLEAR ALL CC (alloff)`. |
-| **4** | **Live Events Translator** ([`page_live_events.py`](src/page_live_events.py)) | Streaming real-time K-CAN RX decoder (`0x1B4` speed/HB echo, `0x2CA`/`0x366` temp, `0x2F8` RTC, `0x336`/`0x338` CC text/rolls, `0x205` chimes, `0x5E0` services), `PAUSE/RESUME`, `Changes Only` filter, text search, and `Export CSV`. |
-| **5** | **Captured Frames & DB** ([`page_captured_frames.py`](src/page_captured_frames.py)) | Per-ID live RX table (count, DLC, raw hex, decoded signal), historical capture loader across `10` SQLite sessions, and standalone CSV capture browser. |
-| **6** | **Verified Notebook** ([`page_notebook.py`](src/page_notebook.py)) | Searchable offline encyclopedia covering `381` CAN IDs, `29` KWP2000 services (`0x1A` with VIN redacted, `0x21` 48 local IDs, `0x22` 20 DIDs, `0x30` IO targets), DTCs, wiring, and CLI commands — **double-click KWP/CLI rows to execute live**. |
-| **7** | **Custom CAN / P2 / D2** ([`page_custom_can.py`](src/page_custom_can.py)) | Raw CAN frame sender (`SEND ONCE & CHECK RESPONSE` with 500 ms bus diff highlight), periodic TX repeater (`REPEAT PERIODICALLY`), ISO-TP **`0x6F1 -> 0x660` / `0x7E0->0x7E8` / `0x720->0x728` P2/D2/UDS prober**, byte fuzzer (`fuzz`), and raw serial CLI terminal. |
-| **8** | **Calibration Suite** ([`page_calibration.py`](src/page_calibration.py)) | Per-gauge calibration for **Fuel Tank** (5-point `0/25/50/75/100%` KWP `0x30 0x22` + CAN `0x349` LUT with live `Test Needle`), **Tachometer** (`rpm_scale_permille`), **Speedometer** (`speed_scale_permille` + `speed_pulse_cal` + live `0x1B4` echo comparison), and **MPG Econometer**. Saves atomically to JSON, CSV, C header, and **Arduino EEPROM (`cal_save`)**. |
+| **1. Idle + Full 100% Fuel** | `1000 RPM` idle & fuel needle calibrated squarely on **Bar 5 (`1` Full)** | [`vid_01_beamng_idle_and_fuel100.mp4`](docs/proof_media/vid_01_beamng_idle_and_fuel100.mp4) (`0.9 MB`) |
+| **2. Redline 7000 RPM Sweep** | Stationary BeamNG throttle rev to `7000 RPM` redline | [`vid_02_beamng_redline_7000rpm_sweep.mp4`](docs/proof_media/vid_02_beamng_redline_7000rpm_sweep.mp4) (`3.4 MB`) |
+| **3. Signals & Steering Wheel** | Turn signals, hazard flashers & low beam while driving | [`vid_03_beamng_blinkers_lights_wheel.mp4`](docs/proof_media/vid_03_beamng_blinkers_lights_wheel.mp4) (`5.0 MB`) |
+| **4. City Driving + MPG** | Smooth speedometer, tachometer & instantaneous econometer (`mpg`) | [`vid_04_beamng_city_driving_37kmh_mpg.mp4`](docs/proof_media/vid_04_beamng_city_driving_37kmh_mpg.mp4) (`3.3 MB`) |
+| **5. High-Speed Acceleration** | Full pull to `~153 km/h` (`95 mph`) & `~6500 RPM` with `0` stutter | [`vid_05_beamng_highspeed_153kmh_pull.mp4`](docs/proof_media/vid_05_beamng_highspeed_153kmh_pull.mp4) (`4.8 MB`) |
+| **6. Crash -> Hazards + CC** | Impact triggers real hazard flashers, handbrake `(!)` & Check-Control `006` | [`vid_06_beamng_crash_hazards_cc006.mp4`](docs/proof_media/vid_06_beamng_crash_hazards_cc006.mp4) (`1.4 MB`) |
+
+### Proof Photos — BeamNG.drive Live Telemetry + Calibrated Fuel Bar 5 (`1`)
+| `1000 RPM` Idle (`1` Full Fuel) | `3000 RPM` Rev Sync | `5000 RPM` Rev Sync | `31 km/h` Driving + `mpg` |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/proof_media/photo_01_beamng_idle_1000rpm_fuel_full.jpg" width="210" alt="BeamNG idle 1000 RPM with E90 fuel dial at Bar 5 Full" /> | <img src="docs/proof_media/photo_03_beamng_rev_3000rpm_fuel_full.jpg" width="210" alt="BeamNG 3000 RPM stationary sweep" /> | <img src="docs/proof_media/photo_05_beamng_rev_5000rpm_fuel_full.jpg" width="210" alt="BeamNG 5000 RPM stationary sweep" /> | <img src="docs/proof_media/photo_07_beamng_driving_31kmh_mpg.jpg" width="210" alt="BeamNG 31 kmh driving with MPG and Fuel at Bar 5" /> |
+
+<details>
+<summary>View earlier standalone bench telltale & sensor test photos (8 shots)</summary>
+
+| Full Telltale Matrix & Red Airbag CC | Speed, Tach, Fuel, MPG & Red `PARK` | Left & Right Signals | High Beam + Fog + `SERVICE` | `-15.0°C` Pot & Fuel `1/2` |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/proof_media/photo_02_beamng_rev_2000rpm_fuel_full.jpg" width="180" /> | <img src="docs/prototype_photos/IMG_20261218_003740.jpg" width="180" /> | <img src="docs/prototype_photos/IMG_20261218_003751.jpg" width="180" /> | <img src="docs/prototype_photos/IMG_20261218_003757.jpg" width="180" /> | <img src="docs/prototype_photos/cluster_lcd_temp_minus15c.jpg" width="180" /> |
+
+</details>
+
+---
+
+## What's New & Fixed in v2.0
+
+### Major Bug Fixes
+1. **Complete 5-Bar Fuel Tank Calibration (`0`, `1/4`, `1/2`, `3/4`, `1`) Across SimHub, Studio & EEPROM:**
+   - **Root cause fixed:** Previous `KWP 0x30 0x22` max (`2038`) and `CAN 0x349` LUT (`5750`) stopped at **Bar 4 (`3/4`)** instead of **Bar 5 (`1` Full)**. Probing `KWP 0x21 0x0A` proved the cluster tracks tank liters in `1/128 L` units (`8000 = 62.50 L` full).
+   - **Exact calibrated v2 LUT (`<=0.11%` error):**
+     - `0%` (Bar 1 / `0`): `CAN 0x349 = 500` (`0.00 L`) | `KWP = 0`
+     - `25%` (Bar 2 / `1/4`): `CAN 0x349 = 2100` (`15.66 L`) | `KWP = 680`
+     - `50%` (Bar 3 / `1/2`): `CAN 0x349 = 3530` (`31.24 L`) | `KWP = 1359`
+     - `75%` (Bar 4 / `3/4`): `CAN 0x349 = 5420` (`46.95 L`) | `KWP = 2038`
+     - `100%` (Bar 5 / `1`): `CAN 0x349 = 9800` (`62.50 L`) | `KWP = 2718`
+   - Bumped firmware EEPROM to **`CAL_EEPROM_VERSION 2`** (auto-upgrades legacy v1 EEPROM on boot) and added a **1.8 s paced KWP `0x30 0x22` keepalive** in `canTick()` so the needle never drops back after KOMBI's 5 s diagnostic timeout.
+2. **Eliminated Intermittent Steering Fault (`CC-ID 73` / DTC `0xA54B`):**
+   - Added 100 ms `0x1FB` (`EPS_LCI_STEERING_KEEPALIVE`) TX for LCI EPS-equipped E90 clusters — zero unsolicited steering warnings even with `suppress 0`.
+3. **Eliminated Mid-Drive CAN Freezes, Speedo Spikes & `RX_OVR` Buffer Stalls:**
+   - Replaced bursty multi-frame slices with a **2.5 ms paced single-frame TX ring queue** (`TX_QUEUE_CAP=32`), interrupt-lockout guard (`SREG_I`) in `loop()`, `ensureCalSane()` bounds check, wheel-pulse spike clamp (`inc <= 450`), fixed `0x1A0` checksum/alive counter, and `$` line re-sync in `pollSerial()`.
+   - Documented `mcp_can.cpp` 4 MHz SPI + `m_nDlc <= 8` hardening for noisy shields (`docs/KS0411_Shield_Notes.txt`).
+4. **Universal BeamNG Vehicle Support & Silent `ESC Off` vs Active `DSC`:**
+   - Separated static `ESC Off` mode (`CC-ID 673`, zero chimes) from active traction intervention (`CC-ID 215`).
+   - Clamped negative stall/reverse OutGauge RPM (`>= 0`), prevented `$S;` + `$T;` back-to-back >64 B FIFO overflows, and auto-scaled high-RPM engines (`>7400 RPM`, F1/Supercars/EVs) onto the `0–7000 RPM` dial.
+5. **KOMBI Studio & 3D Cluster Fixes:**
+   - Fixed Cruise Control (`cc_id == 200`) km/h -> mph conversion in Page 9 & 3D renderer, added crisp 3D Check-Control icons (Cruise `200`, Overheat `39/257`, DSC OFF `673`, Doors/Hood/Boot `715/716/282/19`), raised Page 8 KWP fuel range (`0..3500`) with v1->v2 auto-migration, and rebuilt both **freshly compiled Windows executables**.
+
+---
+
+## How to Set Up & Use SimHub (BeamNG.drive — Step by Step)
+
+Right now telemetry is built and verified specifically for **BeamNG.drive** across every vehicle type (petrol, diesel, hybrid, **EV battery SOC**, trucks, and mods).
+
+> **Important Port Rule:** **Arduino COM port can only be owned by ONE program at a time.** Close **SimHub** before connecting inside `BMW E90 KOMBI Studio`, or disconnect inside `BMW E90 KOMBI Studio` before using **SimHub**.
+
+### Step 1 — Wire & Flash Your Arduino Uno + KS0411
+1. Wire the bench harness per the [Hardware & Wiring](#hardware--wiring) table (`+12 V` to Pin 9, `GND` to Pin 18, `CAN-H` to Pin 6, `CAN-L` to Pin 7).
+2. Download the latest release or clone this repository, then run:
+   ```powershell
+   python install.py --flash
+   ```
+   *(This installs all Python libraries, `arduino:avr`, `mcp_can`, and flashes the idle-safe v2 firmware to your Arduino Uno.)*
+
+### Step 2 — Install the Universal BeamNG Telemetry Mod & Enable UDP Ports
+You can do this automatically in **one click**:
+- **Via CLI:**
+  ```powershell
+  python tools/install_simhub_beamng.py
+  ```
+- **Or via Studio GUI:** Open `BMW_E90_KOMBI_Launcher.exe` -> go to **`9. SimHub / BeamNG Live`** -> click **`Install Universal BeamNG Mod (simhubextras.zip)`** and **`Enable BeamNG OutGauge UDP (:4444 + :9999)`**.
+- *(Manual alternative)*: Copy [`simhub/beamng/simhubextras.zip`](simhub/beamng/simhubextras.zip) into `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\` and enable **OutGauge (`127.0.0.1:4444`, 60 Hz)** + **Custom Protocols (`127.0.0.1:9999`, 60 Hz)** under BeamNG **Options -> Other -> Protocols**.
+
+### Step 3 — Choose How You Want to Run BeamNG -> E90 Cluster
+
+#### Option A — Using Official SimHub App (`SimHubWPF.exe`)
+1. **Make sure `BMW_E90_KOMBI_Studio` is closed** (so your Arduino COM port is free).
+2. Open **SimHub** -> go to **Settings -> Plugins** and ensure **Custom serial devices** is enabled *(enabled automatically if you ran `install_simhub_beamng.py` while SimHub was closed)*.
+3. Open **Custom serial devices** on the left sidebar -> click **Import device** (or **Add new device -> Import**) and pick:
+   - [`simhub/E90_KOMBI_SimHub_v2.shsds`](simhub/E90_KOMBI_SimHub_v2.shsds)
+4. Select your Arduino Uno's **Serial Port** (verify `Baud rate = 115200`, `DTR = Off`, `RTS = Off`), toggle the device **ON / Enabled**, launch **BeamNG.drive**, and spawn any car!
+
+#### Option B — Using `BMW_E90_KOMBI_Launcher.exe` (Real Cluster + Live 3D Simulator Together)
+1. **Close SimHub** completely (check system tray too).
+2. Launch **`BMW_E90_KOMBI_Launcher.exe`** (from [Releases](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest) or `python src/launcher.py`).
+3. Pick your Arduino COM port at the top and click **CONNECT**.
+4. Switch to **`9. SimHub / BeamNG Live`**, select **`BeamNG Direct (SimHubExtras :9999 + OutGauge :4444)`**, and click **`START LIVE BRIDGE`**.
+5. Drive in **BeamNG.drive** — both your real E90 KOMBI and the 1:1 3D OpenGL simulator move together at zero lag!
+
+#### Option C — Headless Python Bridge (No GUI)
+```powershell
+python tools/beamng_simhub_bridge.py --auto
+```
+
+---
+
+## Diagnostic Studio Features (All 9 Pages)
+
+| # | Page | Key Capabilities |
+|---|---|---|
+| **1** | **Main Dashboard** ([`page_test_deck.py`](src/page_test_deck.py)) | `IGN 0/1/2/3`, Startup Warning Suppressor, Sync PC Clock, Left/Right/Hazard blinkers (`500 ms` click), Low/High/Fog/Backlight, Handbrake, ABS/DSC/DTC/Airbag/Seatbelt/EPS, MIL/Emissions/Low Fuel/Service/Ice, live sliders, `RUN TEST EVERYTHING`, `ALL OFF / CLEAR`. |
+| **2** | **Gauges, Date + CC** ([`page_gauges_date.py`](src/page_gauges_date.py)) | RPM (`0–8000`), Speed (`0–280 km/h`), Calibrated Fuel (`0–100%` w/ `KWP 0x30 0x22` toggle + `fuelraw`), MPG Econometer, `ANIMATE SINE SWEEP`, custom `0x39E` Date/Time, `0x200` Cruise Control, Quick `0x592` CC trigger. |
+| **3** | **Check-Control Grid** ([`page_check_control.py`](src/page_check_control.py)) | Dynamic buttons for all `61` named CC-IDs + `209` Suite 4 discoveries with `Direct ON/OFF` & `alloff`. |
+| **4** | **Live Events Translator** ([`page_live_events.py`](src/page_live_events.py)) | Real-time decoded RX feed (`0x1B4`, `0x1FB`, `0x2CA`, `0x2F8`, `0x336`, `0x338`, `0x205`, `0x5E0`), Pause/Resume, Changes Only filter, CSV export. |
+| **5** | **Captured Frames + DB** ([`page_captured_frames.py`](src/page_captured_frames.py)) | Per-ID live bus monitor, SQLite session viewer (`10` sessions, `13,772` raw frames), CSV log browser. |
+| **6** | **Verified Notebook** ([`page_notebook.py`](src/page_notebook.py)) | Offline searchable encyclopedia (`381` CAN IDs, `29` KWP services, `48` LIDs, `20` DIDs, `10` DTCs, wiring, CLI ref — double-click to execute live). |
+| **7** | **Custom CAN / P2 / D2** ([`page_custom_can.py`](src/page_custom_can.py)) | Raw frame TX with 500 ms RX diff watch, periodic repeaters, ISO-TP KWP2000/UDS prober, byte fuzzer, raw serial CLI. |
+| **8** | **Calibration Suite** ([`page_calibration.py`](src/page_calibration.py)) | Interactive 5-point Fuel LUT (`0..3500` KWP + `0x349`), Speedo, Tach & MPG scalers — auto-saves to JSON, CSV, C++ header & **ATmega328P EEPROM (`cal_save`)**. |
+| **9** | **SimHub / BeamNG Live** ([`page_simhub_beamng.py`](src/page_simhub_beamng.py)) | BeamNG `:9999`+`:4444` & SimHub `:8888` bridge + built-in demo sweep + 1-click BeamNG/SimHub setup. |
 
 ---
 
 ## Hardware & Wiring
 
-- **Target Cluster:** BMW E90/E91 KOMBI (`HW 25`, `SW 89.45.80`, `2010 RHD Manual Petrol`), 18-pin rear connector **`X11175`**.
-- **Controller:** Arduino Uno R3 (`ATmega328P`, `115200` baud) + Keyestudio **KS0411** (`MCP2515` @ **`MCP_16MHZ`**, `CS=D10`, **`SD_CS=D9` driven `OUTPUT HIGH`**, polled `INT=D8`, `100 kbps` K-CAN).
+- **Cluster:** BMW E90/E91 LCI (`HW 25`, `SW 89.45.80`, RHD Manual Petrol), 18-pin rear connector `X11175`.
+- **Controller:** Arduino Uno R3 (`115200` baud) + Keyestudio **KS0411** (`MCP2515 @ MCP_16MHZ`, `CS=D10`, `SD_CS=D9 HIGH`, polled `INT=D8`, `100 kbps` K-CAN).
 
 | From | Pin | To | Pin | Notes |
 |---|---|---|---|---|
-| 12 V Regulated PSU (2–3 A fused) | `+12 V` | KOMBI `X11175` | `Pin 9` | Terminal 30 constant `+12 V` *(strictly isolated from Arduino pins)* |
-| 12 V PSU | `GND (-)` | KOMBI `X11175` | `Pin 18` | Star ground |
-| PSU / Pin 18 | `GND` | KS0411 4-pin | `GND` | Mandatory common CAN ground |
-| KS0411 4-pin | `CAN-H` | KOMBI `X11175` | `Pin 6` | K-CAN High |
-| KS0411 4-pin | `CAN-L` | KOMBI `X11175` | `Pin 7` | K-CAN Low |
-| KOMBI `X11175` | `Pin 4` | KOMBI `X11175` | `Pin 5` | Outside Temp NTC / `B50K` pot (`-20..+50 °C`; `10 kΩ = +10 °C`; `≤ +3 °C` triggers `CC 79` + chime) |
-| KOMBI `X11175` | `Pin 16` | KOMBI `X11175` | `Pin 18 (GND)` | Stalk button ladder: **`1 kΩ`** = BC/Enter (`0x21 07=0x80`), **`2 kΩ`** = Up (`0x10`), **`3 kΩ`** = Down (`0x20`) |
-
----
-
-## Communication Architecture & Bidirectional K-CAN
-
-1. **Bidirectional `100 kbps` RX (`TEC=0, REC=0`):** The E90 KOMBI uses a fault-tolerant K-CAN transceiver (`ISO 11898-3`, `~300 kΩ` internal, no `120 Ω` termination). Removing the KS0411 `121` (`120 Ω`) SMD resistor allows clean bidirectional ACK/RX of live frames (`0x1B4` displayed speed echo, `0x2CA`/`0x366` ambient temp, `0x336`/`0x338` Check-Control text, `0x205` chimes, `0x2F8` RTC, `0x330` range, `0x5E0` services, and `0x660` KWP2000 responses).
-2. **Staggered Non-Burst TX Scheduler ([`bmw_e90_can.cpp`](firmware/E90_Cluster_KS0411_MCP2515/bmw_e90_can.cpp)):** Splits `50 ms`, `100 ms`, `200 ms`, `500 ms`, `1000 ms`, `2000 ms`, and `5000 ms` frames across staggered offsets with `canPollRx()` between slices so <=3 frames ever enter `MCP2515` TX buffers at once—preventing `CAN_SENDMSGTIMEOUT` and `RX_OVR`. `AUTO_ONESHOT_ON_NO_ACK` activates only when `CAN.errorCountTX() >= 96`, and all RX buffers guard `DLC <= 8`.
-3. **Newline-Buffered Serial Protocol ([`can_worker.py`](src/can_worker.py)):** Accumulates complete `\n`-terminated frames before parsing and verifies hardware handshake (`PONG` / `[MODE]`) before reporting connection state.
-4. **Idle Boot Default:** On power-up without the desktop app, Arduino boots into `MODE_SERIAL_CLI` (`txmode 1`, `ign 0`) sending only the `0x130` keepalive with all needles at `0` and all lamps off.
+| 12 V PSU (2–3 A fused) | `+12 V` | `X11175` | `Pin 9` | Constant `+12 V` *(isolated from Arduino pins)* |
+| 12 V PSU | `GND (-)` | `X11175` | `Pin 18` | Common star ground with Arduino & KS0411 |
+| KS0411 | `CAN-H / CAN-L` | `X11175` | `Pin 6 / Pin 7` | Remove KS0411 `121` (`120 Ω`) SMD resistor for clean bidirectional RX (`TEC=0, REC=0`) |
+| `X11175` | `Pin 4` | `X11175` | `Pin 5` | Outside Temp `B50K` pot (`10 kΩ ≈ +10 °C`; `<= +3 °C` triggers snowflake + chime) |
+| `X11175` | `Pin 16` | `X11175` | `Pin 18 (GND)` | BC Stalk ladder: `1 kΩ` = Enter, `2 kΩ` = Up, `3 kΩ` = Down |
 
 ---
 
 > [!WARNING]
-> **IMPORTANT DISCLAIMER & KNOWN ISSUES (READ BEFORE STARTING)**
-> - **Early Development:** This version is still in active development; bugs, errors, or crashes may occur.
-> - **Biggest Known Issue (Fuel Gauge):** KWP/CAN fuel control works cleanly with calibrated LUTs, but mismatched/uncalibrated senders can hang the cluster or CAN communication—reset by unplugging Arduino USB and disconnecting `+12 V` cluster power.
-> - **Double-Click Controls:** Double-click function buttons when testing toggles on Page 1 to ensure state activation on the cluster.
-> - **Roadmap:** SimHub integration is intentionally omitted in `v1.0` and planned for a future update.
+> **DISCLAIMER & RESET RECOVERY**
+> - Independent open-source project in active development; use a fused regulated `12 V` bench PSU (`2–3 A`).
+> - If the cluster ever stops responding after custom CAN fuzzing or uncalibrated raw writes, unplug Arduino USB and cycle `12 V` cluster power.
+> - Close **SimHub** when using `BMW_E90_KOMBI_Launcher.exe` on the same COM port.
 
 ---
 
-## Quick Start & Auto-Installer
+## Downloads & Repository Structure (100% Open Source)
 
-### Option 1 — Download Pre-Built Launcher (`v1.0`)
-1. Download **`BMW_E90_KOMBI_Launcher.exe`** from the **[v1.0 Release](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest)** and place it in your cloned repo root.
-2. Run **`python install.py`** (verifies dependencies and Arduino toolchain) and double-click `BMW_E90_KOMBI_Launcher.exe`.
+Grab the freshly compiled **[v2.0 Portable Windows Bundle + `BMW_E90_KOMBI_Launcher.exe`](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest)** or build/run from source:
 
-### Option 2 — Install From Source
 ```powershell
 git clone https://github.com/sylvestermind/E90-KOMBI-Bench.git
 cd E90-KOMBI-Bench
-python install.py
-# Or compile, flash Arduino Uno on your detected COM port, and launch Studio:
-python install.py --flash --launch
+python install.py --flash --simhub --launch
 ```
 
-### Manual Firmware Upload & CLI
-- Requires Arduino library **`mcp_can`** by Cory J. Fowler (`v1.5.1`).
-```powershell
-arduino-cli compile -b arduino:avr:uno firmware/E90_Cluster_KS0411_MCP2515
-arduino-cli upload -p <YOUR_COM_PORT> -b arduino:avr:uno firmware/E90_Cluster_KS0411_MCP2515
-```
-- Standalone raw & decoded CAN logger:
-```powershell
-python tools/e90_can_logger.py --live --port <YOUR_COM_PORT> --duration 10 --name bench_run
-```
-
----
-
-## Exposed Open-Source Reference Data & Repository Map
-
-All reverse-engineered protocol tables, captured frames, DTCs, Check-Control IDs, and calibration constants are exported in human- and tool-readable open formats under [`reference_tables/`](reference_tables/):
-
-- **Interactive HTML Explorer:** [`reference_tables/BMW_E90_KOMBI_OpenSource_Reference.html`](reference_tables/BMW_E90_KOMBI_OpenSource_Reference.html)
-- **Per-Table CSVs & JSONs:** [`reference_tables/tables/`](reference_tables/tables/) — **18** tables covering `13,772` captured frames (`can_frames_raw.csv`), `381` CAN IDs (`can_ids.csv`), `61` Check-Control definitions, `209` Suite 4 CC-ID discoveries, `29` KWP2000 services, `48` local IDs, `20` DIDs, `14` ECU ident specs, `10` DTCs, `22` bench verification milestones, `10` sessions, `11` pinouts, and `14` calibration constants.
-- **Bundles & Dumps:** `reference_tables/E90_KOMBI_Full_OpenSource_Bundle.json`, `.md`, `.txt`, and `E90_KOMBI_CAN_Master_Reference.*`.
-- **SQLite Database:** [`database/bmw_e90_kombi.db`](database/bmw_e90_kombi.db)
-- **Calibration Constants:** [`calibration/`](calibration/) (`calibrated_constants.json`, `.csv`, `.h`) and [`config/gauge_calibration.json`](config/gauge_calibration.json)
-- **Firmware & Tools:** [`firmware/E90_Cluster_KS0411_MCP2515/`](firmware/E90_Cluster_KS0411_MCP2515/), [`tools/`](tools/) (`discovery_suite/` Suites 1–5, `e90_can_logger.py`, `e90_kwp2000_scanner.py`, `export_open_reference.py`), and [`docs/`](docs/) (`WIRING_AND_TEST_GUIDE.md`, `RESEARCH_SUMMARY.md`, `dbc_sources/`, `prototype_photos/`).
+- **Databases & Multi-Format Exports:**
+  - [`database/bmw_e90_kombi.db`](database/bmw_e90_kombi.db) — Full privacy-scrubbed SQLite database (`381` CAN IDs, `13,772` captured frames, `61` + `209` Check-Control IDs, `29` KWP2000 commands, `48` LIDs, `20` DIDs, `10` DTCs)
+  - [`reference_tables/BMW_E90_KOMBI_OpenSource_Reference.html`](reference_tables/BMW_E90_KOMBI_OpenSource_Reference.html) — Standalone interactive HTML reference explorer
+  - [`reference_tables/tables/`](reference_tables/tables/) — All 18 tables as `.csv` and `.json`
+- **Sanitized Logs & Forensic Reports (`docs/logs/`):**
+  - [`docs/logs/fuel_v2_calibration_verify.log`](docs/logs/fuel_v2_calibration_verify.log) — Verified 5-point Fuel v2 LUT + `6.2 s` KWP keepalive hardware log
+  - [`docs/logs/big_live_drive_audit_report.md`](docs/logs/big_live_drive_audit_report.md) & [`docs/logs/beamng_e90_full_verify.log`](docs/logs/beamng_e90_full_verify.log) — `6m51s` multi-stream BeamNG drive forensic audit & 40 Hz stress log
+  - [`docs/logs/suite1_kwp_2b_telltales.csv`](docs/logs/suite1_kwp_2b_telltales.csv) .. [`docs/logs/suite5_bus_chime.csv`](docs/logs/suite5_bus_chime.csv) — Suites 1–5 discovery sweeps & anomaly/ID summaries
+- **Proof Media & Gallery (`docs/proof_media/`):**
+  - [`docs/proof_media/index.html`](docs/proof_media/index.html) — Interactive photo & video proof viewer
+- **Calibration, Firmware, SimHub & Source:**
+  - [`calibration/`](calibration/) (`calibrated_constants.json`, `.csv`, `.h`), [`config/gauge_calibration.json`](config/gauge_calibration.json)
+  - [`firmware/E90_Cluster_KS0411_MCP2515/`](firmware/E90_Cluster_KS0411_MCP2515/)
+  - [`simhub/E90_KOMBI_SimHub_v2.shsds`](simhub/E90_KOMBI_SimHub_v2.shsds) & [`simhub/beamng/simhubextras.zip`](simhub/beamng/simhubextras.zip)
+  - [`src/`](src/) & [`tools/`](tools/)

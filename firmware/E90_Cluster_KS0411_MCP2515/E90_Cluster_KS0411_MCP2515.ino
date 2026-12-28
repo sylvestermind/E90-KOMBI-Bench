@@ -27,9 +27,10 @@
 #include "config.h"
 #include "bmw_e90_can.h"
 
-// Fixed-size serial line buffer (no String heap fragmentation on 2 KB SRAM)
-#define RX_BUF_LEN 120
+// Fixed-size serial line buffers (static, zero stack/heap fragmentation on 2 KB SRAM)
+#define RX_BUF_LEN 96
 static char    rxBuf[RX_BUF_LEN];
+static char    cliLine[RX_BUF_LEN];
 static uint8_t rxPos = 0;
 
 // ============================================================================
@@ -38,17 +39,140 @@ static uint8_t rxPos = 0;
 
 static void applyGearStr(const char* g) {
   if (!g || !g[0]) return;
+  char gbuf[4] = {0};
   if (g[0] == 'P' || g[0] == 'p') { g_state.gear = 'P'; g_state.gearNum = 0; }
   else if (g[0] == 'R' || g[0] == 'r') { g_state.gear = 'R'; g_state.gearNum = 0; }
   else if (g[0] == 'N' || g[0] == 'n' || g[0] == '0') { g_state.gear = 'N'; g_state.gearNum = 0; }
-  else if (g[0] == 'D' || g[0] == 'd') { g_state.gear = 'D'; g_state.gearNum = 0; }
-  else {
-    int n = atoi(g);
+  else if (g[0] == 'D' || g[0] == 'd') {
+    g_state.gear = 'D';
+    g_state.gearNum = (g[1] >= '1' && g[1] <= '8') ? (uint8_t)(g[1] - '0') : 0;
+  } else if ((g[0] == 'M' || g[0] == 'm' || g[0] == 'S' || g[0] == 's') && g[1] >= '1' && g[1] <= '8') {
+    g_state.gear = 'D';
+    g_state.gearNum = (uint8_t)(g[1] - '0');
+  } else {
+    gbuf[0] = g[0]; gbuf[1] = g[1];
+    int n = atoi(gbuf);
     if (n >= 1 && n <= 8) {
       g_state.gear = 'D';
       g_state.gearNum = (uint8_t)n;
+    } else if (n < 0) {
+      g_state.gear = 'R';
+      g_state.gearNum = 0;
     }
   }
+}
+
+// Parse compact SimHub / Game Telemetry frames in static buffer (zero heap allocation):
+//   $S;spdX10;rpm;fuelX10;waterC;oilC;rateUl;ign;ind;lightsMask;gear;ccOn;ccKmh;warn16;tpms4;door6;HH;MM;SS;DD;MO;YYYY;kwpFuel
+//   or legacy 19-field: $spd;rpm;oil;fuelX10;gear;water;ign;engRun;ind;hb;abs;tc;consLph;YYYY;MO;DD;HH;MM;SS
+static void handleSimHubPacket(char* payload) {
+  char* f[24];
+  uint8_t n = 0;
+  char* p = payload;
+  while (n < 24 && p != nullptr) {
+    f[n++] = p;
+    char* sep = strchr(p, ';');
+    if (sep) {
+      *sep = '\0';
+      p = sep + 1;
+    } else {
+      break;
+    }
+  }
+  if (n == 0) return;
+
+  // Separate compact RTC time/date frame: $T;HH;MM;SS;DD;MO;YYYY
+  if (strcmp(f[0], "T") == 0 && n >= 7) {
+    g_state.hour   = (uint8_t)constrain(atoi(f[1]), 0, 23);
+    g_state.minute = (uint8_t)constrain(atoi(f[2]), 0, 59);
+    g_state.second = (uint8_t)constrain(atoi(f[3]), 0, 59);
+    g_state.day    = (uint8_t)constrain(atoi(f[4]), 1, 31);
+    g_state.month  = (uint8_t)constrain(atoi(f[5]), 1, 12);
+    g_state.year   = (uint16_t)constrain(atoi(f[6]), 2000, 2099);
+    return;
+  }
+
+  // Extended v2/v2.1 format starts with "S":
+  //   v2.1 compact (<55 B, fits AVR 64 B RX FIFO): $S;spdX10;rpm;fuelX10;wt;ot;rate;ign;ind;lHex;gear;ccOn;ccSpd;wHex;tHex;dHex;kwp;hb
+  //   v2 full (23 fields):                         $S;...;lDec;gear;ccOn;ccSpd;w;tpms;door;HH;MM;SS;DD;MO;YYYY;kwp
+  if (strcmp(f[0], "S") == 0) {
+    if (n < 12) return;
+    int maskBase = (n >= 22) ? 10 : 16;
+    g_state.fuelRawOverride = false;
+    g_state.speedKmhX10 = (uint16_t)constrain(atoi(f[1]), 0, 3200);
+    g_state.rpm         = (uint16_t)constrain(atoi(f[2]), 0, 8000);
+    g_state.fuelTargetX10 = (uint16_t)constrain(atoi(f[3]), 0, 1000);
+    g_state.waterTempC  = (int16_t)constrain(atoi(f[4]), -40, 150);
+    g_state.oilTempC    = (int16_t)constrain(atoi(f[5]), -40, 160);
+    g_state.fuelRateUlSec = (uint16_t)constrain(atol(f[6]), 0L, 30000L);
+    g_state.ignition    = (IgnitionMode)constrain(atoi(f[7]), 0, 3);
+    g_state.indicators  = (IndicatorState)constrain(atoi(f[8]), 0, 3);
+
+    uint8_t lm = (uint8_t)strtoul(f[9], nullptr, maskBase);
+    g_state.lowBeam     = (lm & 0x01) != 0;
+    g_state.highBeam    = (lm & 0x02) != 0;
+    g_state.frontFog    = (lm & 0x04) != 0;
+    g_state.rearFog     = (lm & 0x08) != 0;
+    g_state.backlightOn = (lm & 0x10) != 0;
+    g_state.brakeLight  = (lm & 0x20) != 0;
+    g_state.handbrake   = (lm & 0x40) != 0;
+    g_state.shiftArrow  = (lm & 0x80) != 0;
+
+    applyGearStr(f[10]);
+    g_state.cruiseActive = (atoi(f[11]) != 0);
+    if (n > 12) g_state.cruiseSpeed = (uint8_t)constrain(atoi(f[12]), 0, 250);
+
+    uint16_t wMask = (n > 13) ? (uint16_t)strtoul(f[13], nullptr, maskBase) : 0;
+    uint8_t  tMask = (n > 14) ? (uint8_t)strtoul(f[14], nullptr, maskBase) : 0;
+    uint8_t  dMask = (n > 15) ? (uint8_t)strtoul(f[15], nullptr, maskBase) : 0;
+
+    bool kwpFuel = true;
+    if (n >= 22) {
+      g_state.hour   = (uint8_t)constrain(atoi(f[16]), 0, 23);
+      g_state.minute = (uint8_t)constrain(atoi(f[17]), 0, 59);
+      g_state.second = (uint8_t)constrain(atoi(f[18]), 0, 59);
+      g_state.day    = (uint8_t)constrain(atoi(f[19]), 1, 31);
+      g_state.month  = (uint8_t)constrain(atoi(f[20]), 1, 12);
+      g_state.year   = (uint16_t)constrain(atoi(f[21]), 2000, 2099);
+      kwpFuel = (n > 22) ? (atoi(f[22]) != 0) : true;
+    } else if (n > 16) {
+      kwpFuel = (atoi(f[16]) != 0);
+    }
+    simHubTouch(kwpFuel);
+    simHubApplyWarnings(wMask, tMask, dMask);
+    return;
+  }
+
+  // Legacy 19-field fallback: $spd;rpm;oil;fuelX10;gear;water;ign;engRun;ind;hb;abs;tc;consLph;YYYY;MO;DD;HH;MM;SS
+  g_state.fuelRawOverride = false;
+  if (n > 0) g_state.speedKmhX10 = (uint16_t)constrain(atoi(f[0]), 0, 300) * 10U;
+  if (n > 1) g_state.rpm          = (uint16_t)constrain(atoi(f[1]), 0, 8000);
+  if (n > 2) g_state.oilTempC     = (int16_t)constrain(atoi(f[2]), -40, 160);
+  if (n > 3) g_state.fuelTargetX10 = (uint16_t)constrain(atoi(f[3]), 0, 1000);
+  if (n > 4) applyGearStr(f[4]);
+  if (n > 5) g_state.waterTempC   = (int16_t)constrain(atoi(f[5]), -40, 150);
+  if (n > 6) {
+    uint8_t ig = (uint8_t)constrain(atoi(f[6]), 0, 3);
+    g_state.ignition    = (IgnitionMode)ig;
+    g_state.lowBeam     = (ig >= 2);
+    g_state.backlightOn = (ig >= 2);
+  }
+  if (n > 8)  g_state.indicators   = (IndicatorState)constrain(atoi(f[8]), 0, 3);
+  if (n > 9)  g_state.handbrake    = (atoi(f[9]) != 0);
+  uint16_t wMask = 0;
+  if (n > 10 && atoi(f[10]) != 0) wMask |= (1U << 0); // ABS
+  if (n > 11 && atoi(f[11]) != 0) wMask |= (1U << 1); // DSC/TC
+  if (n > 12) g_state.fuelRateUlSec = (uint16_t)constrain(atol(f[12]) * 28L, 0L, 30000L);
+  if (n > 18) {
+    g_state.year   = (uint16_t)constrain(atoi(f[13]), 2000, 2099);
+    g_state.month  = (uint8_t)constrain(atoi(f[14]), 1, 12);
+    g_state.day    = (uint8_t)constrain(atoi(f[15]), 1, 31);
+    g_state.hour   = (uint8_t)constrain(atoi(f[16]), 0, 23);
+    g_state.minute = (uint8_t)constrain(atoi(f[17]), 0, 59);
+    g_state.second = (uint8_t)constrain(atoi(f[18]), 0, 59);
+  }
+  simHubTouch(true);
+  simHubApplyWarnings(wMask, 0, 0);
 }
 
 // ============================================================================
@@ -98,6 +222,15 @@ static void handleCliLine(char* line) {
   }
   if (len == 0) return;
 
+  // Fast-path high-rate SimHub / game bridge streaming frames ($S;... or $legacy...)
+  // If a dropped newline on USB-CDC merged two $S; frames, jump to the freshest '$'
+  if (line[0] == '$') {
+    char* lastDollar = strrchr(line, '$');
+    if (lastDollar && lastDollar[1] != '\0') line = lastDollar;
+    handleSimHubPacket(line + 1);
+    return;
+  }
+
   char* cmd = strtok(line, " ");
   if (!cmd) return;
   char* a1 = strtok(nullptr, " ");
@@ -111,6 +244,8 @@ static void handleCliLine(char* line) {
   if (strcmp(cmd, "loopback") == 0) { canRunLoopbackTest(); return; }
   if (strcmp(cmd, "warns") == 0)    { printWarnNames(); return; }
   if (strcmp(cmd, "alloff") == 0)   { clearAllCheckControl(); Serial.println(F("OK")); return; }
+  if (strcmp(cmd, "simstop") == 0)  { simHubResetState(); Serial.println(F("OK")); return; }
+  if (strcmp(cmd, "gearboxtx") == 0 && a1) { g_state.gearboxTx = (atoi(a1) != 0); Serial.println(F("OK")); return; }
   if (strcmp(cmd, "kwpsweep") == 0) { startKwpSweep(); return; }
   if (strcmp(cmd, "dtcclear") == 0) { startDtcClear(); return; }
   if (strcmp(cmd, "cal_get") == 0)  { calPrint(); return; }
@@ -163,9 +298,15 @@ static void handleCliLine(char* line) {
     uint8_t tgt = (uint8_t)strtoul(a1, nullptr, 16);
     int val = atoi(a2);
     if (val < 0) {
-      uint8_t d[8] = { 0x60, 0x03, 0x30, tgt, 0x00, 0x00, 0x00, 0x00 };
-      canSendRaw(0x6F1, 8, d);
+      if (tgt == 0x22) {
+        g_state.kwpFuelSync = false;
+        canReleaseKwpFuel();
+      } else {
+        uint8_t d[8] = { 0x60, 0x03, 0x30, tgt, 0x00, 0x00, 0x00, 0x00 };
+        canSendRaw(0x6F1, 8, d);
+      }
     } else {
+      if (tgt == 0x22) g_state.kwpFuelSync = false;
       uint16_t raw = (uint16_t)constrain(val, 0, 8000);
       uint8_t d[8] = { 0x60, 0x05, 0x30, tgt, 0x06, (uint8_t)(raw >> 8), (uint8_t)(raw & 0xFF), 0x00 };
       canSendRaw(0x6F1, 8, d);
@@ -306,15 +447,29 @@ static void handleCliLine(char* line) {
 }
 
 void pollSerial() {
+  static bool s_inCli = false;
+  if (s_inCli) return;
+
   while (Serial.available()) {
     char c = (char)Serial.read();
     if (c == '\r') continue;
     if (c == '\n') {
-      rxBuf[rxPos] = '\0';
-      if (rxPos > 0) handleCliLine(rxBuf);
-      rxPos = 0;
+      if (rxPos > 0) {
+        memcpy(cliLine, rxBuf, rxPos);
+        cliLine[rxPos] = '\0';
+        rxPos = 0;
+        s_inCli = true;
+        handleCliLine(cliLine);
+        s_inCli = false;
+      }
     } else if (rxPos < RX_BUF_LEN - 1) {
       rxBuf[rxPos++] = c;
+    } else {
+      // Line overflow (e.g., missed newline): restart cleanly on fresh '$' framing
+      if (c == '$') {
+        rxBuf[0] = '$';
+        rxPos = 1;
+      }
     }
   }
 }
@@ -354,6 +509,10 @@ void setup() {
 }
 
 void loop() {
+  // Guard against any accidental interrupt lockout freezing millis() or UART RX
+  if (!(SREG & _BV(SREG_I))) {
+    interrupts();
+  }
   pollSerial();
   canTick();
 }
