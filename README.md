@@ -1,8 +1,8 @@
-# E90 KOMBI cluster with simhub support
+# E90 KOMBI-Bench with SimHub support
 
 **Open-source Arduino Uno + Keyestudio KS0411 (`MCP2515`) controller, BMW E90/E91 LCI K-CAN & KWP2000 reverse-engineering suite, BeamNG.drive + SimHub live telemetry bridge, real-time 1:1 3D OpenGL simulator, and multi-format protocol database (`100 kbps` K-CAN).**
 
-[![Download Release](https://img.shields.io/badge/Release-v2.0_SimHub_%2B_Launcher-1c69d4?style=for-the-badge)](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest)
+[![Download Release](https://img.shields.io/badge/Release-v2.0_SimHub_%2B_Launcher-1c69d4?style=for-the-badge)](https://github.com/sylvestermind/E90-KOMBI-Bench-with-SimHub-support/releases/latest)
 [![Platform](https://img.shields.io/badge/Hardware-Arduino_Uno_%2B_KS0411-ff7a00?style=for-the-badge)](#hardware--wiring)
 [![BeamNG + SimHub](https://img.shields.io/badge/SimHub-BeamNG.drive_Universal-2ea043?style=for-the-badge)](#how-to-set-up--use-simhub-beamngdrive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
@@ -100,7 +100,7 @@ You can do this automatically in **one click**:
 
 #### Option B — Using `BMW_E90_KOMBI_Launcher.exe` (Real Cluster + Live 3D Simulator Together)
 1. **Close SimHub** completely (check system tray too).
-2. Launch **`BMW_E90_KOMBI_Launcher.exe`** (from [Releases](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest) or `python src/launcher.py`).
+2. Launch **`BMW_E90_KOMBI_Launcher.exe`** (from [Releases](https://github.com/sylvestermind/E90-KOMBI-Bench-with-SimHub-support/releases/latest) or `python src/launcher.py`).
 3. Pick your Arduino COM port at the top and click **CONNECT**.
 4. Switch to **`9. SimHub / BeamNG Live`**, select **`BeamNG Direct (SimHubExtras :9999 + OutGauge :4444)`**, and click **`START LIVE BRIDGE`**.
 5. Drive in **BeamNG.drive** — both your real E90 KOMBI and the 1:1 3D OpenGL simulator move together at zero lag!
@@ -153,11 +153,11 @@ python tools/beamng_simhub_bridge.py --auto
 
 ## Downloads & Repository Structure (100% Open Source)
 
-Grab the freshly compiled **[v2.0 Portable Windows Bundle + `BMW_E90_KOMBI_Launcher.exe`](https://github.com/sylvestermind/E90-KOMBI-Bench/releases/latest)** or build/run from source:
+Grab the freshly compiled **[v2.0 Portable Windows Bundle + `BMW_E90_KOMBI_Launcher.exe`](https://github.com/sylvestermind/E90-KOMBI-Bench-with-SimHub-support/releases/latest)** or build/run from source:
 
 ```powershell
-git clone https://github.com/sylvestermind/E90-KOMBI-Bench.git
-cd E90-KOMBI-Bench
+git clone https://github.com/sylvestermind/E90-KOMBI-Bench-with-SimHub-support.git
+cd E90-KOMBI-Bench-with-SimHub-support
 python install.py --flash --simhub --launch
 ```
 
